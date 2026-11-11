@@ -1,0 +1,5 @@
+*.htm*
+.DS_Store
+__pycache__/
+*.bak
+*.cleaned.md
