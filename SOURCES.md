@@ -1,6 +1,6 @@
 # Sources
 
-Every page read for this atlas, with the fields taken from it and the sentences quoted from it. All pages were read on 2026-11-11. Quotes are contiguous fragments copied from the page; line breaks inside a quote are replaced by spaces. A Hugging Face page is pinned to the revision that was read, so each quote can be checked against that exact version.
+Every page read for this atlas, with the fields taken from it and the sentences quoted from it. Pages were read on 2026-11-11; new, missed and changed pages were read on 2026-12-06, and each page gives its own read date. Quotes are contiguous fragments copied from the page; line breaks inside a quote are replaced by spaces. A Hugging Face page is pinned to the revision that was read, so each quote can be checked against that exact version.
 
 ## Starting point
 
@@ -21,34 +21,36 @@ Every page read for this atlas, with the fields taken from it and the sentences 
 
 #### MiniMaxAI/MiniMax-H3
 
-- Page: <https://huggingface.co/MiniMaxAI/MiniMax-H3> · revision read: [0919fb6841](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/0919fb684102ef115126612f3fbb84d1027e7317/README.md)
-- Created 2026-07-28, last change 2026-11-09.
+- Page: <https://huggingface.co/MiniMaxAI/MiniMax-H3> · revision read: [12253298ad](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-07-28, last change 2026-11-24.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE.
 - `base_model` field: empty.
 - Weight files: 104, 498.33 GB in total. Largest: `FL2VA/video_vae/source/model.safetensors` 10.42 GB; `Ref2VA/video_vae/source/model.safetensors` 10.42 GB; `FL2VA/transformer/model-00001-of-00013.safetensors` 5.23 GB; `Ref2VA/transformer/model-00001-of-00013.safetensors` 5.23 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 6440305.
-- Variants named: H3-Base-FL2VA (checkpoint FL2VA); H3-Base-Ref2VA (checkpoint Ref2VA); H3-Context-IR (hosted, not released); H3-Regenerate-2K (hosted, not released).
-- Links on the page: <https://github.com/MiniMax-AI/MiniMax-H3>, <https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills>, <https://docs.sglang.io/cookbook/diffusion/MiniMax/MiniMax-H3>, <https://recipes.vllm.ai/MiniMaxAI/MiniMax-H3>, <https://huggingface.co/docs/diffusers/main/en/api/pipelines/minimax_h3>, <https://docs.comfy.org/tutorials/video/minimax/minimax-h3>.
+- Access: open. Downloads counted by Hugging Face on the read date: 5518315.
+- Variants named: H3-Base-FL2VA / FL2VA/: BF16, text or zero to two first/last-frame images; H3-Base-Ref2VA / Ref2VA/: BF16, multimodal references; Original and diffusers layouts hosted side by side; H3-Context-IR: hosted context processing, not included in the open release; H3-Regenerate-2K: hosted regeneration module, not yet open-sourced; H3-Encoder, H3-VisualVAE and H3-AudioVAE: accompanying encoding and decoding components.
+- Links on the page: <https://github.com/MiniMax-AI/MiniMax-H3>, <https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills>, <https://github.com/vllm-project/vllm>, <https://github.com/huggingface/diffusers>, <https://github.com/Comfy-Org/ComfyUI>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_r2v.json>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_t2v.json>.
+
+- Settings, as the page gives them: CFG-distilled checkpoints. Default short side 768, 24 fps, 4-15 seconds, stereo 32 kHz. Ref2VA: up to 9 images, 3 videos and 3 audio clips, 12 files total; each video/audio clip 2-15 seconds and total 15 seconds per modality. No sampling step count stated.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference; video edit.
+- Examples and workflows: <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_r2v.json>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_t2v.json>, <https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/assets/t2va.mp4>, <https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/assets/fl2va.mp4>, <https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/assets/ref2va.mp4>, <https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/assets/t2va_2k.mp4>.
+
+Memory and hardware:
+
+> "--num-gpus 4" (MiniMaxAI/MiniMax-H3 model card, read 2026-12-06)
 
 Licence, in the body of the page:
 
-> "MiniMax H3 is released under the [MiniMax H3 Community License Agreement]" (MiniMaxAI/MiniMax-H3 model card, read 2026-11-11)
+> "MiniMax H3 is released under the [MiniMax H3 Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)." (MiniMaxAI/MiniMax-H3 model card, read 2026-12-06)
 
-Relation, initialised from · Qwen3-VL-32B (text encoder):
+Release status:
 
-> "uses the full pretrained weights of Qwen3" (MiniMaxAI/MiniMax-H3 model card, read 2026-11-11)
+> "The sparse\-attention implementation is not included in the initial open\-source release and will be published separately in a future update\." (MiniMaxAI/MiniMax-H3 model card, read 2026-12-06)
 
 Reading notes:
 
-- Release date of the open weights: the card states none (no date appears anywhere in the card text).
-- Checkpoint FL2VA: "\| H3-Base-FL2VA \| First-and-last-frame mode \|" (zero, one or two input images: text-to-video, first-frame or last-frame, or first-and-last-frame).
-- Checkpoint Ref2VA: "\| H3-Base-Ref2VA \| Omni-reference mode \|" (multi-modal references: up to 9 images, up to 3 video clips, up to 3 audio clips, 12 files in total).
-- Frame rate: "Output frame rate \| 24 FPS". Resolution: "The shorter side is set to 768 pixels by default"; 2K output needs H3-Regenerate-2K, which the card says is hosted by API and not yet open: "this module is not yet open".
-- H3-Context-IR (prompt preprocessing) is not in the release: "multiple hosted models and services, it is not included in this open" (card then points to an API and a prompting guide).
-- Hardware: the card states no VRAM or GPU-memory figure. Its SGLang serve examples use 4 GPUs: "--num-gpus 4".
-- Weights are described as "The released checkpoints are CFG-distilled Omni Transformer model weights."
-- Licence is not an open-source one: metadata says license other (MiniMax H3 Community License Agreement); the card also links an application form "Application form(only for USA/EU/UK/South Korea)".
-- The card says the initial release has full attention only (sparse attention to come): "full attention only".
+- The News section links official prompt-writing skills and the community atlas; the current card documents original and diffusers layouts. No dated change log identifies when those details were added.
+- The API lists 104 weight files but its all_weight_files array only exposes part of that inventory.
+- November family registry lists this repository but contains no old card text or file inventory; exact changes since 11 November cannot be established. Current API last_modified: 2026-11-24.
 
 #### MiniMax · blog post on MiniMax H3
 
@@ -57,7 +59,7 @@ Reading notes:
 
 Link to MiniMax H3:
 
-> "we plan to open up the model weights in the coming days, subject to applicable laws and regulations." (MiniMax · blog post on MiniMax H3, read 2026-11-11)
+> "we plan to open up the model weights in the coming days, subject to applicable laws and regulations." (MiniMax · blog post on MiniMax H3, read 2026-12-06)
 
 #### Hugging Face API · commit history of MiniMaxAI/MiniMax-H3
 
@@ -66,11 +68,11 @@ Link to MiniMax H3:
 
 First commit of the HF repo (commit API):
 
-> ""title":"Init MiniMaxAI/MiniMax-H3"" (Hugging Face API · commit history of MiniMaxAI/MiniMax-H3, read 2026-11-11)
+> ""title":"Init MiniMaxAI/MiniMax-H3"" (Hugging Face API · commit history of MiniMaxAI/MiniMax-H3, read 2026-12-06)
 
 Date of the first commit:
 
-> ""date":"2026-08-03T16:05:34.000Z"" (Hugging Face API · commit history of MiniMaxAI/MiniMax-H3, read 2026-11-11)
+> ""date":"2026-08-03T16:05:34.000Z"" (Hugging Face API · commit history of MiniMaxAI/MiniMax-H3, read 2026-12-06)
 
 #### MiniMaxAI/MiniMax-H3 · LICENSE
 
@@ -78,23 +80,23 @@ Date of the first commit:
 
 Territory:
 
-> "“Applicable Territory” means worldwide, excluding the Excluded Territories." (MiniMaxAI/MiniMax-H3 · LICENSE, read 2026-11-11)
+> "“Applicable Territory” means worldwide, excluding the Excluded Territories." (MiniMaxAI/MiniMax-H3 · LICENSE, read 2026-12-06)
 
 Territory:
 
-> "“Excluded Territories” means the European Union, the United Kingdom, the Republic of Korea and the United States of America." (MiniMaxAI/MiniMax-H3 · LICENSE, read 2026-11-11)
+> "“Excluded Territories” means the European Union, the United Kingdom, the Republic of Korea and the United States of America." (MiniMaxAI/MiniMax-H3 · LICENSE, read 2026-12-06)
 
 Excluded territories, how to ask:
 
-> "should any person in such Excluded Territories be interested in deploying our models, you are welcome to contact us about obtaining a license" (MiniMaxAI/MiniMax-H3 · LICENSE, read 2026-11-11)
+> "should any person in such Excluded Territories be interested in deploying our models, you are welcome to contact us about obtaining a license" (MiniMaxAI/MiniMax-H3 · LICENSE, read 2026-12-06)
 
 Commercial terms:
 
-> "if your commercial products and services generate more than 20 million US dollars (or equivalent in other currencies) in yearly revenue." (MiniMaxAI/MiniMax-H3 · LICENSE, read 2026-11-11)
+> "if your commercial products and services generate more than 20 million US dollars (or equivalent in other currencies) in yearly revenue." (MiniMaxAI/MiniMax-H3 · LICENSE, read 2026-12-06)
 
 Commercial terms:
 
-> "You shall prominently display “MiniMax H3”on the user interface of commercial product or service that uses MiniMax H3 or MiniMax H3 Works." (MiniMaxAI/MiniMax-H3 · LICENSE, read 2026-11-11)
+> "You shall prominently display “MiniMax H3”on the user interface of commercial product or service that uses MiniMax H3 or MiniMax H3 Works." (MiniMaxAI/MiniMax-H3 · LICENSE, read 2026-12-06)
 
 #### MiniMaxAI/MiniMax-H3 · Q&A About License
 
@@ -102,19 +104,19 @@ Commercial terms:
 
 Territory scope:
 
-> "The current limitation means "not yet", not "not ever."" (MiniMaxAI/MiniMax-H3 · Q&A About License, read 2026-11-11)
+> "The current limitation means "not yet", not "not ever."" (MiniMaxAI/MiniMax-H3 · Q&A About License, read 2026-12-06)
 
 API and open weights:
 
-> "API: Globally available with built-in safeguards and responsible-use controls." (MiniMaxAI/MiniMax-H3 · Q&A About License, read 2026-11-11)
+> "API: Globally available with built-in safeguards and responsible-use controls." (MiniMaxAI/MiniMax-H3 · Q&A About License, read 2026-12-06)
 
 API and open weights:
 
-> "Open weights: Temporarily limited in certain regions until the regulatory and compliance framework becomes clearer." (MiniMaxAI/MiniMax-H3 · Q&A About License, read 2026-11-11)
+> "Open weights: Temporarily limited in certain regions until the regulatory and compliance framework becomes clearer." (MiniMaxAI/MiniMax-H3 · Q&A About License, read 2026-12-06)
 
 Restricted regions:
 
-> "Organizations in these regions can apply for a formal license." (MiniMaxAI/MiniMax-H3 · Q&A About License, read 2026-11-11)
+> "Organizations in these regions can apply for a formal license." (MiniMaxAI/MiniMax-H3 · Q&A About License, read 2026-12-06)
 
 
 ### Comfy-Org repack
@@ -124,41 +126,36 @@ Restricted regions:
 
 #### Comfy-Org/MiniMax-H3
 
-- Page: <https://huggingface.co/Comfy-Org/MiniMax-H3> · revision read: [54472221d2](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/54472221d27c695fca9621b0c3ed52f06c4af707/README.md)
-- Created 2026-07-30, last change 2026-11-02.
+- Page: <https://huggingface.co/Comfy-Org/MiniMax-H3> · revision read: [4b53a35191](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/4b53a35191437de05370da548e59aeabe2a5a09a/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-07-30, last change 2026-11-15.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
 - Weight files: 39, 534.68 GB in total. Largest: `diffusion_models/minimax_h3_fl2va_bf16.safetensors` 66.28 GB; `diffusion_models/minimax_h3_ref2va_bf16.safetensors` 66.28 GB; `text_encoders/qwen3vl_32b_minimax_h3_bf16.safetensors` 51.51 GB; `diffusion_models/minimax_h3_fl2va_pruned_bf16.safetensors` 40.23 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 32531539.
-- Variants named: fl2va and ref2va: bf16, int8_convrot, pruned bf16, pruned int8_convrot, pruned w6a8, pruned fp8_scaled; text encoders: qwen3vl_32b bf16, int8_convrot, nvfp4_awq; LoRAs: fl2v_turbo 4step and 8step, ref2v_turbo 4step, pika_h3_flex fl2va and ref2va; VAE: audio fp32, video int8_convrot; model_patches: fun_controlnet_union (pruned bf16, pruned int8_convrot); embeddings: art_is_explosion, blooming_flowers, bullet_time, dark_magic, fire_breath, four_seasons, kiss_camera, spiral_ascent, storm_magic, truman_show.
-- Links on the page: <https://docs.comfy.org/tutorials/video/minimax/minimax-h3>, <https://github.com/Comfy-Org/workflow_templates>.
+- Access: open. Downloads counted by Hugging Face on the read date: 32977517.
+- Variants named: minimax_h3_fl2va_bf16.safetensors: FL2VA diffusion checkpoint in the precision indicated by the filename; minimax_h3_fl2va_int8_convrot.safetensors: FL2VA diffusion checkpoint in the precision indicated by the filename; minimax_h3_fl2va_pruned_bf16.safetensors: FL2VA diffusion checkpoint in the precision indicated by the filename; minimax_h3_fl2va_pruned_fp8_scaled.safetensors: FL2VA diffusion checkpoint in the precision indicated by the filename; minimax_h3_fl2va_pruned_int8_convrot.safetensors: FL2VA diffusion checkpoint in the precision indicated by the filename; minimax_h3_fl2va_pruned_w6a8.safetensors: FL2VA diffusion checkpoint in the precision indicated by the filename; minimax_h3_ref2va_bf16.safetensors: Ref2VA diffusion checkpoint in the precision indicated by the filename; minimax_h3_ref2va_int8_convrot.safetensors: Ref2VA diffusion checkpoint in the precision indicated by the filename; minimax_h3_ref2va_pruned_bf16.safetensors: Ref2VA diffusion checkpoint in the precision indicated by the filename; minimax_h3_ref2va_pruned_fp8_scaled.safetensors: Ref2VA diffusion checkpoint in the precision indicated by the filename; minimax_h3_ref2va_pruned_int8_convrot.safetensors: Ref2VA diffusion checkpoint in the precision indicated by the filename; minimax_h3_ref2va_pruned_w6a8.safetensors: Ref2VA diffusion checkpoint in the precision indicated by the filename; minimaxh3_art_is_explosion.safetensors: prompt embedding invoked with embedding:minimaxh3_art_is_explosion; minimaxh3_blooming_flowers.safetensors: prompt embedding invoked with embedding:minimaxh3_blooming_flowers; minimaxh3_bullet_time.safetensors: prompt embedding invoked with embedding:minimaxh3_bullet_time; minimaxh3_dark_magic.safetensors: prompt embedding invoked with embedding:minimaxh3_dark_magic; minimaxh3_fire_breath.safetensors: prompt embedding invoked with embedding:minimaxh3_fire_breath; minimaxh3_four_seasons.safetensors: prompt embedding invoked with embedding:minimaxh3_four_seasons; minimaxh3_kiss_camera.safetensors: prompt embedding invoked with embedding:minimaxh3_kiss_camera; minimaxh3_spiral_ascent.safetensors: prompt embedding invoked with embedding:minimaxh3_spiral_ascent; minimaxh3_storm_magic.safetensors: prompt embedding invoked with embedding:minimaxh3_storm_magic; minimaxh3_truman_show.safetensors: prompt embedding invoked with embedding:minimaxh3_truman_show; minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors: turbo LoRA for FL2VA; minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors: turbo LoRA for FL2VA; minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors: turbo LoRA for Ref2VA; pika_h3_flex_fl2va_v1_bf16.safetensors: Pika H3 Flex adapter for FL2VA; pika_h3_flex_ref2va_v1_bf16.safetensors: Pika H3 Flex adapter for Ref2VA; minimax_h3_fun_controlnet_union_pruned_bf16.safetensors: pruned ControlNet Union patch; minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors: pruned ControlNet Union patch; qwen3vl_32b_minimax_h3_bf16.safetensors: BF16 text encoder; qwen3vl_32b_minimax_h3_int8_convrot.safetensors: quantized text encoder; qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors: quantized text encoder; minimax_h3_audio_vae_fp32.safetensors: audio VAE; minimax_h3_video_vae_int8_convrot.safetensors: video VAE.
+
+- Settings, as the page gives them: Prefer int8_convrot when PyTorch cu130 is usable, otherwise fp8_scaled. Prompt embeddings use embedding:<filename> in CLIPTextEncode. No sampling count or CFG specified.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); image.
+- Examples and workflows: <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_i2v.json>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_r2v.json>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_t2v.json>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_pika_h3_flex_ref2va.json>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_p_h3_image_edit.json>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_pika_h3_flex_t2v.json>.
 
 Memory and hardware:
 
-> "This `nvfp4` text encoder does not require Blackwell GPU to use." (Comfy-Org/MiniMax-H3 model card, read 2026-11-11)
+> "This `nvfp4` text encoder does not require Blackwell GPU to use." (Comfy-Org/MiniMax-H3 model card, read 2026-12-06)
 
 Relation, repack of · MiniMaxAI/MiniMax-H3:
 
-> "Repackaged model files for ComfyUI." (Comfy-Org/MiniMax-H3 model card, read 2026-11-11)
+> "Original model repository:
 
-Relation, repack of · cybermotaz/Qwen3-VL-32B-Instruct-NVFP4 (text encoder nvfp4_awq):
+- https://huggingface.co/MiniMaxAI/MiniMax-H3" (Comfy-Org/MiniMax-H3 model card, read 2026-12-06)
 
-> "The Qwen3-VL-32B `nvfp4_awq` quant is converted from" (Comfy-Org/MiniMax-H3 model card, read 2026-11-11)
+Relation, repack of · cybermotaz/Qwen3-VL-32B-Instruct-NVFP4:
 
-Relation, repack of · lightx2v/Minimax-h3-Turbo (turbo LoRAs):
-
-> "- https://huggingface.co/lightx2v/Minimax-h3-Turbo" (Comfy-Org/MiniMax-H3 model card, read 2026-11-11)
-
-Relation, repack of · alibaba-pai/MiniMax-H3-Fun-Controlnet-Union (model_patches):
-
-> "- https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union" (Comfy-Org/MiniMax-H3 model card, read 2026-11-11)
+> "The Qwen3-VL-32B `nvfp4_awq` quant is converted from: https://huggingface.co/cybermotaz/Qwen3-VL-32B-Instruct-NVFP4" (Comfy-Org/MiniMax-H3 model card, read 2026-12-06)
 
 Reading notes:
 
-- Card lists origin repos for several non-MiniMax files: lightx2v/Minimax-h3-Turbo, alibaba-pai/MiniMax-H3-Fun-Controlnet-Union and Kijai/MiniMax-H3-experimental. It does not say which file comes from which, except for the Qwen3-VL nvfp4_awq encoder.
-- Precision guidance: "For diffusion models prefer `int8_convrot` if you are able to use pytorch with cu130." and "`fp8_scaled` should only be used if you cannot use `int8_convrot`."
-- Folder listing shows minimax_h3_audio_vae_fp32.safetensors twice under vae/.
-- No 'what is pruned' explanation in the card; the word pruned appears only in file names.
+- Changed repository, API last_modified 2026-11-15. The November family index contains only its identity, so individual additions cannot be dated from that record. Current API lists Fun ControlNet Union 2.0 patches and Sol VAE files omitted from the card tree.
+- The card duplicates the audio VAE filename in its tree and omits the FP16 video VAE listed by API. API auto-tags finetune, whereas the body explicitly says repackaged.
 
 
 ### DeepBeepMeep weights (Wan2GP)
@@ -168,29 +165,32 @@ Reading notes:
 
 #### DeepBeepMeep/MiniMax-H3
 
-- Page: <https://huggingface.co/DeepBeepMeep/MiniMax-H3> · revision read: [fe905e1583](https://huggingface.co/DeepBeepMeep/MiniMax-H3/blob/fe905e15831c620e804ba9e9382e4d9b4f60b21e/README.md)
-- Created 2026-08-02, last change 2026-11-10.
-- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: loras/pika_h3_flex/LICENSE, loras/pika_h3_flex/NOTICE, loras/ptd_refasymopd/LICENSE, loras/ptd_refasymopd/NOTICE, minimax_h3/ptd_refasymopd/LICENSE, minimax_h3/ptd_refasymopd/NOTICE, minimax_h3_image/LICENSE, minimax_h3_image/NOTICE, p_h3_image/LICENSE, p_h3_image/LICENSE-APACHE, p_h3_image/NOTICE.
+- Page: <https://huggingface.co/DeepBeepMeep/MiniMax-H3> · revision read: [723c8f7014](https://huggingface.co/DeepBeepMeep/MiniMax-H3/blob/723c8f701466a72d676b76bc4215b6c2b5ba01e5/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-08-02, last change 2026-12-04.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: loras/anyflow2/LICENSE.txt, loras/pika_h3_flex/LICENSE, loras/pika_h3_flex/NOTICE, loras/ptd_refasymopd/LICENSE, loras/ptd_refasymopd/NOTICE, minimax_h3/ptd_refasymopd/LICENSE, minimax_h3/ptd_refasymopd/NOTICE, minimax_h3_image/LICENSE, minimax_h3_image/NOTICE, p_h3_image/LICENSE, p_h3_image/LICENSE-APACHE, p_h3_image/NOTICE.
 - `base_model` field: empty.
-- Weight files: 121, 1157.42 GB in total. Largest: `MiniMax-H3-Image_bf16.safetensors` 66.29 GB; `MiniMax-H3-FL2VA_bf16.safetensors` 66.28 GB; `MiniMax-H3-Ref2VA_bf16.safetensors` 66.28 GB; `Qwen3-VL-32B-Instruct/Qwen3-VL-32B-Instruct-layer50_bf16.safetensors` 51.51 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 1596863.
-- Variants named: TaoMate H3 FL2VA 3-Step (rank-128 adapter); LightVAE Lite 12-layer H3 decoder (BF16, INT8 ConvRot).
+- Weight files: 156, 1222.0 GB in total. Largest: `MiniMax-H3-Image_bf16.safetensors` 66.29 GB; `MiniMax-H3-FL2VA_bf16.safetensors` 66.28 GB; `MiniMax-H3-Ref2VA_bf16.safetensors` 66.28 GB; `Qwen3-VL-32B-Instruct/Qwen3-VL-32B-Instruct-layer50_bf16.safetensors` 51.51 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1840445.
+- Variants named: TaoMate H3 FL2VA 3-Step: rank-128 accelerator profile for WanGP; LightVAE Lite: twelve-layer H3 decoder with original encoder, BF16 and INT8 ConvRot, FL2VA and Ref2VA.
 - Links on the page: <https://github.com/deepbeepmeep/Wan2GP>.
+
+- Settings, as the page gives them: TaoMate FL2VA accelerator described as 3-step. No sampler, scheduler, strength or resolution in this card.
+- Tasks: fl2va (first and last frame); ref2va (omni-reference); image.
 
 Sampling steps:
 
-> "**TaoMate H3 FL2VA 3-Step:**" (DeepBeepMeep/MiniMax-H3 model card, read 2026-11-11)
+> "**TaoMate H3 FL2VA 3-Step:** the dated FL2VA accelerator profile in WanGP
+  uses the new rank-128 adapter." (DeepBeepMeep/MiniMax-H3 model card, read 2026-12-06)
 
-Relation, needs at runtime · WanGP (github.com/deepbeepmeep/Wan2GP):
+Relation, other · WanGP:
 
-> "used with WanGP" (DeepBeepMeep/MiniMax-H3 model card, read 2026-11-11)
+> "You will find here all the MiniMax H3 image models used with WanGP (https://github.com/deepbeepmeep/Wan2GP)" (DeepBeepMeep/MiniMax-H3 model card, read 2026-12-06)
 
 Reading notes:
 
-- The card says it holds "all the MiniMax H3 image models used with WanGP"; the file list (not the card) shows far more: FL2VA and Ref2VA transformers, Singularity v2 int8, Viggle-Animate and Viggle-Remake files, P-H3-Image files, many turbo and distillation LoRAs, a latent upscaler, SeedVR2 and Qwen3-VL encoders. The card text describes only two H3 additions dated 2026-10-15.
-- Card has no licence statement and no base_model in metadata; the file list contains separate LICENSE and NOTICE files per asset (for example HyperFlow, Viggle-Remake, P-H3-Image, LightVAE-MiniMax-H3).
-- The card gives no VRAM figure for H3 files; its generic WanGP text claims "as low as 6 GB of VRAM is sufficient for certain models".
-- The 3-step statement refers to a WanGP profile, not to a stated sampling count in the card body.
+- The 6 GB VRAM and old RTX support statements apply to certain models across WanGP, not specifically H3; memory fields are therefore null. No quantified H3 speed.
+- The additions section is dated 2026-10-15, before the November atlas. API last_modified is 2026-12-04 and lists 156 weights, including HyperFlow Flash, Image, FastH3, Control and many LoRAs not described by this short card. Its all_weight_files array is partial.
+- November family registry has no file inventory or previous card, so post-November additions cannot be reliably identified.
 
 
 ## Hosted services
@@ -209,11 +209,11 @@ Reading notes:
 
 Link to MiniMax H3:
 
-> "Today we're releasing H3 Max, a post-trained version of MiniMax H3 developed by fal Research and optimized for maximum speed by fal's inference team." (fal · Introducing H3 Max, read 2026-11-11)
+> "Today we're releasing H3 Max, a post-trained version of MiniMax H3 developed by fal Research and optimized for maximum speed by fal's inference team." (fal · Introducing H3 Max, read 2026-12-06)
 
 H3 Max started from the open weights:
 
-> "We started with the open-weights MiniMax H3 model and introduced substantial new data during post-training, with a particular focus on prompt adherence and visual quality." (fal · Introducing H3 Max, read 2026-11-11)
+> "We started with the open-weights MiniMax H3 model and introduced substantial new data during post-training, with a particular focus on prompt adherence and visual quality." (fal · Introducing H3 Max, read 2026-12-06)
 
 #### fal · MiniMax H3 vs MiniMax H3 Max
 
@@ -221,7 +221,7 @@ H3 Max started from the open weights:
 
 Fal trained Max from H3 open weights:
 
-> "We at fal trained MiniMax H3 Max using H3's open weights" (fal · MiniMax H3 vs MiniMax H3 Max, read 2026-11-11)
+> "We at fal trained MiniMax H3 Max using H3's open weights" (fal · MiniMax H3 vs MiniMax H3 Max, read 2026-12-06)
 
 #### fal · H3 Max Turbo, image to video
 
@@ -229,7 +229,7 @@ Fal trained Max from H3 open weights:
 
 Turbo is a post-trained variant of H3:
 
-> "fal's H3 Max Turbo is a post-trained variant of MiniMax H3, tuned for stronger prompt adherence and better aesthetics" (fal · H3 Max Turbo, image to video, read 2026-11-11)
+> "fal's H3 Max Turbo is a post-trained variant of MiniMax H3, tuned for stronger prompt adherence and better aesthetics" (fal · H3 Max Turbo, image to video, read 2026-12-06)
 
 #### fal · H3 Max Director
 
@@ -237,7 +237,7 @@ Turbo is a post-trained variant of H3:
 
 Director extends H3 Max:
 
-> "Director extends H3 Max, fal's post-trained model that ranks first for overall quality, prompt understanding and aesthetics against every leading video model" (fal · H3 Max Director, read 2026-11-11)
+> "Director extends H3 Max, fal's post-trained model that ranks first for overall quality, prompt understanding and aesthetics against every leading video model" (fal · H3 Max Director, read 2026-12-06)
 
 #### fal · H3 Max Multi Angle (camera controls)
 
@@ -245,7 +245,7 @@ Director extends H3 Max:
 
 Camera Controls endpoint:
 
-> "H3 Max Multi Angle turns a single image into a video with precise, keyframe-based control over the camera's orbit, elevation, and distance in 3D space" (fal · H3 Max Multi Angle (camera controls), read 2026-11-11)
+> "H3 Max Multi Angle turns a single image into a video with precise, keyframe-based control over the camera's orbit, elevation, and distance in 3D space" (fal · H3 Max Multi Angle (camera controls), read 2026-12-06)
 
 
 ### HeyGen Video 1
@@ -260,11 +260,11 @@ Camera Controls endpoint:
 
 Link to MiniMax H3:
 
-> "HeyGen Video is our general-purpose video model, built on MiniMax H3 and post-trained by HeyGen." (HeyGen · HeyGen Video 1 catalog, read 2026-11-11)
+> "HeyGen Video is our general-purpose video model, built on MiniMax H3 and post-trained by HeyGen." (HeyGen · HeyGen Video 1 catalog, read 2026-12-06)
 
 Sidebar title is 'HeyGen Video 1':
 
-> ""sidebarTitle":"HeyGen Video 1"" (HeyGen · HeyGen Video 1 catalog, read 2026-11-11)
+> ""sidebarTitle":"HeyGen Video 1"" (HeyGen · HeyGen Video 1 catalog, read 2026-12-06)
 
 
 ### P-Video-2-Pro family
@@ -279,7 +279,7 @@ Sidebar title is 'HeyGen Video 1':
 
 Link to MiniMax H3:
 
-> "P-Video-2-Pro, based on MiniMax H3, is Pruna’s advanced video generation model, the quality-tier counterpart to P-Video-2." (Pruna docs · P-Video-2-Pro, read 2026-11-11)
+> "P-Video-2-Pro, based on MiniMax H3, is Pruna’s advanced video generation model, the quality-tier counterpart to P-Video-2." (Pruna docs · P-Video-2-Pro, read 2026-12-06)
 
 #### Pruna docs · P-Video-2-Pro-Reference
 
@@ -287,7 +287,7 @@ Link to MiniMax H3:
 
 Reference based on H3:
 
-> "P-Video-2-Pro-Reference, based on MiniMax H3, is the reference-conditioned counterpart to P-Video-2-Pro." (Pruna docs · P-Video-2-Pro-Reference, read 2026-11-11)
+> "P-Video-2-Pro-Reference, based on MiniMax H3, is the reference-conditioned counterpart to P-Video-2-Pro." (Pruna docs · P-Video-2-Pro-Reference, read 2026-12-06)
 
 #### Pruna docs · P-Video-2-Pro-Avatar
 
@@ -295,7 +295,7 @@ Reference based on H3:
 
 Avatar based on H3:
 
-> "P-Video-2-Pro-Avatar, based on MiniMax H3, is Pruna’s talking-video model: a portrait plus a script or uploaded audio becomes a 24 fps MP4." (Pruna docs · P-Video-2-Pro-Avatar, read 2026-11-11)
+> "P-Video-2-Pro-Avatar, based on MiniMax H3, is Pruna’s talking-video model: a portrait plus a script or uploaded audio becomes a 24 fps MP4." (Pruna docs · P-Video-2-Pro-Avatar, read 2026-12-06)
 
 #### Pruna docs · P-Video-2-Pro-Replace
 
@@ -303,7 +303,7 @@ Avatar based on H3:
 
 Replace: what it does (no H3 statement):
 
-> "P-Video-2-Pro-Replace puts the person from a picture into a source video." (Pruna docs · P-Video-2-Pro-Replace, read 2026-11-11)
+> "P-Video-2-Pro-Replace puts the person from a picture into a source video." (Pruna docs · P-Video-2-Pro-Replace, read 2026-12-06)
 
 #### Replicate · prunaai/p-video-2-pro-reference
 
@@ -311,11 +311,11 @@ Replace: what it does (no H3 statement):
 
 Replicate: Reference built on H3:
 
-> "p-video-2-pro-reference is Pruna’s reference-to-video model, built on MiniMax H3." (Replicate · prunaai/p-video-2-pro-reference, read 2026-11-11)
+> "p-video-2-pro-reference is Pruna’s reference-to-video model, built on MiniMax H3." (Replicate · prunaai/p-video-2-pro-reference, read 2026-12-06)
 
 Licence:
 
-> "Use is subject to the MiniMax H3 Community License, including its Acceptable Use Policy." (Replicate · prunaai/p-video-2-pro-reference, read 2026-11-11)
+> "Use is subject to the MiniMax H3 Community License, including its Acceptable Use Policy." (Replicate · prunaai/p-video-2-pro-reference, read 2026-12-06)
 
 #### Pruna API docs · p-video-2-pro
 
@@ -323,7 +323,7 @@ Licence:
 
 Pruna API docs: Pro built on H3:
 
-> "p-video-2-pro is Pruna's video generation model, built on Minimax H3." (Pruna API docs · p-video-2-pro, read 2026-11-11)
+> "p-video-2-pro is Pruna's video generation model, built on Minimax H3." (Pruna API docs · p-video-2-pro, read 2026-12-06)
 
 
 ### Hedra H3 physics models
@@ -339,7 +339,7 @@ Pruna API docs: Pro built on H3:
 
 SECONDARY source only (SiliconANGLE, 10 Nov 2026), not a Hedra page:
 
-> "it retrained MiniMax Group Inc.’s open-weight H3 video model to enhance its physical consistency, creating a distilled version that bumped up its score on the Physics-IQ benchmark from 30.3 to 34.9." (SiliconANGLE · article on Hedra (secondary source), read 2026-11-11)
+> "it retrained MiniMax Group Inc.’s open-weight H3 video model to enhance its physical consistency, creating a distilled version that bumped up its score on the Physics-IQ benchmark from 30.3 to 34.9." (SiliconANGLE · article on Hedra (secondary source), read 2026-12-06)
 
 
 ## General fine-tunes, merges and hybrids
@@ -353,7 +353,7 @@ SECONDARY source only (SiliconANGLE, 10 Nov 2026), not a Hedra page:
 
 #### stdstu123/LynnReal-Onmi-beta-0.1
 
-- Page: <https://huggingface.co/stdstu123/LynnReal-Onmi-beta-0.1> · revision read: [4c5a33aff8](https://huggingface.co/stdstu123/LynnReal-Onmi-beta-0.1/blob/4c5a33aff8215ccb156465ab69b5ebcfdbb2e50c/README.md)
+- Page: <https://huggingface.co/stdstu123/LynnReal-Onmi-beta-0.1> · revision read: [4c5a33aff8](https://huggingface.co/stdstu123/LynnReal-Onmi-beta-0.1/blob/4c5a33aff8215ccb156465ab69b5ebcfdbb2e50c/README.md) · read 2026-11-11
 - Created 2026-09-13, last change 2026-09-22.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: empty.
@@ -361,6 +361,7 @@ SECONDARY source only (SiliconANGLE, 10 Nov 2026), not a Hedra page:
 - Access: open. Downloads counted by Hugging Face on the read date: 324.
 - Variants named: Standard (4 steps): BF16 61.7 GiB, INT8 44.5 GiB; Standard Lite: BF16 37.6 GiB, INT8 20.4 GiB; Flash (3 steps): INT8 37.0 GiB; Flash Lite: INT8 16.7 GiB; Light VAE (3.6 GiB).
 - Links on the page: <https://github.com/LynnReal-AI/LynnReal-Omni>, <https://arxiv.org/abs/2609.15863>, <https://www.youtube.com/watch?v=P5Bl2mriEmk>.
+
 
 Memory and hardware:
 
@@ -399,7 +400,7 @@ Reading notes:
 
 #### stdstu123/LynnReal-Onmi-flash-beta-0.1
 
-- Page: <https://huggingface.co/stdstu123/LynnReal-Onmi-flash-beta-0.1> · revision read: [c7d09466a4](https://huggingface.co/stdstu123/LynnReal-Onmi-flash-beta-0.1/blob/c7d09466a488a3594008a5490ec9b355a84276d5/README.md)
+- Page: <https://huggingface.co/stdstu123/LynnReal-Onmi-flash-beta-0.1> · revision read: [c7d09466a4](https://huggingface.co/stdstu123/LynnReal-Onmi-flash-beta-0.1/blob/c7d09466a488a3594008a5490ec9b355a84276d5/README.md) · read 2026-11-11
 - Created 2026-09-13, last change 2026-09-22.
 - Licence fields: `license: None`, `license_name: None`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: empty.
@@ -407,6 +408,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 75.
 - Variants named: Flash W8A8 INT8 (three steps).
 - Links on the page: <https://github.com/LynnReal-AI/LynnReal-Omni>, <https://arxiv.org/abs/2609.15863>, <https://huggingface.co/papers/2609.15863>.
+
 
 Memory and hardware:
 
@@ -433,13 +435,14 @@ Reading notes:
 
 #### stdstu123/LynnReal-Onmi-light-vae
 
-- Page: <https://huggingface.co/stdstu123/LynnReal-Onmi-light-vae> · revision read: [3af3330d1b](https://huggingface.co/stdstu123/LynnReal-Onmi-light-vae/blob/3af3330d1b467e4e919f5db691f3e8681999e2ec/README.md)
+- Page: <https://huggingface.co/stdstu123/LynnReal-Onmi-light-vae> · revision read: [3af3330d1b](https://huggingface.co/stdstu123/LynnReal-Onmi-light-vae/blob/3af3330d1b467e4e919f5db691f3e8681999e2ec/README.md) · read 2026-11-11
 - Created 2026-09-13, last change 2026-09-22.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: empty.
 - Weight files: 4, 7.73 GB in total. Largest: `diffusion_pytorch_model-00004.safetensors` 2.0 GB; `diffusion_pytorch_model-00001.safetensors` 1.97 GB; `diffusion_pytorch_model-00002.safetensors` 1.88 GB; `diffusion_pytorch_model-00003.safetensors` 1.88 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 5530.
 - Links on the page: <https://github.com/LynnReal-AI/LynnReal-Omni>, <https://arxiv.org/abs/2609.15863>.
+
 
 Licence, in the body of the page:
 
@@ -460,11 +463,11 @@ Reading notes:
 
 Abstract: 27B Flash:
 
-> "We also train a dedicated 27B Flash shared multimodal diffusion transformer for real-time rendering." (arXiv 2609.15863 · LynnReal-Omni: Native multi-modal Video Generation for Agentic Visual Workflows, read 2026-11-11)
+> "We also train a dedicated 27B Flash shared multimodal diffusion transformer for real-time rendering." (arXiv 2609.15863 · LynnReal-Omni: Native multi-modal Video Generation for Agentic Visual Workflows, read 2026-12-06)
 
 Submission date:
 
-> "Submitted on 14 Sep 2026" (arXiv 2609.15863 · LynnReal-Omni: Native multi-modal Video Generation for Agentic Visual Workflows, read 2026-11-11)
+> "Submitted on 14 Sep 2026" (arXiv 2609.15863 · LynnReal-Omni: Native multi-modal Video Generation for Agentic Visual Workflows, read 2026-12-06)
 
 #### arXiv 2609.15863v1 · full text
 
@@ -472,7 +475,7 @@ Submission date:
 
 Link to MiniMax H3:
 
-> "Our implementation builds directly on MiniMax-H3 (MiniMax, 2026), which provides a joint video–audio transformer, modality-specific codecs, and native keyframe and reference interfaces." (arXiv 2609.15863v1 · full text, read 2026-11-11)
+> "Our implementation builds directly on MiniMax-H3 (MiniMax, 2026), which provides a joint video–audio transformer, modality-specific codecs, and native keyframe and reference interfaces." (arXiv 2609.15863v1 · full text, read 2026-12-06)
 
 #### GitHub · LynnReal-AI/LynnReal-Omni
 
@@ -481,15 +484,15 @@ Link to MiniMax H3:
 
 README: follows H3 architecture:
 
-> "Built on a 32B shared multimodal diffusion transformer (following the MiniMax H3 architecture)" (GitHub · LynnReal-AI/LynnReal-Omni, read 2026-11-11)
+> "Built on a 32B shared multimodal diffusion transformer (following the MiniMax H3 architecture)" (GitHub · LynnReal-AI/LynnReal-Omni, read 2026-12-06)
 
 README acknowledgement:
 
-> "for the model that forms the foundation of LynnReal-Omni." (GitHub · LynnReal-AI/LynnReal-Omni, read 2026-11-11)
+> "for the model that forms the foundation of LynnReal-Omni." (GitHub · LynnReal-AI/LynnReal-Omni, read 2026-12-06)
 
 Developer:
 
-> "This project is developed by **[Lynnreal Lab](https://github.com/LynnReal-AI)**." (GitHub · LynnReal-AI/LynnReal-Omni, read 2026-11-11)
+> "This project is developed by **[Lynnreal Lab](https://github.com/LynnReal-AI)**." (GitHub · LynnReal-AI/LynnReal-Omni, read 2026-12-06)
 
 
 ### Singularity
@@ -500,13 +503,14 @@ Developer:
 
 #### WarmBloodAban/Minimax-h3_Singularity
 
-- Page: <https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity> · revision read: [1259cf16cd](https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity/blob/1259cf16cd0b655ba691a32fb46a409142762972/README.md)
+- Page: <https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity> · revision read: [1259cf16cd](https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity/blob/1259cf16cd0b655ba691a32fb46a409142762972/README.md) · read 2026-11-11
 - Created 2026-09-05, last change 2026-10-23.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
 - Weight files: 6, 187.99 GB in total. Largest: `Minimax-h3_Singularity_ref2va_v2_bf16.safetensors` 66.28 GB; `Minimax-h3_Singularity_ref2va_v1.3_int8.safetensors` 34.0 GB; `Minimax-h3_Singularity_ref2va_v2_int8.safetensors` 34.0 GB; `Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors` 20.97 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 1104243.
 - Variants named: V2 INT8 (latest, described in full); V1 (named only as the base V2 builds on).
+
 
 Sampling steps:
 
@@ -529,13 +533,14 @@ Reading notes:
 
 #### WAS/Minimax-h3_Singularity_v2_pruned
 
-- Page: <https://huggingface.co/WAS/Minimax-h3_Singularity_v2_pruned> · revision read: [2c54612f80](https://huggingface.co/WAS/Minimax-h3_Singularity_v2_pruned/blob/2c54612f80170dcaa780229eabd2b6126c462b72/README.md)
+- Page: <https://huggingface.co/WAS/Minimax-h3_Singularity_v2_pruned> · revision read: [2c54612f80](https://huggingface.co/WAS/Minimax-h3_Singularity_v2_pruned/blob/2c54612f80170dcaa780229eabd2b6126c462b72/README.md) · read 2026-11-11
 - Created 2026-10-21, last change 2026-10-25.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: WarmBloodAban/Minimax-h3_Singularity, MiniMaxAI/MiniMax-H3.
 - Weight files: 3, 48.72 GB in total. Largest: `Minimax-h3_Singularity_ref2va_v2_pruned_int8_convrot_r2.safetensors` 20.97 GB; `Minimax-h3_Singularity_ref2va_v2_pruned_w6a8_r2.safetensors` 15.98 GB; `Minimax-h3_Singularity_ref2va_v2_pruned_w4a8.safetensors` 11.77 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 131033.
 - Variants named: Minimax-h3_Singularity_ref2va_v2_pruned_int8_convrot_r2 (21.0 GB); Minimax-h3_Singularity_ref2va_v2_pruned_w6a8_r2 (16.0 GB); Minimax-h3_Singularity_ref2va_v2_pruned_w4a8 (11.8 GB).
+
 
 Sampling steps:
 
@@ -560,6 +565,45 @@ Reading notes:
 - What is pruned: "13 billion weights in all" (timestep embedder and adaLN projections replaced by a small table); no VRAM figure is given.
 - The test render uses a 6-step setting with the DMAD 4-step LoRA at 0.7, so the card's 6 steps is a test setting, not a model property.
 
+#### OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM
+
+- Page: <https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM> · revision read: [f35f94f7a0](https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM/blob/f35f94f7a09d48f637649f665a4d468784187468/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-10-24, last change 2026-11-03.
+- Licence fields: `license: other`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: WarmBloodAban/Minimax-h3_Singularity, TenStrip/10Eros-Max.
+- Weight files: 11, 248.47 GB in total. Largest: `Minimax-h3_Singularity_x_10Eros-Max_PRISM_fp16.safetensors` 66.25 GB; `10Eros_Max_SingularityV2_PikaFlex_0.85_int8HQ.safetensors` 22.89 GB; `10Eros_Max_SingularityV2_PikaFlex_1.00_int8HQ.safetensors` 22.89 GB; `10Eros_Max_h3_8stepTURBO_beta7_SingularityV2_int8HQ.safetensors` 22.89 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 441454.
+- Variants named: Minimax-h3_Singularity_x_10Eros-Max_PRISM_b_fp16.safetensors: original PRISM FP16 merge as named in card; 10Eros_Max_h3_8stepTURBO_beta7_SingularityV2_int8HQ.safetensors: beta7/Singularity V2 test; 10Eros_Max_h3_TURBO-hybrid_beta5_Singularity_v1.3_int8.safetensors: classic mix; 10Eros_Max_SingularityV2_PikaFlex_1.00_int8HQ.safetensors: Pika strength 1.00; 10Eros_Max_SingularityV2_PikaFlex_0.85_int8HQ.safetensors: Pika strength 0.85; 10Eros_Max_SingularityV2_PRISM2_PikaFlex_0.85_int8HQ.safetensors: PRISM2 and Pika 0.85; PRISM_DMAD_PDMD_int8.safetensors: recommended eight-step merge; PRISM_DMAD_PDMD_w6a8_g32.safetensors: low-VRAM version of same merge.
+
+- Settings, as the page gives them: PRISM_DMAD_PDMD: 8 steps, no turbo LoRA, Euler/Beta57, shift 12/3.
+- Tasks: ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM/resolve/main/PRISM_DMAD_PDMD.mp4>, <https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM/resolve/main/Pika0.85Sample.mp4>, <https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM/resolve/main/TestMe.mp4>, <https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM/resolve/main/TestOfBeta7.mp4>.
+
+Memory and hardware:
+
+> "Same merge but for low-VRAM GPUs" (OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM model card, read 2026-12-06)
+
+Sampling steps:
+
+> "use 8 steps, no Turbo Lora needed, Euler/Beta57, 12/3 Shift" (OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Licence follows the source models - check them before use." (OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM model card, read 2026-12-06)
+
+Relation, merged with · WarmBloodAban/Minimax-h3_Singularity:
+
+> "* A: `WarmBloodAban/Minimax-h3_Singularity` / `Minimax-h3_Singularity_ref2va_v2_bf16.safetensors`" (OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM model card, read 2026-12-06)
+
+Relation, merged with · TenStrip/10Eros-Max:
+
+> "* B: `TenStrip/10Eros-Max` / `10Eros_Max_h3_8stepTURBO_beta6/7.safetensors` (8-step turbo)" (OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM model card, read 2026-12-06)
+
+Reading notes:
+
+- API filename for original FP16 lacks the card’s _b suffix. API also lists PRISM INT8/W6A8 files and adaln_affine not described separately in the card.
+- No explicit NSFW/uncensored tag or card statement; not inferred from source names.
+
 
 ### Pika H3 Flex
 
@@ -568,103 +612,89 @@ Reading notes:
 
 #### Pika-Labs/Pika-H3-Flex
 
-- Page: <https://huggingface.co/Pika-Labs/Pika-H3-Flex> · revision read: [ca45d99f9b](https://huggingface.co/Pika-Labs/Pika-H3-Flex/blob/ca45d99f9b1d1859ffb9dc1cd6bfaaa994257f56/README.md)
+- Page: <https://huggingface.co/Pika-Labs/Pika-H3-Flex> · revision read: [ca45d99f9b](https://huggingface.co/Pika-Labs/Pika-H3-Flex/blob/ca45d99f9b1d1859ffb9dc1cd6bfaaa994257f56/README.md) · read 2026-12-06 · changed since 2026-11-11
 - Created 2026-10-29, last change 2026-11-07.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE-CODE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
 - Weight files: 23, 219.74 GB in total. Largest: `text_encoder/model-00001-of-00002.safetensors` 49.92 GB; `text_encoder/model-00002-of-00002.safetensors` 16.79 GB; `vae/diffusion_pytorch_model-00001-of-00002.safetensors` 9.92 GB; `transformer/diffusion_pytorch_model-00003-of-00007.safetensors` 9.87 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 1083.
-- Variants named: fl2va/ (FP32 LoRA rank/alpha 128, trunk transformer); ref2va/ (FP32 LoRA rank/alpha 128, trunk transformer_ref); comfy/loras/ (Comfy-format BF16 LoRA).
-- Links on the page: <https://pika.art/blog/pika-h3-flex-research>, <https://github.com/Pika-Labs/Pika-H3-Flex>, <https://dev.pika.art>.
+- Access: open. Downloads counted by Hugging Face on the read date: 141469.
+- Variants named: fl2va/: FP32 LoRA, rank/alpha 128, for the transformer trunk; ref2va/: FP32 LoRA, rank/alpha 128, for transformer_ref; comfy/loras/: BF16 ComfyUI adapters; transformer/, transformer_ref/: base checkpoints, matching Pika adapter must be applied separately; text_encoder/, vae/, audio_vae/: bundled base components.
+- Links on the page: <https://github.com/Pika-Labs/Pika-H3-Flex>, <https://pika.art/blog/pika-h3-flex-research>, <https://dev.pika.art>, <https://create.pika.art>, <https://github.com/Pika-Labs/Pika-H3-Flex/blob/main/docs/hardware.md>.
+
+- Settings, as the page gives them: Use the released six-evaluation schedule: generic six-step Euler is not equivalent. 480p/768p, 11 aspect ratios, 24 fps, requested durations 5–15 s; 124 frames for 5 s, 362 for 15 s. Ref2VA: up to 9 images, 3 videos, 3 standalone audios, 12 files total, at least one image/video; each clip 2–15 s and combined video/audio durations <=15 s each.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference; other.
+- Examples and workflows: <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_pika_h3_flex_ref2va.json>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_pika_h3_flex_fl2va.json>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_pika_h3_flex_t2v.json>, <https://huggingface.co/Pika-Labs/Pika-H3-Flex/resolve/main/assets/showcases/camera-rally.mp4>, <https://huggingface.co/Pika-Labs/Pika-H3-Flex/resolve/main/assets/showcases/balcony-orbit.mp4>, <https://huggingface.co/Pika-Labs/Pika-H3-Flex/resolve/main/assets/showcases/motion-transfer.mp4>.
 
 Memory and hardware:
 
-> "Representative 480p and 768p CLI requests passed on H100 80GB." (Pika-Labs/Pika-H3-Flex model card, read 2026-11-11)
+> "Representative 480p and 768p CLI requests passed on H100 80GB." (Pika-Labs/Pika-H3-Flex model card, read 2026-12-06)
 
 Sampling steps:
 
-> "Six generator evaluations using the released adapter's sampling schedule" (Pika-Labs/Pika-H3-Flex model card, read 2026-11-11)
+> "Generic six-step Euler sampling is not equivalent." (Pika-Labs/Pika-H3-Flex model card, read 2026-12-06)
 
 Licence, in the body of the page:
 
-> "These adapters are Model Derivatives of MiniMax H3 and are distributed under the" (Pika-Labs/Pika-H3-Flex model card, read 2026-11-11)
+> "Bundled MiniMax-H3 base components retain the MiniMax agreement." (Pika-Labs/Pika-H3-Flex model card, read 2026-12-06)
 
 Relation, built on · MiniMaxAI/MiniMax-H3:
 
-> "Pika H3 Flex is a post-trained H3 model" (Pika-Labs/Pika-H3-Flex model card, read 2026-11-11)
-
-Relation, built on · MiniMaxAI/MiniMax-H3:
-
-> "It builds on [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)" (Pika-Labs/Pika-H3-Flex model card, read 2026-11-11)
-
-Relation, needs at runtime · MiniMaxAI/MiniMax-H3 base components (bundled in the repo):
-
-> "These transformer checkpoints are base models; apply the matching Pika adapter separately." (Pika-Labs/Pika-H3-Flex model card, read 2026-11-11)
+> "It builds on [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) and generates video with synchronized stereo audio in six sampling steps." (Pika-Labs/Pika-H3-Flex model card, read 2026-12-06)
 
 Reading notes:
 
-- Repo also bundles Diffusers-format MiniMax-H3 base components (about 210 GB) beside the adapters.
-- 1080p/2K/4K, audio stems and prompt enhancement are hosted Pika API features, not in the downloadable weights.
-- Card says generic six-step Euler sampling is not equivalent to the shipped schedule.
+- Last-frame-only conditioning is also documented.
+- Marked changed in the batch, but the supplied November family record only lists repositories, not previous card content. The API last_modified date is 2026-11-07, so no post-November addition can be established from these inputs.
+- Showcases lack seeds, exact revisions and preprocessing details; the card does not guarantee reproduction. No elapsed generation time is stated.
 
 #### Pika-Labs/Pika-H3-Flex-Turbo-LoRA
 
-- Page: <https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA> · revision read: [dcacd93a50](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/blob/dcacd93a50f714ba1cd61c7ca2cc5f65e9a1ec60/README.md)
+- Page: <https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA> · revision read: [dcacd93a50](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/blob/dcacd93a50f714ba1cd61c7ca2cc5f65e9a1ec60/README.md) · read 2026-12-06 · changed since 2026-11-11
 - Created 2026-10-29, last change 2026-10-30.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: Pika-Labs/Pika-H3-Flex, lightx2v/Minimax-h3-Turbo, MiniMaxAI/MiniMax-H3, WarmBloodAban/Minimax-h3_Singularity, Iwannapose/minimax_h3_pdmd_2nfe_comfyui.
 - Weight files: 7, 20.18 GB in total. Largest: `pika_h3_flex_turbo_2step_draft_ref2va.safetensors` 3.91 GB; `pika_h3_flex_turbo_4step_fl2va.safetensors` 3.91 GB; `pika_h3_flex_turbo_4step_ref2va.safetensors` 3.91 GB; `pika_h3_flex_turbo_8step_hd_fl2va.safetensors` 3.91 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 107939.
-- Variants named: 2step_draft_ref2va (3.9 GB); 4step_fl2va; 4step_ref2va; 8step_hd_fl2va; 8step_hd_ref2va; 4step_fl2va_lite_r32 (0.31 GB); 4step_ref2va_lite_r32.
-- Links on the page: <https://huggingface.co/akhaliq/Pika-H3-Flex-Turbo-LoRA/tree/main/scripts>, <https://arxiv.org/abs/2604.16826>, <https://arxiv.org/abs/2610.11498>, <https://arxiv.org/abs/2603.08258>.
+- Access: open. Downloads counted by Hugging Face on the read date: 210609.
+- Variants named: pika_h3_flex_turbo_2step_draft_ref2va.safetensors: 2-step Ref2VA draft; pika_h3_flex_turbo_4step_fl2va.safetensors: 4-step FL2VA; pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors: 4-step compressed rank-32 FL2VA; pika_h3_flex_turbo_4step_ref2va.safetensors: 4-step Ref2VA; pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors: 4-step compressed rank-32 Ref2VA; pika_h3_flex_turbo_8step_hd_fl2va.safetensors: 8-step HD FL2VA; pika_h3_flex_turbo_8step_hd_ref2va.safetensors: 8-step HD Ref2VA.
+- Links on the page: <https://arxiv.org/abs/2604.16826>, <https://arxiv.org/abs/2610.11498>, <https://arxiv.org/abs/2603.08258>.
 
-Memory and hardware:
-
-> "Same per-step cost on identical hardware (~7 s/step H200, ~12.5 s/step A100)" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-11-11)
+- Speed, as the page states it: At CFG 1, 848×480, 121 frames with stereo audio (5 s): H200 4-step 40 s, 2-step about 25 s (14 s sampling), 8-step 70 s versus official 6-step 60 s; A100 4-step 66.0 s versus 109.3 s official.
+- Settings, as the page gives them: LoraLoaderModelOnly strength 1; match 2/4/8 steps, CFG 1, euler/lcm/res_multistep and simple. Video shift 6 FL2VA or 12 Ref2VA; audio 3. Flex baked at 0.5 for 2/4-step and 0.6 for HD; HD accepts 6–8 steps.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/akhaliq/Pika-H3-Flex-Turbo-LoRA/resolve/main/showcase_5way_singularity_4step.mp4>, <https://huggingface.co/akhaliq/Pika-H3-Flex-Turbo-LoRA/resolve/main/showcase_5way_2step_vs_official.mp4>, <https://huggingface.co/akhaliq/Pika-H3-Flex-Turbo-LoRA/resolve/main/singularity_2step_test.mp4>, <https://huggingface.co/akhaliq/Pika-H3-Flex-Turbo-LoRA/resolve/main/showcase_5way_ours_vs_pika.mp4>, <https://huggingface.co/akhaliq/Pika-H3-Flex-Turbo-LoRA/resolve/main/showcase_5way_8step_hd_vs_pika.mp4>, <https://huggingface.co/akhaliq/Pika-H3-Flex-Turbo-LoRA/resolve/main/showcase_5way_singularity_vs_pika.mp4>.
 
 Sampling steps:
 
-> "Sample: **2, 4, or 8 steps** (match the file)" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-11-11)
+> "**2, 4, or 8 steps** (match the file), **CFG 1.0**" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-12-06)
 
 Licence, in the body of the page:
 
-> "**MiniMax H3 Community License Agreement** — Model Derivative of MiniMax H3 (Section III.2); the same license applies to your use and derivatives." (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-11-11)
+> "**MiniMax H3 Community License Agreement** — Model Derivative of MiniMax H3 (Section III.2); the same license applies to your use and derivatives." (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-12-06)
 
 Release status:
 
-> "it's labeled draft for a reason" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-11-11)
+> "the 2-step file is draft-only" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-12-06)
 
 Relation, merged with · Pika-Labs/Pika-H3-Flex:
 
-> "fused with the best few-step distills for MiniMax-H3 into **single standard LoRAs**" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-11-11)
+> "[Pika H3 Flex](https://huggingface.co/Pika-H3-Flex) fused with the best few-step distills for MiniMax-H3 into **single standard LoRAs**" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-12-06)
 
-Relation, merged with · lightx2v/Minimax-h3-Turbo (v1.2 768p for FL2VA; ref2v v0.1 for Ref2VA):
+Relation, merged with · lightx2v/Minimax-h3-Turbo:
 
-> "The 4-step turbo half is lightx2v **v1.2 768p** for FL2VA" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-11-11)
+> "The 4-step turbo half is lightx2v **v1.2 768p** for FL2VA" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-12-06)
 
-Relation, merged with · pdmd2026/pdmd_2NFE_lora via Iwannapose/minimax_h3_pdmd_2nfe_comfyui:
+Relation, merged with · Iwannapose/minimax_h3_pdmd_2nfe_comfyui:
 
-> "the 2-step half is **pDMD 2-NFE** (Apache 2.0)" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-11-11)
-
-Relation, needs at runtime · MiniMaxAI/MiniMax-H3 (stock setup) and optionally WarmBloodAban/Minimax-h3_Singularity:
-
-> "Drop one file onto any stock H3 setup" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-11-11)
-
-Relation, merged with · Pika H3 Flex + turbo LoRA (per layer):
-
-> "Each file is an exact **rank-concatenation** of the two adapters, per layer:" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-11-11)
+> "Flex × [pDMD 2-NFE](https://huggingface.co/Iwannapose/minimax_h3_pdmd_2nfe_comfyui)" (Pika-Labs/Pika-H3-Flex-Turbo-LoRA model card, read 2026-12-06)
 
 Reading notes:
 
-- Card names no author. Credits are a list of sources: Pika / Mellis, Inc., LightX2V, pDMD authors. Tags include ml-intern and a 'Built with ML Intern' badge.
-- Card's showcase videos and scripts link to huggingface.co/akhaliq/Pika-H3-Flex-Turbo-LoRA, not to the Pika-Labs namespace it is hosted in.
-- Card links the source as huggingface.co/Pika-H3-Flex (no owner) while the metadata lists Pika-Labs/Pika-H3-Flex.
-- Metadata base_model also lists WarmBloodAban/Minimax-h3_Singularity and Iwannapose/minimax_h3_pdmd_2nfe_comfyui; the 2-step file is labelled draft only.
-- Card states audio degrades below about 6 steps.
+- November family already includes this repository but provides no prior variant inventory. The current card describes seven files including 2-step and lite; their novelty cannot be established. API last_modified is 2026-10-30, before the baseline, despite batch category changed.
+- Demo and script links use akhaliq rather than the current repository namespace. Audio degradation at low step counts and occasional draft failures are acknowledged.
 
 #### drawthingsai/Pika-H3-Flex
 
-- Page: <https://huggingface.co/drawthingsai/Pika-H3-Flex> · revision read: [13bcbfb31a](https://huggingface.co/drawthingsai/Pika-H3-Flex/blob/13bcbfb31a9caa78e1f4b9923d527d3dd6da12fb/README.md)
+- Page: <https://huggingface.co/drawthingsai/Pika-H3-Flex> · revision read: [13bcbfb31a](https://huggingface.co/drawthingsai/Pika-H3-Flex/blob/13bcbfb31a9caa78e1f4b9923d527d3dd6da12fb/README.md) · read 2026-11-11
 - Created 2026-11-02, last change 2026-11-02.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE-CODE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -672,6 +702,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 452.
 - Variants named: fl2va/ adapter; ref2va/ adapter; comfy/loras BF16 LoRA weights.
 - Links on the page: <https://github.com/Pika-Labs/Pika-H3-Flex>, <https://pika.art/blog/pika-h3-flex-research>, <https://huggingface.co/Pika-Labs/Pika-H3-Flex>, <https://dev.pika.art>.
+
 
 Memory and hardware:
 
@@ -713,50 +744,45 @@ Reading notes:
 
 #### multimodalart/MiniMax-H3-Pruned
 
-- Page: <https://huggingface.co/multimodalart/MiniMax-H3-Pruned> · revision read: [1a0ef5e65b](https://huggingface.co/multimodalart/MiniMax-H3-Pruned/blob/1a0ef5e65b639e84af81d883817968532180e9c7/README.md)
+- Page: <https://huggingface.co/multimodalart/MiniMax-H3-Pruned> · revision read: [1a0ef5e65b](https://huggingface.co/multimodalart/MiniMax-H3-Pruned/blob/1a0ef5e65b639e84af81d883817968532180e9c7/README.md) · read 2026-12-06 · changed since 2026-11-11
 - Created 2026-08-09, last change 2026-08-15.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
 - Weight files: 42, 132.95 GB in total. Largest: `text_encoder/model-00001-of-00012.safetensors` 4.93 GB; `text_encoder/model-00004-of-00012.safetensors` 4.88 GB; `text_encoder/model-00005-of-00012.safetensors` 4.88 GB; `text_encoder/model-00006-of-00012.safetensors` 4.88 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 4995.
-- Variants named: transformer/ (t2va, fl2va); transformer_ref/ (ref2va); text_encoder/ truncated to decoder layers 0-50.
-- Links on the page: <https://github.com/huggingface/diffusers/pull/14408>, <https://github.com/deepbeepmeep/Wan2GP>.
+- Access: open. Downloads counted by Hugging Face on the read date: 21700.
+- Variants named: transformer/: pruned T2VA/FL2VA partition, 40.24 GB; transformer_ref/: pruned Ref2VA partition, 40.24 GB; text_encoder/: truncated BF16 conditioner, 52.48 GB; adaln_affine.safetensors: basis and mean beside each transformer partition.
+- Links on the page: <https://github.com/huggingface/diffusers/pull/14398>, <https://github.com/huggingface/diffusers/pull/14408>, <https://github.com/comfyanonymous/ComfyUI>, <https://github.com/deepbeepmeep/Wan2GP>, <https://github.com/ostris/ai-toolkit>.
+
+- Speed, as the page states it: H100 80 GB, CPU offload, cached conditioning, T2VA 960x544, 124 frames, 10 steps: 94 s pruned versus 205 s released. At 20 steps, compiled steady-state INT8 ConvRot is 2.90 s/step versus compiled BF16 3.03 s/step; compilation warmup excluded.
+- Settings, as the page gives them: Usage example: 50 steps, 960x544, 124 frames, seed 42, BF16, CPU offload; trust_remote_code=True on both loading calls. LoRA loading needs diffusers PR #14408. Load/fuse LoRA before ConvRot, never fuse after rotation. Compile repeated blocks for dynamic INT8; tested torchao 0.17.
+- Tasks: t2va; fl2va (first and last frame); ref2va (omni-reference).
 
 Memory and hardware:
 
-> "pruned against **205 s** released, at a 52.7 GB peak against 65.2 GB" (multimodalart/MiniMax-H3-Pruned model card, read 2026-11-11)
+> "at a 52.7 GB peak against 65.2 GB" (multimodalart/MiniMax-H3-Pruned model card, read 2026-12-06)
 
 Sampling steps:
 
-> "num_inference_steps=50," (multimodalart/MiniMax-H3-Pruned model card, read 2026-11-11)
+> "num_inference_steps=50" (multimodalart/MiniMax-H3-Pruned model card, read 2026-12-06)
 
-Relation, repack of · MiniMaxAI/MiniMax-H3:
+Relation, built on · MiniMaxAI/MiniMax-H3:
 
-> "in diffusers format with the AdaLN input" (multimodalart/MiniMax-H3-Pruned model card, read 2026-11-11)
+> "The weights themselves come from the released bfloat16 tensors, folded in float64 and rounded to bfloat16 exactly
+   once - not from the fp16 pruned files." (multimodalart/MiniMax-H3-Pruned model card, read 2026-12-06)
 
-Relation, initialised from · Comfy-Org/MiniMax-H3 pruned format and adaln_t_table:
+Relation, needs at runtime · MiniMaxAI/MiniMax-H3:
 
-> "The pruned format is not an invention of this repo." (multimodalart/MiniMax-H3-Pruned model card, read 2026-11-11)
-
-Relation, initialised from · Wan2GP prune_checkpoint.py:
-
-> "for `prune_checkpoint.py`, the published" (multimodalart/MiniMax-H3-Pruned model card, read 2026-11-11)
-
-Relation, needs at runtime · MiniMaxAI/MiniMax-H3 VAEs, schedulers, tokenizer, processor:
-
-> "Both VAEs, both schedulers, the tokenizer and the processor are *not* duplicated here." (multimodalart/MiniMax-H3-Pruned model card, read 2026-11-11)
+> "Both VAEs, both schedulers, the tokenizer and the processor are *not* duplicated here. `modular_model_index.json`
+points those at `MiniMaxAI/MiniMax-H3`" (multimodalart/MiniMax-H3-Pruned model card, read 2026-12-06)
 
 Reading notes:
 
-- Pruned defined here: projections reduced to their reachable rank. Card: Together that is **13.03 B parameters, 39.3% of the checkpoint**.
-- Card says Not bitwise: effectively lossless in bfloat16 but not a lossless re-encoding
-- Card: every published H3 LoRA loads, pruned-trained natively and released-trained by projection
-- Needs trust_remote_code=True; text encoder kept bfloat16, quantized conditioner planned
-- Metadata license field: other (MiniMax H3 Community License); body has no licence paragraph
+- November family inventory contains this repository but no historical card text, so additions cannot be dated reliably. Current card describes conditioner truncation, LoRA projection and runtime ConvRot. API last_modified is 2026-08-15 despite batch category changed.
+- Pruning is explicitly not bitwise lossless. Re-saving a projected LoRA omits its constant terms.
 
 #### xmarre/MiniMax-H3-Pruned-Ref-Delta-Fused-r1024-ComfyUI
 
-- Page: <https://huggingface.co/xmarre/MiniMax-H3-Pruned-Ref-Delta-Fused-r1024-ComfyUI> · revision read: [f26363f0d4](https://huggingface.co/xmarre/MiniMax-H3-Pruned-Ref-Delta-Fused-r1024-ComfyUI/blob/f26363f0d42fbd46ef59008fd5e4d946ea0e9426/README.md)
+- Page: <https://huggingface.co/xmarre/MiniMax-H3-Pruned-Ref-Delta-Fused-r1024-ComfyUI> · revision read: [f26363f0d4](https://huggingface.co/xmarre/MiniMax-H3-Pruned-Ref-Delta-Fused-r1024-ComfyUI/blob/f26363f0d42fbd46ef59008fd5e4d946ea0e9426/README.md) · read 2026-11-11
 - Created 2026-08-21, last change 2026-08-28.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE_SOURCE_REVISION.txt, NOTICE.
 - `base_model` field: diffusers-modular/MiniMax-H3-Pruned-Ref-Delta-Fused-r1024, Comfy-Org/MiniMax-H3, MiniMaxAI/MiniMax-H3.
@@ -764,6 +790,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 17531.
 - Variants named: BF16; INT8; INT8 ConvRot; INT8 fc2-BF16; INT8 ConvRot fc2-BF16.
 - Links on the page: <https://huggingface.co/diffusers-modular/MiniMax-H3-Pruned-Ref-Delta-Fused-r1024>, <https://github.com/xmarre/ComfyUI-KJNodes>.
+
 
 Licence, in the body of the page:
 
@@ -787,7 +814,7 @@ Reading notes:
 
 #### MATLOWAI/minimax-h3-fused-turbo-int8-convrot
 
-- Page: <https://huggingface.co/MATLOWAI/minimax-h3-fused-turbo-int8-convrot> · revision read: [8a8dffaa0c](https://huggingface.co/MATLOWAI/minimax-h3-fused-turbo-int8-convrot/blob/8a8dffaa0cd99c6184833ae0a3b4e9b0089c17b3/README.md)
+- Page: <https://huggingface.co/MATLOWAI/minimax-h3-fused-turbo-int8-convrot> · revision read: [8a8dffaa0c](https://huggingface.co/MATLOWAI/minimax-h3-fused-turbo-int8-convrot/blob/8a8dffaa0cd99c6184833ae0a3b4e9b0089c17b3/README.md) · read 2026-11-11
 - Created 2026-08-29, last change 2026-08-30.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE-APACHE, NOTICE.
 - `base_model` field: xmarre/MiniMax-H3-Pruned-Ref-Delta-Fused-r1024-ComfyUI, diffusers-modular/MiniMax-H3-Pruned-Ref-Delta-Fused-r1024, Comfy-Org/MiniMax-H3, MiniMaxAI/MiniMax-H3 (`base_model_relation: merge`).
@@ -795,6 +822,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 402811.
 - Variants named: minimax_h3_fused_refdelta_r1024_turbo8_mystic07_int8_convrot.safetensors.
 - Links on the page: <https://github.com/matlowai/ComfyUI-MAINodes>, <https://github.com/patientx-cfz/comfyui-rocm>, <https://huggingface.co/MATLOWAI/MiniMax-H3-Motion-Adapter>.
+
 
 Memory and hardware:
 
@@ -833,7 +861,7 @@ Reading notes:
 
 #### jfar-z/MiniMax-H3-FL2VA-Ref2VA-Hybrid-NVFP4
 
-- Page: <https://huggingface.co/jfar-z/MiniMax-H3-FL2VA-Ref2VA-Hybrid-NVFP4> · revision read: [6f9b51a274](https://huggingface.co/jfar-z/MiniMax-H3-FL2VA-Ref2VA-Hybrid-NVFP4/blob/6f9b51a274f1c680d737c328fe23627fc66cda9b/README.md)
+- Page: <https://huggingface.co/jfar-z/MiniMax-H3-FL2VA-Ref2VA-Hybrid-NVFP4> · revision read: [6f9b51a274](https://huggingface.co/jfar-z/MiniMax-H3-FL2VA-Ref2VA-Hybrid-NVFP4/blob/6f9b51a274f1c680d737c328fe23627fc66cda9b/README.md) · read 2026-11-11
 - Created 2026-09-10, last change 2026-09-13.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -841,6 +869,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 22827.
 - Variants named: b15-49; b20-49; b25-49; b30-49.
 - Links on the page: <https://huggingface.co/smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models>, <https://huggingface.co/lilcheaty/MiniMax-H3-NVFP4>.
+
 
 Memory and hardware:
 
@@ -873,6 +902,767 @@ Reading notes:
 - Card says no interpolation, dequantization, requantization, fine-tuning or curve rebasing was performed
 - Card says FL2VA and Ref2VA use different AdaLN timestep tables; the FL2VA table is kept
 
+#### ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused
+
+- Page: <https://huggingface.co/ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused> · revision read: [1a373b5149](https://huggingface.co/ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused/blob/1a373b5149f484cd4f5360267b8e72e327d2b2a1/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-19, last change 2026-12-06.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: multimodalart/MiniMax-H3-Pruned.
+- Weight files: 4, 40.24 GB in total. Largest: `diffusion_pytorch_model-00001-of-00004.safetensors` 10.72 GB; `diffusion_pytorch_model-00003-of-00004.safetensors` 10.66 GB; `diffusion_pytorch_model-00002-of-00004.safetensors` 10.51 GB; `diffusion_pytorch_model-00004-of-00004.safetensors` 8.34 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 2787.
+- Variants named: ClipProj v3.1: optional 4B/8B projection and MLP files in a disabled code branch; not checkpoint variants..
+
+- Settings, as the page gives them: UI default: 8 steps, adjustable 1 to 16; 24 fps; duration 6 to 9 s, default 7.5 s, snapped to 17n+5 frames. Default canvas 1536×896, with landscape, portrait and square presets. First frame required; last frame optional.
+- Tasks: i2va (first frame); fl2va (first and last frame).
+- The page presents the release as uncensored or adult.
+
+Sampling steps:
+
+> "steps = gr.Slider(1, 16, value=8, step=1, label="Steps")" (ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused model card, read 2026-12-06)
+
+Relation, built on · multimodalart/MiniMax-H3-Pruned:
+
+> "base_model: multimodalart/MiniMax-H3-Pruned" (ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused model card, read 2026-12-06)
+
+Relation, needs at runtime · ibyteohdear/qwen3_vl_32b_bnb_nf4:
+
+> "TEXT_REPO = "ibyteohdear/qwen3_vl_32b_bnb_nf4"" (ibyteohdear/MiniMax-H3-Pruned-DMD-FL2VA-Turbo-Fused model card, read 2026-12-06)
+
+Reading notes:
+
+- The card gives no fusion recipe or measured speed. Type is left as other because the code does not establish how the checkpoint was trained or merged.
+- All ADAPTERS entries are commented out; they are optional external examples, not evidence that these LoRAs are fused into the weights.
+- The UI advertises ClipProj v3.1 but CLIP = False. The API lists four transformer shards, 40.24 GB total.
+
+#### ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused
+
+- Page: <https://huggingface.co/ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused> · revision read: [3cc723914f](https://huggingface.co/ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused/blob/3cc723914f3d4871a4e667d626534dd14c31230b/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-16, last change 2026-12-06.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: multimodalart/MiniMax-H3-Pruned.
+- Weight files: 4, 40.24 GB in total. Largest: `diffusion_pytorch_model-00001-of-00004.safetensors` 10.72 GB; `diffusion_pytorch_model-00003-of-00004.safetensors` 10.66 GB; `diffusion_pytorch_model-00002-of-00004.safetensors` 10.51 GB; `diffusion_pytorch_model-00004-of-00004.safetensors` 8.34 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 2267.
+- Variants named: diffusion_pytorch_model-0000N-of-00004.safetensors: four shards of the diffusers transformer (40.24 GB in total according to the API).
+
+- Settings, as the page gives them: Gradio defaults: steps slider 1 to 16 with default 8; durations 6 to 9 s (default 7.5 s) at 24 fps; resolution tiers super/ultra/high/medium/low (e.g. super 16:9 = 1536x896); first-frame image required, last frame optional; optional prompt enhancer (default temperature 0.4).
+- Tasks: i2va (first frame, required); fl2va (last frame optional).
+- The page presents the release as uncensored or adult.
+
+Memory and hardware:
+
+> "# settings depend on ram" (ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused model card, read 2026-12-06)
+
+Sampling steps:
+
+> "steps = gr.Slider(1, 16, value=8, step=1, label="Steps")" (ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused model card, read 2026-12-06)
+
+Relation, built on · multimodalart/MiniMax-H3-Pruned:
+
+> "base_model: multimodalart/MiniMax-H3-Pruned" (ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused model card, read 2026-12-06)
+
+Relation, needs at runtime · ibyteohdear/h3-turbo-diffusers:
+
+> "LORA_REPO = "ibyteohdear/h3-turbo-diffusers"" (ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused model card, read 2026-12-06)
+
+Relation, needs at runtime · ibyteohdear/qwen3_vl_32b_bnb_nf4:
+
+> "TEXT_REPO = "ibyteohdear/qwen3_vl_32b_bnb_nf4"" (ibyteohdear/MiniMax-H3-Pruned-LightX8-hybrid-Fused model card, read 2026-12-06)
+
+Reading notes:
+
+- Name suggests a pruned, LightX 8-step hybrid fused model; the card text does not say so or explain what was fused.
+- The ADAPTERS list in the script is entirely commented out (many NSFW-oriented LoRA file names), so the shipped script merges none of them; the script's subtitle says "Qwen3-VL + ClipProj v3.1 + 8 step Lightning".
+- Tags include 10eros and not-for-all-audiences. No licence text, no speed or VRAM figure.
+
+#### Winnougan/Cobijada_Minimax-H3_Hybrid_Pruned_ComfyUI
+
+- Page: <https://huggingface.co/Winnougan/Cobijada_Minimax-H3_Hybrid_Pruned_ComfyUI> · revision read: [d14d58723e](https://huggingface.co/Winnougan/Cobijada_Minimax-H3_Hybrid_Pruned_ComfyUI/blob/d14d58723efadf84de98bc2c3a3613cfedea4d04/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-22, last change 2026-09-23.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 3, 73.74 GB in total. Largest: `Cobijada_H3_Hybrid_Uncensored_pruned_hybrid_BF16_pruned.safetensors` 40.23 GB; `Cobijada_H3_Hybrid_Uncensored_pruned_hybrid_int8_convrot_pruned.safetensors` 20.97 GB; `Cobijada_H3_Hybrid_Uncensored_pruned_hybrid_w4a8_convrot_pruned.safetensors` 12.54 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 347334.
+- Variants named: Cobijada_H3_Hybrid_Uncensored_pruned_hybrid_BF16_pruned.safetensors: full-precision pruned hybrid; Cobijada_H3_Hybrid_Uncensored_pruned_hybrid_int8_convrot_pruned.safetensors: INT8 conversion of hybrid; Cobijada_H3_Hybrid_Uncensored_pruned_hybrid_w4a8_convrot_pruned.safetensors: W4A8 conversion of hybrid.
+
+- Settings, as the page gives them: Use normal MiniMax H3 checkpoint loader in ComfyUI; no custom node needed for the hybrid. Reference-conditioned and first/last-keyframe workflows use the same checkpoint. No step count, sampler or guidance prescription.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference.
+- The page presents the release as uncensored or adult.
+
+Licence, in the body of the page:
+
+> "This merge, the quantized conversions, and this repository are released under **Apache 2.0**. The underlying MiniMax H3 weights remain subject to MiniMax's own original license terms — please review those separately before use." (Winnougan/Cobijada_Minimax-H3_Hybrid_Pruned_ComfyUI model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3 FL checkpoint:
+
+> "This hybrid uses the **FL checkpoint as the base** for the entire network" (Winnougan/Cobijada_Minimax-H3_Hybrid_Pruned_ComfyUI model card, read 2026-12-06)
+
+Relation, merged with · MiniMax H3 REF checkpoint:
+
+> "the **`adaln_proj` weights for transformer blocks 25–49 (the later half of the network) taken from the REF checkpoint** instead." (Winnougan/Cobijada_Minimax-H3_Hybrid_Pruned_ComfyUI model card, read 2026-12-06)
+
+Reading notes:
+
+- Source repository IDs for the uncensored pruned input checkpoints are not specified. No memory, runtime or sampling measurements.
+
+
+### Sulphur-3
+
+- Not in the starting tree.
+- Status: verified.
+
+#### chinmankokumin/Sulphur-3_ref2va_w4a8
+
+- Page: <https://huggingface.co/chinmankokumin/Sulphur-3_ref2va_w4a8> · revision read: [56dfb4a14e](https://huggingface.co/chinmankokumin/Sulphur-3_ref2va_w4a8/blob/56dfb4a14e216cd8f36aa975ea63922782c0f183/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-22, last change 2026-11-22.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: SulphurAI/Sulphur-3.
+- Weight files: 1, 11.43 GB in total. Largest: `s3_ref2va_w4a8.safetensors` 11.43 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Model card: not read.
+
+#### SulphurAI/Sulphur-3
+
+- Page: <https://huggingface.co/SulphurAI/Sulphur-3> · revision read: [988224b991](https://huggingface.co/SulphurAI/Sulphur-3/blob/988224b9913740d60ee54b5a53c7a892467edc76/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-10-31, last change 2026-11-21.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 22, 276.53 GB in total. Largest: `s3_raw.safetensors` 40.23 GB; `s3_ref2va.safetensors` 40.23 GB; `s3.safetensors` 40.23 GB; `experimental/s3k8.safetensors` 34.05 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1258350.
+- Variants named: s3.safetensors: recommended checkpoint; s3_raw.safetensors: without RL LoRA; s3_ref2va.safetensors: Ref2VA variant, not trained; s3_raw_lora.safetensors: raw model as LoRA; s3_corrector.safetensors: optional corrector also usable with other H3 models; S3_ComfyUI.zip: corrector nodes and workflow; quantized/: lower-VRAM options, individual files not described; experimental/: experimental files, not individually described.
+
+- Settings, as the page gives them: Run s3 like a regular H3 model. Optional corrector requires S3_ComfyUI.zip nodes/workflow and placement in ComfyUI/models/h3_correctors/.
+- Tasks: ref2va (omni-reference).
+- The page presents the release as uncensored or adult.
+
+Licence, in the body of the page:
+
+> "Sulphur 3 is a derivative of MiniMax H3 and is released under the MiniMax H3 Community License." (SulphurAI/Sulphur-3 model card, read 2026-12-06)
+
+Release status:
+
+> "Ref2VA variant, not trained" (SulphurAI/Sulphur-3 model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3:
+
+> "An uncensored video generation model based on MiniMax H3." (SulphurAI/Sulphur-3 model card, read 2026-12-06)
+
+Reading notes:
+
+- Ref2VA is listed but explicitly untrained. Other H3 tasks and sampler settings are not spelled out.
+- The card does not explain the training method or quantify its lower-VRAM options; type other avoids inferring a full fine-tune.
+
+#### chdp207/Sulphur-3
+
+- Page: <https://huggingface.co/chdp207/Sulphur-3> · revision read: [328c55df0d](https://huggingface.co/chdp207/Sulphur-3/blob/328c55df0d0f8859600db9240b4a2cb0cf0eae71/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-22, last change 2026-11-22.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 22, 276.53 GB in total. Largest: `s3_raw.safetensors` 40.23 GB; `s3_ref2va.safetensors` 40.23 GB; `s3.safetensors` 40.23 GB; `experimental/s3k8.safetensors` 34.05 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 2902.
+- Variants named: s3.safetensors: recommended model; s3_raw.safetensors: without RL LoRA; s3_ref2va.safetensors: untrained Ref2VA variant; s3_raw_lora.safetensors: s3_raw as LoRA; s3_corrector.safetensors: optional corrector, also works with other H3 models; S3_ComfyUI.zip: nodes and workflow for corrector; quantized/: lower-VRAM options, individual formats not described; experimental/: optional experimental files.
+
+- Settings, as the page gives them: Run s3.safetensors as regular H3; corrector optional, placed in ComfyUI/models/h3_correctors/ with nodes/workflow from S3_ComfyUI.zip. No steps/sampler/CFG given.
+- Tasks: other; ref2va (omni-reference).
+- The page presents the release as uncensored or adult.
+
+Memory and hardware:
+
+> "We also include lower vram options in `quantized/`" (chdp207/Sulphur-3 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Sulphur 3 is a derivative of MiniMax H3 and is released under the MiniMax H3 Community License." (chdp207/Sulphur-3 model card, read 2026-12-06)
+
+Release status:
+
+> "Ref2VA variant, not trained" (chdp207/Sulphur-3 model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3:
+
+> "An uncensored video generation model based on MiniMax H3." (chdp207/Sulphur-3 model card, read 2026-12-06)
+
+Reading notes:
+
+- Publisher identity and mirror status are not established by the body: the repository owner is chdp207 while the card links FusionCow11. No quote supports claiming a repack of SulphurAI. Ref2VA is listed but explicitly untrained.
+
+
+### javawock7618 ComfyUI workflows
+
+- Not in the starting tree.
+- Status: verified.
+
+#### javawock7618/comfy-MiniMax-H3-workflows
+
+- Page: <https://huggingface.co/javawock7618/comfy-MiniMax-H3-workflows> · revision read: [c567ae36cd](https://huggingface.co/javawock7618/comfy-MiniMax-H3-workflows/blob/c567ae36cdb9e60861f6573a819059c5c56ab95d/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-06, last change 2026-12-05.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: none listed by the API.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: MiniMax_int8_I2V-javanoYYMM.x.json: FLF/I2V with Extend, ControlNet Union V2V, Latent Upscaler; MiniMax_int8_R2V-javanoYYMM.x.json: reference-guided video with optional Reference LoRA; MiniMax_R2V-jvX-javanoYYMM.x.json: R2V variant on ComfyUI-jvXnodes; MiniMax_ComfyUI-H3-Context-Chain-jvX-javanoYYMM.x.json: Ref2VA, 15+ second videos in a single chunk; MiniMax_ComfyUI-H3-Refiner-jvX-javanoYYMM.x.json: face and hand refinement; MiniMax_ComfyUI-H3-Edit-javanoYYMM.x.json: all-in-one video edit (SAM 3.1 masking, vfx_lora); MiniMax_int8_Bridge-javanoYYMM.x.json and MiniMax_ComfyUI-H3-Bridge-javanoYYMM.x.json: transition between Video A and Video B; MiniMax_int8_FR-javanoYYMM.x.json: Face Refine; MiniMax_int8_TTS-javanoYYMM.x.json: audio-only speech.
+- Links on the page: <https://github.com/javawock7618/ComfyUI-H3-Edit>, <https://github.com/javawock7618/ComfyUI-H3-Bridge>, <https://github.com/javawock7618/ComfyUI-H3-Refiner>, <https://github.com/javawock7618/ComfyUI-H3-Context-Chain>, <https://github.com/javawock7618/ComfyUI-jvXnodes>, <https://github.com/xmarre/ComfyUI-Spectrum-MiniMax-H3>, <https://github.com/veda-sparse/Veda-on-ComfyUI>, <https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler>.
+
+- Settings, as the page gives them: Pika H3 Flex Turbo LoRA loaded with LoraLoaderModelOnly, typically strength 1.0, CFG 1.0, simple scheduler, 2/4/8 steps depending on variant; optional Reference LoRA minimax_h3_ref_lora_rank_256_bf16.safetensors; native Block Sparse Attention; Edit frames snapped to the 17k+5 grid.
+- Tasks: i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); video edit; other (bridge between two clips, extend, face and hand refinement, audio-only TTS, V2V ControlNet).
+
+Memory and hardware:
+
+> "Suitable for systems with limited VRAM relative to full-precision configurations." (javawock7618/comfy-MiniMax-H3-workflows model card, read 2026-12-06)
+
+Sampling steps:
+
+> "Match the step count (`2`, `4`, or `8`) and recommended sampler/scheduler settings (`CFG 1.0`, `simple` scheduler, and appropriate flow/audio shift values) for the selected variant." (javawock7618/comfy-MiniMax-H3-workflows model card, read 2026-12-06)
+
+Release status:
+
+> "The published R2VA Preview is an experimental configuration associated with a Turbo-LoRA setup." (javawock7618/comfy-MiniMax-H3-workflows model card, read 2026-12-06)
+
+Relation, needs at runtime · Comfy-Org/MiniMax-H3:
+
+> "**Base model:** https://huggingface.co/Comfy-Org/MiniMax-H3" (javawock7618/comfy-MiniMax-H3-workflows model card, read 2026-12-06)
+
+Relation, needs at runtime · Alissonerdx/Minimax-H3-ComfyUI:
+
+> "`vfx_lora` (`vfx_edit`):** https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI" (javawock7618/comfy-MiniMax-H3-workflows model card, read 2026-12-06)
+
+Reading notes:
+
+- Repository created 2026-08-06, last modified 2026-12-05 (listed as an older repository the November atlas had missed); API shows no weight files.
+- The card lists many external pieces the workflows can use: Spectrum, DMAD, Pika H3 Flex Turbo LoRA, Veda Sparse Attention, Fun ControlNet Union (Kijai/MiniMax-H3-experimental), Latent Upscaler (LBH-123-AI), Face Refine (Carasibana), Switchboard.
+- No licence, speed or VRAM figures are given.
+
+
+### ibyteohdear Sulphur hybrid
+
+- Not in the starting tree.
+- Status: verified.
+
+#### ibyteohdear/Sulphur-3-hybrid-dmd-turbo-fl2va
+
+- Page: <https://huggingface.co/ibyteohdear/Sulphur-3-hybrid-dmd-turbo-fl2va> · revision read: [b9de6af961](https://huggingface.co/ibyteohdear/Sulphur-3-hybrid-dmd-turbo-fl2va/blob/b9de6af961ce190d60eb15207d541ff0b521a905/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-26, last change 2026-12-06.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: multimodalart/MiniMax-H3-Pruned.
+- Weight files: 5, 40.24 GB in total. Largest: `diffusion_pytorch_model-00004-of-00005.safetensors` 9.97 GB; `diffusion_pytorch_model-00003-of-00005.safetensors` 9.97 GB; `diffusion_pytorch_model-00001-of-00005.safetensors` 9.94 GB; `diffusion_pytorch_model-00002-of-00005.safetensors` 9.74 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 2130.
+
+- Settings, as the page gives them: Script defaults: 8 steps (slider 1–16), 24 fps, 7.5 seconds (6–9 selectable), 1536×896 landscape; portrait and square presets also provided. Frames are rounded until frames % 17 == 5. INT8 weight-only transformer quantization and block-level CPU offload are enabled.
+- Tasks: i2va (first frame); fl2va (first and last frame).
+- The page presents the release as uncensored or adult.
+
+Sampling steps:
+
+> "steps = gr.Slider(1, 16, value=8, step=1, label="Steps")" (ibyteohdear/Sulphur-3-hybrid-dmd-turbo-fl2va model card, read 2026-12-06)
+
+Relation, built on · multimodalart/MiniMax-H3-Pruned:
+
+> "base_model: multimodalart/MiniMax-H3-Pruned" (ibyteohdear/Sulphur-3-hybrid-dmd-turbo-fl2va model card, read 2026-12-06)
+
+Relation, needs at runtime · ibyteohdear/qwen3_vl_32b_bnb_nf4:
+
+> "TEXT_REPO = "ibyteohdear/qwen3_vl_32b_bnb_nf4"" (ibyteohdear/Sulphur-3-hybrid-dmd-turbo-fl2va model card, read 2026-12-06)
+
+Relation, needs at runtime · MiniMaxAI/MiniMax-H3:
+
+> "vae = AutoencoderKLMiniMaxH3.from_pretrained(
+    "MiniMaxAI/MiniMax-H3",
+    subfolder="vae"," (ibyteohdear/Sulphur-3-hybrid-dmd-turbo-fl2va model card, read 2026-12-06)
+
+Reading notes:
+
+- The ADAPTERS list is entirely commented out. Its many filenames are not active merges or documented release variants.
+- The UI advertises ClipProj v3.1 but CLIP = False; the active encoder is the 32B NF4 repository.
+- The name suggests Sulphur and DMD, but the card does not establish their weight lineage. A separate family avoids asserting an undocumented derivative relationship.
+- The text-to-video tag conflicts with the script requiring a first frame.
+
+#### ibyteohdear/Sulphur3-hybrid-vbvr-dmd-turbo-fl2va
+
+- Page: <https://huggingface.co/ibyteohdear/Sulphur3-hybrid-vbvr-dmd-turbo-fl2va> · revision read: [a135fe2c91](https://huggingface.co/ibyteohdear/Sulphur3-hybrid-vbvr-dmd-turbo-fl2va/blob/a135fe2c915407f29f19d70c96b33cafa8a40df6/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-30, last change 2026-12-06.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: multimodalart/MiniMax-H3-Pruned.
+- Weight files: 5, 40.24 GB in total. Largest: `diffusion_pytorch_model-00004-of-00005.safetensors` 9.97 GB; `diffusion_pytorch_model-00003-of-00005.safetensors` 9.97 GB; `diffusion_pytorch_model-00001-of-00005.safetensors` 9.94 GB; `diffusion_pytorch_model-00002-of-00005.safetensors` 9.74 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 3605.
+
+- Settings, as the page gives them: Script defaults: 8 steps (slider 1–16), 24 fps, 7.5 seconds (6–9), frames rounded upward to 17n+5, 1536×896 landscape; portrait and square profiles also provided. CPU block offload, one block per group, use_stream=False.
+- Tasks: i2va (first frame); fl2va (first and last frame).
+- The page presents the release as uncensored or adult.
+
+Sampling steps:
+
+> "steps = gr.Slider(1, 16, value=8, step=1, label="Steps")" (ibyteohdear/Sulphur3-hybrid-vbvr-dmd-turbo-fl2va model card, read 2026-12-06)
+
+Relation, built on · multimodalart/MiniMax-H3-Pruned:
+
+> "base_model: multimodalart/MiniMax-H3-Pruned" (ibyteohdear/Sulphur3-hybrid-vbvr-dmd-turbo-fl2va model card, read 2026-12-06)
+
+Relation, needs at runtime · ibyteohdear/qwen3_vl_32b_bnb_nf4:
+
+> "TEXT_REPO = "ibyteohdear/qwen3_vl_32b_bnb_nf4"" (ibyteohdear/Sulphur3-hybrid-vbvr-dmd-turbo-fl2va model card, read 2026-12-06)
+
+Reading notes:
+
+- The second script points BASE_REPO to ibyteohdear/Sulphur-3-hybrid-dmd-turbo-fl2va, a different repository. Both scripts set CLIP=False despite the UI advertising ClipProj, and every ADAPTERS entry is commented out. These commented candidates are not documented released variants.
+- The text-to-video tag is not supported by the shown entry point, which rejects a missing first image. No generation timing is given. API lists five transformer shards.
+
+
+### smhfacct FL2VA/Ref2VA hybrids
+
+- Not in the starting tree.
+- Status: verified.
+
+#### smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models
+
+- Page: <https://huggingface.co/smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models> · revision read: [a36feb17fb](https://huggingface.co/smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models/blob/a36feb17fbd1f20ff4bdd509ccd07e2b7b585a38/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-11, last change 2026-08-16.
+- Licence fields: `license: other`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMax-H3-fl2va, MiniMax-H3-ref2va.
+- Weight files: 4, 83.88 GB in total. Largest: `minimax_h3_hybrid_fl2va_ref2va_b15-49-int8.safetensors` 20.97 GB; `minimax_h3_hybrid_fl2va_ref2va_b20-49-int8.safetensors` 20.97 GB; `minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors` 20.97 GB; `minimax_h3_hybrid_fl2va_ref2va_b30-49-int8.safetensors` 20.97 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: minimax_h3_hybrid_fl2va_ref2va_b30-49-int8.safetensors: Ref2VA AdaLN from blocks 30–49, FL2VA elsewhere; minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors: Ref2VA AdaLN from blocks 25–49, FL2VA elsewhere; minimax_h3_hybrid_fl2va_ref2va_b20-49-int8.safetensors: Ref2VA AdaLN from blocks 20–49, FL2VA elsewhere; minimax_h3_hybrid_fl2va_ref2va_b15-49-int8.safetensors: Ref2VA AdaLN from blocks 15–49, FL2VA elsewhere.
+
+- Settings, as the page gives them: Try b25-49 first; b20-49 or b15-49 for stronger reference adherence. No sampler or step count specified.
+- Tasks: t2va; ref2va (omni-reference); audio reference.
+
+Licence, in the body of the page:
+
+> "Inherits all licensing terms and usage restrictions of the original MiniMax H3 `fl2va` and `ref2va` checkpoints." (smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models model card, read 2026-12-06)
+
+Release status:
+
+> "This is an experimental merge based on empirical, subjective comparison rather than a principled or exhaustively validated method." (smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models model card, read 2026-12-06)
+
+Relation, merged with · MiniMax H3 fl2va / ref2va:
+
+> "Built entirely from MiniMax's original H3 `fl2va` and `ref2va` checkpoints." (smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models model card, read 2026-12-06)
+
+Reading notes:
+
+- Prose says two variants and both repeatedly, but the table and API list four. No hardware, speed or sampling benchmark is given.
+- Source names are not repository IDs in the front matter. Separate family reflects this publisher’s specific block-selection recipe.
+
+
+### Agnes H3 sparse MoE
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Agnes-AI/Agnes-Video-H3-MoE
+
+- Page: <https://huggingface.co/Agnes-AI/Agnes-Video-H3-MoE> · revision read: [25012eb29c](https://huggingface.co/Agnes-AI/Agnes-Video-H3-MoE/blob/25012eb29c1beebd665a2799ee3ecbc4351960d8/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-20, last change 2026-11-20.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE, deploy/LICENSE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: finetune`).
+- Weight files: 30, 144.67 GB in total. Largest: `FL2VA/video_vae/source/model.safetensors` 10.42 GB; `FL2VA/transformer/model-00001-of-00013.safetensors` 5.23 GB; `FL2VA/transformer/model-00004-of-00013.safetensors` 5.16 GB; `FL2VA/transformer/model-00005-of-00013.safetensors` 5.16 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 3730.
+- Variants named: FL2VA/: original dense transformer, encoders and VAEs; init.json: expert mapping and router initialization; step-60.safetensors: trained routers and rank-64 LoRA; deploy/: reference DiffSynth loader and inference code.
+
+- Settings, as the page gives them: 480×832, 90 or 124 frames, 50 denoising steps, inference CFG 1, video shift 12/audio shift 3, 24 fps, 32 kHz audio; frames %17==5, dimensions divisible by 32. Optional --first and --last.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); other.
+- Examples and workflows: <https://huggingface.co/Agnes-AI/Agnes-Video-H3-MoE/resolve/main/examples/case603.mp4>, <https://huggingface.co/Agnes-AI/Agnes-Video-H3-MoE/resolve/main/examples/case674.mp4>, <https://huggingface.co/Agnes-AI/Agnes-Video-H3-MoE/resolve/main/examples/case710.mp4>.
+
+Memory and hardware:
+
+> "It uses CPU offloading and can need substantial CPU RAM, GPU memory, and disk space." (Agnes-AI/Agnes-Video-H3-MoE model card, read 2026-12-06)
+
+Sampling steps:
+
+> "**50 denoising steps**" (Agnes-AI/Agnes-Video-H3-MoE model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "MiniMax-H3 and derivatives are governed by the [MiniMax H3 Community License Agreement](LICENSE), including its redistribution and use restrictions." (Agnes-AI/Agnes-Video-H3-MoE model card, read 2026-12-06)
+
+Release status:
+
+> "this exact release configuration has not yet been validated end to end." (Agnes-AI/Agnes-Video-H3-MoE model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3:
+
+> "This experimental checkpoint converts the FFNs in blocks 15–34 of [MiniMax-H3 FL2VA](https://huggingface.co/MiniMaxAI/MiniMax-H3) to **token-level sparse MoE**." (Agnes-AI/Agnes-Video-H3-MoE model card, read 2026-12-06)
+
+Reading notes:
+
+- Batch ecosystem label mirror does not describe the card: it is a composite MoE package; loading FL2VA alone runs the original dense model.
+- Example clips used an internal AdaLN path not provided. No measured quality, speed or memory improvement claimed; active parameter counts are not benchmarks. Card estimates full package ~135 GB, API weight sum is 144.67 GB. No dataset provenance or SGLang MoE adapter included.
+
+
+### OliviaRossi merges
+
+- Not in the starting tree.
+- Status: verified.
+
+#### OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion
+
+- Page: <https://huggingface.co/OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion> · revision read: [777511961b](https://huggingface.co/OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion/blob/777511961b98ff813f34c64f16ce2c4d9c2e6aa7/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-24, last change 2026-12-05.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3, SulphurAI/Sulphur-3, TenStrip/10Eros-Max, WarmBloodAban/Minimax-h3_Singularity.
+- Weight files: 6, 118.11 GB in total. Largest: `Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_bf16.safetensors` 40.31 GB; `Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors` 21.06 GB; `Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_h3tiny17b_int8_convrot.safetensors` 17.17 GB; `Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_pruned_w6a8_g32.safetensors` 16.07 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_bf16.safetensors: Pruned 50-block ComfyUI BF16 diffusion model (FP32 rank-8 AdaLN projections).; s3_10ErosMax_SingularityV2_TriPRISM_turbofusion8s_realism15_int8_convrot.safetensors: 50-block native INT8 ConvRot (`int8_tensorwise`, `convrot_groupsize=256`).; Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_pruned_w6a8_g32.safetensors: 50-block **W6A8** (`w6a8_int8`, `group_size=32`, `convrot_groupsize=256`, 208 quantized layers + INT8 `token_refiner`, mean rel L2 err `2.289%`). Requires ComfyUI with native `w6a8_int8` support (`>= v0.45.0`, Ampere SM 80+ recommended).; Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_pruned_w4a8_mixed.safetensors: 50-block **W4A8 Mixed** (`asym_w4a8_int8`, `group_size=16`, `convrot_groupsize=256`, 16-entry codebook, 200 quantized layers, mean rel L2 err `7.315%`). Loads natively on ComfyUI `>= v0.31.0` (or via `ComfyUI-W4A8-Loader`).; Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_h3tiny17b_int8_convrot.safetensors: **H3-Tiny 17B-style Depth-Pruned INT8 ConvRot** (42 blocks; drops `[6, 7, 8, 9, 10, 11, 13, 15]` training-free per `fuyi25/MiniMax-H3-Tiny`, then MSE-clipped `int8_tensorwise` ConvRot across 176 layers, mean rel L2 err `0.914%`). Loads natively via standard **Load Diffusion Model**.; Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_h3tiny17b_w4a8_mixed.safetensors: **H3-Tiny 17B-style Depth-Pruned asym_w4a8_int8** (42 blocks; drops `[6, 7, 8, 9, 10, 11, 13, 15]` training-free per `fuyi25/MiniMax-H3-Tiny`, then MSE-clipped `int8_tensorwise` ConvRot across 176 layers, mean rel L2 err `0.914%`). Loads natively via standard **Load Diffusion Model**.; merge_report.json` / `quant_report.json: Merge and quantization telemetry..
+
+- Settings, as the page gives them: 8 steps, Euler, video flow shift 12/audio shift 3; UNETLoader. W6A8 needs native w6a8_int8 support in ComfyUI ≥0.45.0; W4A8 Mixed native ≥0.31.0 or ComfyUI-W4A8-Loader.
+- Tasks: t2va; i2va (first frame); ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion/resolve/main/SkinSample01.mp4>, <https://huggingface.co/OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion/resolve/main/SkinSample02.mp4>.
+
+Memory and hardware:
+
+> "Ampere SM 80+ recommended" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion model card, read 2026-12-06)
+
+Sampling steps:
+
+> "**8 steps**, **Euler**, video flow shift **12**, audio flow shift **3**." (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Inherits the **MiniMax H3 Community License** and upstream source model/LoRA/H3-Tiny licenses." (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion model card, read 2026-12-06)
+
+Relation, merged with · Sulphur-3:
+
+> "3-way **Tri-PRISM** merge of `Sulphur-3`, `10Eros-Max 8stepTurbo`, and `Singularity V2 (ref2va)`" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion model card, read 2026-12-06)
+
+Relation, merged with · 10Eros-Max 8stepTurbo:
+
+> "3-way **Tri-PRISM** merge of `Sulphur-3`, `10Eros-Max 8stepTurbo`, and `Singularity V2 (ref2va)`" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion model card, read 2026-12-06)
+
+Relation, merged with · Singularity V2 (ref2va):
+
+> "3-way **Tri-PRISM** merge of `Sulphur-3`, `10Eros-Max 8stepTurbo`, and `Singularity V2 (ref2va)`" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion model card, read 2026-12-06)
+
+Relation, merged with · LightX2V Turbo-Fusion 8-step:
+
+> "**LightX2V Turbo-Fusion 8-step** (`@ 1.0`), and **MMH3 Realism Slider** (`@ 1.5`) baked in." (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion model card, read 2026-12-06)
+
+Relation, merged with · MMH3 Realism Slider:
+
+> "**MMH3 Realism Slider** (`@ 1.5`) baked in." (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion model card, read 2026-12-06)
+
+Reading notes:
+
+- Card’s short INT8 filename differs from API’s Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors.
+- The H3-Tiny W4A8 description repeats INT8 quantizer details and the same 0.914% error as the INT8 variant, leaving its exact quantization description ambiguous. No timing benchmark.
+
+#### OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism
+
+- Page: <https://huggingface.co/OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism> · revision read: [73d20191c9](https://huggingface.co/OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism/blob/73d20191c91a83549233d6979b574cbc706b6a80/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-24, last change 2026-11-24.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3, SulphurAI/Sulphur-3, TenStrip/10Eros-Max, WarmBloodAban/Minimax-h3_Singularity.
+- Weight files: 2, 61.37 GB in total. Largest: `Sulphur3_10ErosMax_SingularityV2_TriPRISM_dmad_pdmd_realism_bf16.safetensors` 40.31 GB; `Sulphur3_10ErosMax_SingularityV2_TriPRISM_dmad_pdmd_realism_int8_convrot.safetensors` 21.06 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: s3_10ErosMax_SingularityV2_TriPRISM_dmad085_pdmd0333_realism15_bf16.safetensors: pruned BF16, FP32 rank-8 AdaLN; s3_10ErosMax_SingularityV2_TriPRISM_dmad085_pdmd0333_realism15_int8_convrot.safetensors: native INT8 ConvRot, 200 block linears; merge_report.json: merge and quantization telemetry.
+
+- Settings, as the page gives them: ComfyUI ≥0.27.0 for native INT8 ConvRot; put in diffusion_models and load using UNETLoader. No sampling count or CFG prescribed.
+- Tasks: t2va; i2va (first frame); ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism/resolve/main/SkinSample.mp4>.
+
+Licence, in the body of the page:
+
+> "Inherits the **MiniMax H3 Community License** and upstream source model/LoRA licenses." (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism model card, read 2026-12-06)
+
+Relation, merged with · Sulphur-3:
+
+> "3-way **Tri-PRISM** merge of `Sulphur-3`, `10Eros-Max 8stepTurbo`, and `Singularity V2 (ref2va)`" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism model card, read 2026-12-06)
+
+Relation, merged with · 10Eros-Max 8stepTurbo:
+
+> "3-way **Tri-PRISM** merge of `Sulphur-3`, `10Eros-Max 8stepTurbo`, and `Singularity V2 (ref2va)`" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism model card, read 2026-12-06)
+
+Relation, merged with · Singularity V2 (ref2va):
+
+> "3-way **Tri-PRISM** merge of `Sulphur-3`, `10Eros-Max 8stepTurbo`, and `Singularity V2 (ref2va)`" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism model card, read 2026-12-06)
+
+Relation, merged with · ZhengmingYu/DMAD:
+
+> "`ZhengmingYu/DMAD/minimax_h3/dmad_minimax_h3_8step_full_critic_comfyui.safetensors` @ `0.85`" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism model card, read 2026-12-06)
+
+Relation, merged with · Iwannapose/minimax_h3_pdmd_4nfe_comfyui:
+
+> "`Iwannapose/minimax_h3_pdmd_4nfe_comfyui/minimax_h3_pdmd_4nfe_comfyui_v6.safetensors` @ `0.333`" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism model card, read 2026-12-06)
+
+Relation, merged with · MMH3-RealismSlider-V1.safetensors:
+
+> "`MMH3-RealismSlider-V1.safetensors` @ `1.5`" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism model card, read 2026-12-06)
+
+Reading notes:
+
+- API filenames use Sulphur3_10ErosMax_SingularityV2_TriPRISM_dmad_pdmd_realism_* rather than the card’s s3_*_dmad085_pdmd0333_realism15_* names. Source adapter names contain step counts, but the card does not prescribe an inference step count.
+
+#### OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge
+
+- Page: <https://huggingface.co/OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge> · revision read: [92989bd868](https://huggingface.co/OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge/blob/92989bd86874f6c7793d9bbad834b73dd4592918/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-22, last change 2026-11-22.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3, SulphurAI/Sulphur-3, TenStrip/10Eros-Max.
+- Weight files: 2, 61.37 GB in total. Largest: `Minimax-H3-Sulphur3-10Erosmax-Merge_bf16.safetensors` 40.31 GB; `Minimax-H3-Sulphur3-10Erosmax-Merge_int8_convrot.safetensors` 21.06 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: s3_10ErosMax_dmad085_pdmd0333_bf16.safetensors: full merged BF16 model; s3_10ErosMax_dmad085_pdmd0333_int8_convrot.safetensors: INT8 attention/MLP, sensitive layers BF16.
+
+- Settings, as the page gives them: ComfyUI >=v0.27.0, standard UNETLoader; no prescribed sampling schedule. Merge recipe: 0.5/0.5 base blend, DMAD 0.85, PDMD 0.333.
+- Tasks: t2va; i2va (first frame).
+- Examples and workflows: <https://huggingface.co/OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge/resolve/main/sample-9_steps.mp4>.
+
+Licence, in the body of the page:
+
+> "Inherits the **MiniMax H3 Community License** and the respective licenses of the upstream base models and LoRAs." (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge model card, read 2026-12-06)
+
+Relation, merged with · SulphurAI/Sulphur-3:
+
+> "`SulphurAI/Sulphur-3/s3.safetensors` (0.50)" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge model card, read 2026-12-06)
+
+Relation, merged with · TenStrip/10Eros-Max:
+
+> "`TenStrip/10Eros-Max/10Eros_Max_8stepTurbo_v1.0_hybrid.safetensors` (0.50)" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge model card, read 2026-12-06)
+
+Relation, merged with · ZhengmingYu/DMAD:
+
+> "`ZhengmingYu/DMAD/minimax_h3/dmad_minimax_h3_8step_full_critic_comfyui.safetensors` @ `0.85`" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge model card, read 2026-12-06)
+
+Relation, merged with · Iwannapose/minimax_h3_pdmd_4nfe_comfyui:
+
+> "`Iwannapose/minimax_h3_pdmd_4nfe_comfyui/minimax_h3_pdmd_4nfe_comfyui_v6.safetensors` @ `0.333`" (OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge model card, read 2026-12-06)
+
+Reading notes:
+
+- API filenames are Minimax-H3-Sulphur3-10Erosmax-Merge_bf16.safetensors and Minimax-H3-Sulphur3-10Erosmax-Merge_int8_convrot.safetensors, unlike the card filenames. A sample is named sample-9_steps.mp4, but the card does not prescribe nine-step sampling. Tasks are present in card tags.
+
+
+### PRISSETIK Sulphur à Singularity merges
+
+- Not in the starting tree.
+- Status: verified.
+
+#### PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge
+
+- Page: <https://huggingface.co/PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge> · revision read: [3397bbe462](https://huggingface.co/PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge/blob/3397bbe462af434c192a89bcbc58a48f0970bfb9/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-24, last change 2026-11-25.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: SulphurAI/Sulphur-3, WarmBloodAban/Minimax-h3_Singularity, Comfy-Org/MiniMax-H3.
+- Weight files: 2, 41.94 GB in total. Largest: `ta_fl2va_s3_1.0_sing13_1.0_int8_convrot.safetensors` 20.97 GB; `ta_ref2va_s3_1.0_sing13_1.0_int8_convrot.safetensors` 20.97 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: ta_ref2va_s3_1.0_sing13_1.0_int8_convrot.safetensors: Ref2VA trunk plus two FL2VA-relative deltas; ta_fl2va_s3_1.0_sing13_1.0_int8_convrot.safetensors: FL2VA trunk plus two deltas.
+
+- Settings, as the page gives them: UNETLoader, ComfyUI ≥0.27; tested Ref2VA at 1344×768, 124 frames, 24 fps, 30 steps, CFG1, SigmaShift 12/3, Sage/SolAttn/DPCache V2/A-FloPS.
+- Tasks: ref2va (omni-reference); fl2va (first and last frame).
+
+Sampling steps:
+
+> "30 steps, CFG 1;" (PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge model card, read 2026-12-06)
+
+Relation, merged with · SulphurAI/Sulphur-3:
+
+> "| Sulphur | `SulphurAI/Sulphur-3` / `s3.safetensors`, the full Sulphur finetune (bf16, FL2VA trunk) |" (PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge model card, read 2026-12-06)
+
+Relation, merged with · WarmBloodAban/Minimax-h3_Singularity:
+
+> "| Singularity | `WarmBloodAban/Minimax-h3_Singularity` / `Minimax-h3_Singularity_ref2va_v1.3_int8.safetensors`, dequantized |" (PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge model card, read 2026-12-06)
+
+Relation, built on · Comfy-Org/MiniMax-H3:
+
+> "| bases | `Comfy-Org/MiniMax-H3` / `minimax_h3_ref2va_pruned_bf16`, `minimax_h3_fl2va_pruned_bf16` |" (PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge model card, read 2026-12-06)
+
+Reading notes:
+
+- Card’s weight analysis says Singularity v1.3 uses the FL2VA trunk despite its ref2va name; this is a publisher analysis, not independently tested here. s3_ref2va was explicitly not used. No memory or generation-time measurements.
+
+
+### joeygambino H3 × Z-Image
+
+- Not in the starting tree.
+- Status: verified.
+
+#### joeygambino/MiniMax-H3-x-Z-Image-native
+
+- Page: <https://huggingface.co/joeygambino/MiniMax-H3-x-Z-Image-native> · revision read: [113de7b82d](https://huggingface.co/joeygambino/MiniMax-H3-x-Z-Image-native/blob/113de7b82dfb34a9a8958077c94cd3787c9b782e/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-22, last change 2026-08-24.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 15, 304.65 GB in total. Largest: `minimax_h3_ref2va_pruned_zs05_bf16.safetensors` 40.23 GB; `minimax_h3_fl2va_zs05_int8_convrot.safetensors` 34.04 GB; `MiniMax-H3-fl2va-pruned-zs05-comfy-mxfp8.safetensors` 21.56 GB; `MiniMax-H3-ref2va-pruned-zs05-comfy-mxfp8.safetensors` 21.56 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 23167.
+- Variants named: bf16: Ref2VA master; comfy-fp8 / fp8e5m2: scaled FP8; comfy-int8 / int8_convrot: INT8, recommended for RTX 50; comfy-w4a8 / w4a4 / nvfp4: 4-bit formats; comfy-mxfp8: Blackwell-specialized microscaling; FL2VA and Ref2VA variants where available.
+
+- Speed, as the page states it: Card claims the GGUF sibling is 4–8× faster than any 4-bit native build on Ampere; no resolution, clip length, steps or exact GPU benchmark.
+- Settings, as the page gives them: ComfyUI 0.32+, plain Load Diffusion Model; zs05 denotes baked late-block gains at dose 0.5. No sampling settings.
+- Tasks: t2va; fl2va (first and last frame); ref2va (omni-reference).
+
+Memory and hardware:
+
+> "4-bit family for 16 GB cards" (joeygambino/MiniMax-H3-x-Z-Image-native model card, read 2026-12-06)
+
+Relation, repack of · joeygambino/MiniMax-H3-x-Z-Image-GGUF:
+
+> "The comfy-native cuts of the [MiniMax-H3 × Z-Image graft](https://huggingface.co/joeygambino/MiniMax-H3-x-Z-Image-GGUF)" (joeygambino/MiniMax-H3-x-Z-Image-native model card, read 2026-12-06)
+
+Reading notes:
+
+- The link is a sibling derivative, not a pure base-model quantization, so this has its own family. Body says pruned builds; API also contains a larger FL2VA INT8 file without pruned in its name.
+
+
+### DenoMix
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Deno2026/MiniMax-H3-DenoMix
+
+- Page: <https://huggingface.co/Deno2026/MiniMax-H3-DenoMix> · revision read: [f5926ce5f0](https://huggingface.co/Deno2026/MiniMax-H3-DenoMix/blob/f5926ce5f000ccb2b8a092d2c3ca83cc004e690f/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-10-27, last change 2026-12-02.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE-Singularity-Apache-2.0.txt, NOTICE, workflows/LICENSE.
+- `base_model` field: MiniMaxAI/MiniMax-H3, WarmBloodAban/Minimax-h3_Singularity (`base_model_relation: merge`).
+- Weight files: 1, 20.97 GB in total. Largest: `MiniMax-H3_DenoMix_ref2va_pruned_int8_v3.safetensors` 20.97 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 141006.
+- Variants named: MiniMax-H3_DenoMix_ref2va_pruned_int8_v3.safetensors: single-file pruned INT8 ConvRot merge; Deno_MiniMax_H3_R2V_16GB_Tiled_Sampler.json: six-step Pika and final tiled DMD workflow; Deno_MiniMax_H3_R2V_Turbo_8plus2.json: Alibaba eight-step then two-step refinement workflow.
+- Links on the page: <https://github.com/Deno2026/comfyui-deno-custom-nodes>, <https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler>.
+
+- Settings, as the page gives them: Use ComfyUI supporting pruned INT8 ConvRot. Tiled workflow: Pika LoRA 6 steps at 960x544, LBH 2D latent upscale x2, last DMD step tiled at 1920x1088; DENO Custom Nodes >=0.7.126 and LBH commit f34cadb+. Alternative: Alibaba turbo 8 steps, x2 latent upscale, DMD turbo + NVIDIA refiner (Kijai light extraction) last 2 steps.
+- Tasks: ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/Deno2026/MiniMax-H3-DenoMix/resolve/main/workflows/Deno_MiniMax_H3_R2V_16GB_Tiled_Sampler.json>, <https://huggingface.co/Deno2026/MiniMax-H3-DenoMix/resolve/main/workflows/Deno_MiniMax_H3_R2V_Turbo_8plus2.json>.
+
+Memory and hardware:
+
+> "Tested on an RTX 4060 Ti 16GB with 32GB system RAM: a 15-second clip at 24 fps." (Deno2026/MiniMax-H3-DenoMix model card, read 2026-12-06)
+
+Sampling steps:
+
+> "it generates at 960×544 with the Pika LoRA (6 steps)" (Deno2026/MiniMax-H3-DenoMix model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Workflow license: [GPL-3.0-only](workflows/LICENSE)." (Deno2026/MiniMax-H3-DenoMix model card, read 2026-12-06)
+
+Relation, merged with · WarmBloodAban/Minimax-h3_Singularity:
+
+> "merging the [Singularity](https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity) fine-tune together with a few additional weights into a single file." (Deno2026/MiniMax-H3-DenoMix model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3 R2V:
+
+> "It is built on the original MiniMax H3 R2V weights" (Deno2026/MiniMax-H3-DenoMix model card, read 2026-12-06)
+
+Reading notes:
+
+- Additional merge weights and coefficients are not identified. No elapsed generation time is stated. A distinct family is used because this is a new merge, not a requantization of Singularity alone.
+
+
+### AiNinja94 H3 (unavailable card)
+
+- Not in the starting tree.
+- Status: partly verified.
+
+#### AiNinja94/MiniMax-H3
+
+- Page: <https://huggingface.co/AiNinja94/MiniMax-H3> · revision read: [6a0636d28a](https://huggingface.co/AiNinja94/MiniMax-H3/blob/6a0636d28a62836d33504d08f707a991af2a6d8d/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-05, last change 2026-11-26.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: none listed by the API.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Model card: not read.
+
+
+### PlagueKind H3 workflows
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Plaguekind/Minimax-H3
+
+- Page: <https://huggingface.co/Plaguekind/Minimax-H3> · revision read: [bbe5944acf](https://huggingface.co/Plaguekind/Minimax-H3/blob/bbe5944acfe90ad13624a62562589d0dbf2f9284/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-03, last change 2026-11-28.
+- Licence fields: `license: mit`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3, Comfy-Org/MiniMax-H3.
+- Weight files: none listed by the API.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: V13: nodepack 1.6.9, token augmentation, reference bias and updated sparse kernels; V12: new media loader, quantized hybrid, Lokken encoder, LynnReal light VAE; V11: Refmod and H3 Combo node, Turbo removed from default workflow; V9, V8, V7, V6, V5.6, V5.5, V5, V4, V3.1, V3, V2.1, V2, V1.5: historical workflow notes; H3_Eros_Sing_PRISM_Pika_Parasyte_w6a8_g32: externally hosted current diffusion weights; minimax_h3_lynnreal_light_vae_int8_convrot and taeh3: external VAEs; qwen3vl_32b_minimax_h3_native_w4w6_17.93gb: external text encoder; film_net_fp16: external interpolation weights; minimax_h3_latent_upscaler_3d_conv_v1_bf16: external latent upscaler.
+- Links on the page: <https://github.com/PlagueKind/Comfyui-PlagueKind-Nodes>, <https://github.com/kijai/ComfyUI-KJNodes>, <https://github.com/rgthree/rgthree-comfy>, <https://github.com/Comfy-Org/Nvidia_RTX_Nodes_ComfyUI>, <https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite>, <https://github.com/seitanism/ComfyUI-H3-Motion-Context-MultiRef>, <https://github.com/Luisacaotica/ComfyUI-MiniMaxH3Mod>, <https://github.com/silveroxides/ComfyUI_PowerShiftScheduler>.
+
+- Speed, as the page states it: Historical V5 claims up to 2.5× speedup from its sparse-attention node; V5.5 claims 15-20% faster at sparse density 0.9 than 0.85. Hardware, resolution, clip length and step count are not supplied for these comparisons.
+- Settings, as the page gives them: Current V13: update PlagueKind nodepack to 1.6.9, ComfyUI and PyTorch 2.13cu130 or newer; recommended 6-8 steps with default settings. Shifts and optional dense steps are in sampler subgraph. Dependencies are the eight linked node repositories. Historical V12 5-12 steps and older samplers/Turbo strengths belong to their respective versions.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference; video edit.
+- Examples and workflows: <https://cdn-uploads.huggingface.co/production/uploads/699b9e22df8352ba379115d6/-2Ytq1lSVM6KCW2AiKPj0.mp4>.
+
+Memory and hardware:
+
+> "for me beyond 2-4 caused slowdown on 16gb vram." (Plaguekind/Minimax-H3 model card, read 2026-12-06)
+
+Sampling steps:
+
+> "Recommended 6-8 steps, with default settings." (Plaguekind/Minimax-H3 model card, read 2026-12-06)
+
+Relation, needs at runtime · Plaguekind/H3_Eros_Sing_PRISM_Pika_Parasyte_w6a8_g32:
+
+> "My Quant of Eros beta7, singularity v2, prism, and pika flex." (Plaguekind/Minimax-H3 model card, read 2026-12-06)
+
+Reading notes:
+
+- API lists zero weight files: this is a workflow repository linking external models.
+- The chronological notes contain superseded configurations; no current numeric V13 generation time or memory minimum is stated.
+
+
+### Chdp207 undocumented H3 weights
+
+- Not in the starting tree.
+- Status: partly verified.
+
+#### chdp207/minimax_h3_ref2va_LightX2V4step_Mystic05_NDE05mlp_W4A8_EdgeFP8
+
+- Page: <https://huggingface.co/chdp207/minimax_h3_ref2va_LightX2V4step_Mystic05_NDE05mlp_W4A8_EdgeFP8> · revision read: [77092a122b](https://huggingface.co/chdp207/minimax_h3_ref2va_LightX2V4step_Mystic05_NDE05mlp_W4A8_EdgeFP8/blob/77092a122b2548a75f87c3682b78afa989fda695/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-27, last change 2026-11-28.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 3, 51.28 GB in total. Largest: `minimax_h3_ref2va_LightX2V4step_Mystic75_W8A8.safetensors` 20.97 GB; `minimax_h3_ref2va_LightX2V4step_Mystic75_W6A8.safetensors` 17.09 GB; `minimax_h3_ref2va_LightX2V4step_Mystic05_NDE05mlp_W4A8_EdgeFP8.safetensors` 13.21 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Model card: not read.
+
+
+### TenStrip 10Eros-Max
+
+- Not in the starting tree.
+- Status: verified.
+
+#### TenStrip/10Eros-Max
+
+- Page: <https://huggingface.co/TenStrip/10Eros-Max> · revision read: [e2411fbe43](https://huggingface.co/TenStrip/10Eros-Max/blob/e2411fbe43e7a4629e271aba9aad68fe3a5c0137/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-04, last change 2026-12-02.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 31, 903.04 GB in total. Largest: `10Eros_Max_h3_8stepTURBO_beta6_bf16.safetensors` 66.25 GB; `10Eros_Max_h3_8stepTURBO_beta7_fix1.safetensors` 40.27 GB; `10Eros_Max_h3_TURBO-hybrid_beta3.safetensors` 40.23 GB; `10Eros_Max_h3_TURBO_ref2va_beta2.safetensors` 40.23 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: v1.0: beta5/beta7/Sulphur3 FL2VA hybrid with projected reference timestep; beta_7 fix: fuller Omni AdaLN projection, PDD heads and final layer; beta_7 8stepTurbo: turbo, 6–12-step range; raw: non-turbo, intended for external Pika/other turbo adapters; beta_6 / unstable: experimental merge, card advises avoiding; beta_5 TURBO: hybrid turbo delta fusion; beta_5 non-turbo: normalized concept-graft merge; beta_3 and beta_4: described as corrupted tests; Int8 versions: linked external repack.
+
+- Settings, as the page gives them: v1.0: LCM/simple, 8–12 steps, 10% VSA or 13% SLA sparsity on all blocks starting 0.2; first pass 0.4–0.6 MP, upscale pass preferred. beta7 8stepTurbo: shift 12/3, Euler/simple or er_sde/SGM_uniform, start with 8 steps. beta5 concept LoRAs 0.2–0.6; other listed sampler recipes span 4–8 steps. Avoid SLA on beta6 and cache/spectrum for reference.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference.
+- Examples and workflows: <https://huggingface.co/LokkenJP/TenEros_Max_optimized_learned/tree/main/SampleWorkFlowTwoPassOptimized>.
+- The page presents the release as uncensored or adult.
+
+Memory and hardware:
+
+> "saving 4.2 gigabytes of memory instead of having to load both ref/fl turbos." (TenStrip/10Eros-Max model card, read 2026-12-06)
+
+Sampling steps:
+
+> "Samples LCM/simple, 8-12 steps with 10% VSA sparsity or 13% SLA sparsity on all blocks with start at 0.2." (TenStrip/10Eros-Max model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The standard H3 community license applies." (TenStrip/10Eros-Max model card, read 2026-12-06)
+
+Release status:
+
+> "beta_4 and beta_3 are corrupted test versions." (TenStrip/10Eros-Max model card, read 2026-12-06)
+
+Relation, merged with · Sulphur3:
+
+> "v1.0: combination of beta5, 7, and sulphur3 on a fl2va hybrid with 5% of the actual reference timestep by projection." (TenStrip/10Eros-Max model card, read 2026-12-06)
+
+Relation, built on · delta1024 h3 merge:
+
+> "Hybrid model is built on the delta1024 h3 merge." (TenStrip/10Eros-Max model card, read 2026-12-06)
+
+Reading notes:
+
+- Historical statements coexist: the claim beta5 is the only functional release predates descriptions of beta7 fixes and v1.0. Beta7 also mentions both 90% sparsity and later different settings; retain version-specific recipes.
+
 
 ## Few-step and acceleration
 
@@ -884,41 +1674,46 @@ Reading notes:
 
 #### larryvrh/MiniMax-H3-Turbo-Lora
 
-- Page: <https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora> · revision read: [43a74557ac](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora/blob/43a74557ac3f6539db8e0f2a959d03feb7a81480/README.md)
+- Page: <https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora> · revision read: [43a74557ac](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora/blob/43a74557ac3f6539db8e0f2a959d03feb7a81480/README.md) · read 2026-12-06 · changed since 2026-11-11
 - Created 2026-08-05, last change 2026-08-08.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: Comfy-Org/MiniMax-H3.
 - Weight files: 18, 112.3 GB in total. Largest: `experimental_step_729.bin` 10.92 GB; `experimental_step_850.bin` 10.92 GB; `experimental_step_922.bin` 10.92 GB; `experimental_step_149.bin` 10.92 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 206460.
-- Variants named: minimax_h3_turbo_v4_step600_ema (recommended); v4_step600; v4_step150_ema; 4step_ema_ckpt850 (v1 line); 4step_ema_ckpt500; 4step_ema (initial ~200).
-- Links on the page: <https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo>, <https://docs.comfy.org/tutorials/video/minimax/minimax-h3>.
+- Access: open. Downloads counted by Hugging Face on the read date: 176534.
+- Variants named: minimax_h3_turbo_v4_step600_ema.safetensors: recommended v4 EMA; minimax_h3_turbo_v4_step600.safetensors: non-EMA comparison; minimax_h3_turbo_v4_step150_ema.safetensors: earlier v4; minimax_h3_turbo_4step_ema_ckpt850.safetensors: earlier v1 for four-step heavy motion; minimax_h3_turbo_4step_ema_ckpt500.safetensors: older, softer v1; minimax_h3_turbo_4step_ema.safetensors: initial ~200-step release.
+- Links on the page: <https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo>, <https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo/tree/main/example_workflows>, <https://github.com/comfyanonymous/ComfyUI>.
+
+- Speed, as the page states it: About 5× sampling speedup claimed from four rather than ~20 steps; no hardware-specific end-to-end time is stated.
+- Settings, as the page gives them: 4-8 steps, prefer 6-8 for v4 motion; simple scheduler; strength 1.0, adjust to ~1.05-1.2 for smear or ~0.8-0.95 for sharp grain. MiniMax-H3 Turbo LoRA and Turbo Sampler custom nodes; low_vram off recommended. Full BF16/INT8 and pruned INT8/FP8 bases supported by node. Dimensions multiples of 32, typical short edge 768; 24 fps, 17k+5 frame grid, tested ~124-362 frames.
+- Tasks: t2va; i2va (first frame).
+- Examples and workflows: <https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo/tree/main/example_workflows>.
 
 Memory and hardware:
 
-> "the base model is large (~33 B); an 80 GB GPU is comfortable at the" (larryvrh/MiniMax-H3-Turbo-Lora model card, read 2026-11-11)
+> "an 80 GB GPU is comfortable at the
+  largest resolutions." (larryvrh/MiniMax-H3-Turbo-Lora model card, read 2026-12-06)
 
 Sampling steps:
 
-> "in as few as **4 sampling steps**" (larryvrh/MiniMax-H3-Turbo-Lora model card, read 2026-11-11)
+> "**4 steps is the recommended *minimum*; 4–8 is the useful range.**" (larryvrh/MiniMax-H3-Turbo-Lora model card, read 2026-12-06)
 
 Release status:
 
-> "Still a preview — training continues; the two areas still being improved are" (larryvrh/MiniMax-H3-Turbo-Lora model card, read 2026-11-11)
+> "Still a preview — training continues; the two areas still being improved are
+**audio** and **behaviour under fast, intense motion**." (larryvrh/MiniMax-H3-Turbo-Lora model card, read 2026-12-06)
 
-Relation, needs at runtime · Comfy-Org/MiniMax-H3 (MiniMax-H3 base):
+Relation, built on · Comfy-Org/MiniMax-H3:
 
-> "A LoRA for [MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3) that renders" (larryvrh/MiniMax-H3-Turbo-Lora model card, read 2026-11-11)
+> "A LoRA for [MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)" (larryvrh/MiniMax-H3-Turbo-Lora model card, read 2026-12-06)
 
 Reading notes:
 
-- Metadata says license: apache-2.0 and base_model Comfy-Org/MiniMax-H3; the card body has no licence statement.
-- Card does not state how the LoRA was trained (no teacher or distillation named); it says 'instead of the usual ~20' steps, about a 5x sampling speedup.
-- Card names v4 as recommended; says v4 can smear at 4 steps with fast motion and v1 ~850 is friendlier there. Audio and fast motion are named as areas still being improved.
-- Other repos in the ecosystem use this LoRA as a base (e.g. Veda-Sparse predictors), per their own cards.
+- November registry has no version inventory. Current card recommends v4-600, but API last_modified is 2026-08-08, so this cannot be dated as a post-November addition.
+- Card names v4_step150_ema, absent from API all_weight_files; API also includes experimental .bin checkpoints and non-EMA v1 files not individually described.
 
 #### InstantX/MiniMax-H3-Turbo-Lora-Diffusers
 
-- Page: <https://huggingface.co/InstantX/MiniMax-H3-Turbo-Lora-Diffusers> · revision read: [d290a021e3](https://huggingface.co/InstantX/MiniMax-H3-Turbo-Lora-Diffusers/blob/d290a021e3c927b9396f3d20fc8de4a567c603dd/README.md)
+- Page: <https://huggingface.co/InstantX/MiniMax-H3-Turbo-Lora-Diffusers> · revision read: [d290a021e3](https://huggingface.co/InstantX/MiniMax-H3-Turbo-Lora-Diffusers/blob/d290a021e3c927b9396f3d20fc8de4a567c603dd/README.md) · read 2026-11-11
 - Created 2026-08-06, last change 2026-08-06.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -926,6 +1721,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 5150.
 - Variants named: minimax_h3_turbo_4step_ckpt500_diffusers.safetensors (recommended); minimax_h3_turbo_4step_ema_ckpt500_diffusers.safetensors.
 - Links on the page: <https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora>, <https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo>, <https://huggingface.co/docs/diffusers/main/en/api/pipelines/minimax_h3>.
+
 
 Memory and hardware:
 
@@ -953,6 +1749,102 @@ Reading notes:
 - Card says MiniMax-H3 is not in a released Diffusers build yet
 - Metadata license apache-2.0; body gives no licence text
 
+#### ModelsLab/MiniMax-H3-Turbo-RL
+
+- Page: <https://huggingface.co/ModelsLab/MiniMax-H3-Turbo-RL> · revision read: [d557bc17ec](https://huggingface.co/ModelsLab/MiniMax-H3-Turbo-RL/blob/d557bc17ecd12b92092c1fb76eed4f357f1e0a32/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-19, last change 2026-11-23.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3, larryvrh/MiniMax-H3-Turbo-Lora.
+- Weight files: 4, 5.38 GB in total. Largest: `minimax_h3_turbo_v4_rl_s6_step33.safetensors` 1.4 GB; `minimax_h3_turbo_v4_rl_s3.safetensors` 1.4 GB; `minimax_h3_turbo_v4_rl_s5.safetensors` 1.4 GB; `minimax_h3_ref2va_dwd_head_v1.safetensors` 1.18 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1072.
+- Variants named: minimax_h3_turbo_v4_rl_s3.safetensors: 1.40 GB BF16, V4 plus rl_s3 as exact branches (the file the card documents); minimax_h3_turbo_v4_rl_s5.safetensors, minimax_h3_turbo_v4_rl_s6_step33.safetensors, minimax_h3_ref2va_dwd_head_v1.safetensors: listed by the API, not described in the card text.
+
+- Speed, as the page states it: No wall-clock time. Recommended E4a sampler: 10 transformer forwards against 8 for plain Turbo V4 Euler; the card attributes almost all the measured gain to the sampler.
+- Settings, as the page gives them: E4a: Turbo V4's 9-point shifted grid (shift 12 video, 3 audio) plus one node at u = 0.04 and a 2nd-order Heun corrector, 10 forwards; plain 8-forward Euler also works; load as LoRA branches, not merged into BF16 weights; rendered at 1344x768 in the card's samples.
+- Tasks: ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/ModelsLab/MiniMax-H3-Turbo-RL/resolve/main/samples/flower_market_after_v4_rl_e4a.mp4>, <https://huggingface.co/ModelsLab/MiniMax-H3-Turbo-RL/resolve/main/samples/voladores_after_v4_rl_e4a.mp4>, <https://huggingface.co/ModelsLab/MiniMax-H3-Turbo-RL/resolve/main/samples/budapest_after_v4_rl_e4a.mp4>, <https://huggingface.co/ModelsLab/MiniMax-H3-Turbo-RL/resolve/main/samples/office_dialogue_after_v4_rl_e4a.mp4>.
+
+Sampling steps:
+
+> "Turbo V4's 9-point shifted grid (`u = 1, .875, …, .125, 0`, shift 12 video / 3 audio) with one extra node at `u = 0.04` (`σ_video = 0.333`) and a 2nd-order Heun corrector on `[σ 0.632 → 0.333]`: 10 sigma points, 10 transformer forwards." (ModelsLab/MiniMax-H3-Turbo-RL model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The weights are a derivative of MiniMax-H3 and are released under the **MiniMax-H3 Community License Agreement**, including its territory and use restrictions." (ModelsLab/MiniMax-H3-Turbo-RL model card, read 2026-12-06)
+
+Relation, built on · larryvrh/MiniMax-H3-Turbo-Lora:
+
+> "**Turbo LoRA V4** by larryvrh (`larryvrh/MiniMax-H3-Turbo-Lora`, `minimax_h3_turbo_v4_step600_ema.safetensors`, Apache-2.0): the 8-step distillation adapter." (ModelsLab/MiniMax-H3-Turbo-RL model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3:
+
+> "One LoRA file for **MiniMax-H3 Ref2VA** (`MiniMaxAI/MiniMax-H3`, `transformer_ref`)" (ModelsLab/MiniMax-H3-Turbo-RL model card, read 2026-12-06)
+
+Relation, other · V4:
+
+> "**rl_s3**: a rank-64 LoRA trained by ModelsLab on top of Turbo V4" (ModelsLab/MiniMax-H3-Turbo-RL model card, read 2026-12-06)
+
+Reading notes:
+
+- The evaluation was run with a BF16 reference pipeline, not the MXFP8 production engine, on 16 public clips (the card gives ratios to the real clip).
+- The card lists training sources with mixed licences (several non-commercial research only) and says no media from them is redistributed.
+- Created 2026-11-19, last modified 2026-11-23; the API lists four files, the card documents one.
+
+#### Abiray/MiniMax-H3-Turbo-Lora-Pruned-ComfyUI
+
+- Page: <https://huggingface.co/Abiray/MiniMax-H3-Turbo-Lora-Pruned-ComfyUI> · revision read: [c59f95fb95](https://huggingface.co/Abiray/MiniMax-H3-Turbo-Lora-Pruned-ComfyUI/blob/c59f95fb95cd7185816b93a0af1d01a4a11fa808/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-06, last change 2026-08-09.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
+- Weight files: 4, 2.48 GB in total. Largest: `minimax_h3_turbo_4step_ckpt500_V1.safetensors` 0.62 GB; `minimax_h3_turbo_4step_ckpt600_V4.safetensors` 0.62 GB; `minimax_h3_turbo_4step_ckpt600_ema_V4.safetensors` 0.62 GB; `minimax_h3_turbo_4step_ckpt850_V1.safetensors` 0.62 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 5417.
+
+- Settings, as the page gives them: Pruned or curve-form H3 base, video shift 12, audio shift 6, 8–12 steps, res_multistep, LoRA strength 0.8–1.8. Optional SageAttention, Sol Attention, Gradient or Spectrum.
+- Tasks: t2va; i2va (first frame); video edit.
+- Examples and workflows: <https://huggingface.co/Abiray/MiniMax-H3-Turbo-Lora-ComfyUI/resolve/main/asset/MiniMax_H3_00003-audio.mp4>, <https://huggingface.co/Abiray/MiniMax-H3-Turbo-Lora-ComfyUI/blob/main/Minimax_H3_turbo_workflow.json>.
+
+Sampling steps:
+
+> "* **Steps:** `8 to 12`" (Abiray/MiniMax-H3-Turbo-Lora-Pruned-ComfyUI model card, read 2026-12-06)
+
+Relation, repack of · larryvrh/MiniMax-H3-Turbo-Lora:
+
+> "**Original Trainer & Model Creator:** [larryvrh/MiniMax-H3-Turbo-Lora](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora)" (Abiray/MiniMax-H3-Turbo-Lora-Pruned-ComfyUI model card, read 2026-12-06)
+
+Reading notes:
+
+- Card names no individual weight variants. API lists four files with 4step in their names while the card recommends 8–12 steps.
+- API relation quantized does not describe the body’s pruning/reformatting claim. No generation-time or VRAM measurement.
+
+#### t8star/minimax-h3-4step-turbo-loras-comfyui-exp
+
+- Page: <https://huggingface.co/t8star/minimax-h3-4step-turbo-loras-comfyui-exp> · revision read: [daf9dc88ea](https://huggingface.co/t8star/minimax-h3-4step-turbo-loras-comfyui-exp/blob/daf9dc88ea667729c962cf3e1a49d844bc240e98/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-06, last change 2026-08-09.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 3, 2.34 GB in total. Largest: `minimax_h3_turbo_v4_step600_comfyui_T8-convert.safetensors` 0.78 GB; `minimax_h3_turbo_4步加速_comfyui.safetensors` 0.78 GB; `minimax_h3_turbo_4步加速ema_comfyui.safetensors` 0.78 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+
+- Settings, as the page gives them: Use non-pruned minimax_h3_fl2va_int8_convrot.safetensors; euler sampler, beta scheduler; raise to 8–10 steps or use author’s dual-clock sampler to address 4-step audio artifacts.
+- Tasks: fl2va (first and last frame).
+- Examples and workflows: <https://www.bilibili.com/video/BV1hFuE6tEvt/>, <https://www.youtube.com/watch?v=Xj0IZ4Iq2uk>.
+
+Sampling steps:
+
+> "目前由于音频和视频采样差异，所以4步会导致爆音，解决办法是提高到8-10步或者用我开源的双时钟采样器" (t8star/minimax-h3-4step-turbo-loras-comfyui-exp model card, read 2026-12-06)
+
+Relation, built on · larryvrh/MiniMax-H3-Turbo-Lora:
+
+> "基于原作者：https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora" (t8star/minimax-h3-4step-turbo-loras-comfyui-exp model card, read 2026-12-06)
+
+Relation, needs at runtime · minimax_h3_fl2va_int8_convrot.safetensors:
+
+> "模型用minimax_h3_fl2va_int8_convrot.safetensors，不能用剪裁的pruned版本" (t8star/minimax-h3-4step-turbo-loras-comfyui-exp model card, read 2026-12-06)
+
+Reading notes:
+
+- The card does not name its own adapter files; API lists three, including EMA and v4 step600 conversions. No memory or timing claims. Grouped with LarryVRH because the source lineage is explicit.
+
 
 ### Converted and resized turbo LoRAs
 
@@ -961,7 +1853,7 @@ Reading notes:
 
 #### drbaph/MiniMax-H3-Turbo-Lora-ComfyUI
 
-- Page: <https://huggingface.co/drbaph/MiniMax-H3-Turbo-Lora-ComfyUI> · revision read: [bb2bc497cb](https://huggingface.co/drbaph/MiniMax-H3-Turbo-Lora-ComfyUI/blob/bb2bc497cbaca89dadd0bcf1856eed4f8275be20/README.md)
+- Page: <https://huggingface.co/drbaph/MiniMax-H3-Turbo-Lora-ComfyUI> · revision read: [bb2bc497cb](https://huggingface.co/drbaph/MiniMax-H3-Turbo-Lora-ComfyUI/blob/bb2bc497cbaca89dadd0bcf1856eed4f8275be20/README.md) · read 2026-11-11
 - Created 2026-08-06, last change 2026-09-19.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: Comfy-Org/MiniMax-H3 (`base_model_relation: adapter`).
@@ -969,6 +1861,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 243852.
 - Variants named: HyperFlow 8-step (bf16, resized rank 20, pruned bf16, pruned resized); LightX2V FL2V 4-step v1.0 768p rank 21; LightX2V FL2V 8-step v1.0 rank 21; LightX2V Ref2V 4-step v0.1 rank 21; LightX2V FL2V 4-step v1.1 768p rank 64 and rank 28; Turbo v4 step600 EMA pruned and other pruned checkpoints; experimental: TaoMate FL2VA 3-step EMA, VDN-H3 8-step extracts.
 - Links on the page: <https://github.com/Video-Rebirth/hyperflow>, <https://huggingface.co/videorebirth/hyperflow>, <https://huggingface.co/lightx2v/Minimax-h3-Turbo>, <https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora>, <https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo>.
+
 
 Sampling steps:
 
@@ -1013,26 +1906,35 @@ Reading notes:
 
 #### lightx2v/Minimax-h3-Turbo
 
-- Page: <https://huggingface.co/lightx2v/Minimax-h3-Turbo> · revision read: [30f485ed87](https://huggingface.co/lightx2v/Minimax-h3-Turbo/blob/30f485ed874aa44c8183348ad361c5eabad318da/README.md)
-- Created 2026-08-07, last change 2026-10-20.
-- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
-- `base_model` field: empty.
-- Weight files: 24, 72.15 GB in total. Largest: `minimax_h3_fl2v_turbo_4step_v1.1_768p_fp8.safetensors` 34.02 GB; `minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors` 1.96 GB; `minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16.safetensors` 1.96 GB; `minimax_h3_fl2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors` 1.96 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 1793876.
-- Links on the page: <https://github.com/ModelTC/Minimax-H3-Turbo>, <https://github.com/ModelTC/LightX2V/blob/main/scripts/minimax_h3/README.md>, <https://x2v.light-ai.top/>.
+- Page: <https://huggingface.co/lightx2v/Minimax-h3-Turbo> · revision read: [ff0edf44b7](https://huggingface.co/lightx2v/Minimax-h3-Turbo/blob/ff0edf44b7a96e1b1b4a0c84287dfe9f6a7d133e/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-08-07, last change 2026-11-24.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 26, 75.8 GB in total. Largest: `minimax_h3_fl2v_turbo_4step_v1.1_768p_fp8.safetensors` 34.02 GB; `minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors` 2.12 GB; `minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors` 1.96 GB; `minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16.safetensors` 1.96 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1863481.
+- Variants named: minimax_h3_fl2v_turbo_8step_v1.2_768p_bf16.safetensors: highlighted v1.2 eight-step model; MiniMax-H3 Turbo v1.1: eight-step comparison predecessor.
+- Links on the page: <https://github.com/ModelTC/Minimax-H3-Turbo>, <https://github.com/ModelTC/LightX2V/blob/main/scripts/minimax_h3/README.md>, <https://github.com/ModelTC/Minimax-H3-Turbo#model-specs>.
+
+- Settings, as the page gives them: v1.2 comparison uses 8 steps; sampler, scheduler and CFG are not specified.
+- Tasks: t2va; i2va (first frame); ref2va (omni-reference).
+- Examples and workflows: <https://cdn-uploads.huggingface.co/production/uploads/680de13385293771bc57400b/hJnCjTyk446eSqrxnlWxH.mp4>, <https://cdn-uploads.huggingface.co/production/uploads/680de13385293771bc57400b/hMoNaggEJTYJn_JMBkaDp.mp4>, <https://cdn-uploads.huggingface.co/production/uploads/680de13385293771bc57400b/lJ15Eg6srZPdk_Bl5-m_q.mp4>, <https://cdn-uploads.huggingface.co/production/uploads/680de13385293771bc57400b/8SjPoDxADxS9WKqqTqcqi.mp4>, <https://cdn-uploads.huggingface.co/production/uploads/680de13385293771bc57400b/ZBkGV-djSKWkLktO3XsdO.mp4>, <https://cdn-uploads.huggingface.co/production/uploads/680de13385293771bc57400b/dXReRVzmfaLm7XIUv5wEM.mp4>.
+
+Sampling steps:
+
+> "29-step base model with just 8 steps" (lightx2v/Minimax-h3-Turbo model card, read 2026-12-06)
 
 Licence, in the body of the page:
 
-> "Online service usage follows Studio's pricing and terms. Model assets are governed by the repository license." (lightx2v/Minimax-h3-Turbo model card, read 2026-11-11)
+> "Online service usage follows Studio's pricing and terms. Model assets are governed by the repository license." (lightx2v/Minimax-h3-Turbo model card, read 2026-12-06)
 
 Reading notes:
 
-- Card names NO versions and NO step counts and no base model in its text; it is mostly a promo page for LightX2V Studio. No licence field in front matter and no licence text beyond the quoted sentence.
-- Other cards cite its files: alibaba-pai links minimax_h3_fl2v_turbo_4step_v1.1_768p_bf16 and minimax_h3_ref2v_turbo_4step_v0.1_bf16 as 'Minimax-h3-Turbo'.
+- Compared with EXEMPLE-PAGE.json from November, the card now names v1.2 and step counts and adds three comparison scenes. API inventory grows from 24 to 26 files, including v1.2 eight-step BF16 and ComfyUI BF16 files; last_modified is 2026-11-24. Batch eco_rel says quantized, whereas the API adapter tag and card describe LoRAs.
+- Selected difficult examples are not a broad benchmark; no runtime or memory measurements are stated.
 
 #### lightx2v/Minimax-h3-Turbo-SLA
 
-- Page: <https://huggingface.co/lightx2v/Minimax-h3-Turbo-SLA> · revision read: [b4cd41131b](https://huggingface.co/lightx2v/Minimax-h3-Turbo-SLA/blob/b4cd41131be06909110464ec1be3b30aa6068e8e/README.md)
+- Page: <https://huggingface.co/lightx2v/Minimax-h3-Turbo-SLA> · revision read: [b4cd41131b](https://huggingface.co/lightx2v/Minimax-h3-Turbo-SLA/blob/b4cd41131be06909110464ec1be3b30aa6068e8e/README.md) · read 2026-11-11
 - Created 2026-08-20, last change 2026-10-16.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -1040,6 +1942,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Variants named: minimax_h3_fl2v_turbo_4step_v0.1_768p_sla_bf16.safetensors (LightX2V); minimax_h3_fl2v_turbo_4step_v0.1_768p_sla_comfyui_bf16.safetensors (ComfyUI).
 - Links on the page: <https://github.com/ModelTC/LightX2V>, <https://github.com/thu-ml/SLA>, <arXiv:2509.24006 (SLA, BibTeX)>.
+
 
 Sampling steps:
 
@@ -1063,6 +1966,41 @@ Reading notes:
 - Card relates it to lightx2v/Minimax-h3-Turbo only via a 'Related Projects' link, not as a stated parent.
 - Card does not say which Turbo version it extends; only the file name v0.1 is shown.
 
+#### lightx2v/Minimax-H3-Turbo-Fusion
+
+- Page: <https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion> · revision read: [660ce29d80](https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/blob/660ce29d8082a504bc14bf6b7299e60441c05633/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-24, last change 2026-11-24.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 12, 33.0 GB in total. Largest: `pruned/minimax_h3_ref2v_turbo_fusion_4step_v1.0_pruned_comfyui.safetensors` 5.22 GB; `pruned/minimax_h3_ref2v_turbo_fusion_8step_v1.0_pruned_comfyui.safetensors` 5.22 GB; `minimax_h3_ref2v_turbo_fusion_4step_v1.0_comfyui.safetensors` 5.21 GB; `minimax_h3_ref2v_turbo_fusion_8step_v1.0_comfyui.safetensors` 5.21 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 79544.
+- Variants named: minimax_h3_ref2v_turbo_fusion_4step_v1.0.safetensors: 4- or 8-step fused Ref2VA LoRA; _comfyui layout, lite_r32 compressed variant; minimax_h3_ref2v_turbo_fusion_4step_v1.0_comfyui.safetensors: 4- or 8-step fused Ref2VA LoRA; _comfyui layout, lite_r32 compressed variant; minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32.safetensors: 4- or 8-step fused Ref2VA LoRA; _comfyui layout, lite_r32 compressed variant; minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32_comfyui.safetensors: 4- or 8-step fused Ref2VA LoRA; _comfyui layout, lite_r32 compressed variant; minimax_h3_ref2v_turbo_fusion_8step_v1.0.safetensors: 4- or 8-step fused Ref2VA LoRA; _comfyui layout, lite_r32 compressed variant; minimax_h3_ref2v_turbo_fusion_8step_v1.0_comfyui.safetensors: 4- or 8-step fused Ref2VA LoRA; _comfyui layout, lite_r32 compressed variant; minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32.safetensors: 4- or 8-step fused Ref2VA LoRA; _comfyui layout, lite_r32 compressed variant; minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_comfyui.safetensors: 4- or 8-step fused Ref2VA LoRA; _comfyui layout, lite_r32 compressed variant.
+- Links on the page: <https://github.com/ModelTC/LightX2V>.
+
+- Settings, as the page gives them: 4 or 8 steps matching release; Euler, video flow shift 12, audio flow shift 3. Recipe LightX2V×1 + Pika Flex×0.4 + Larry×0.4. Download one layout/variant and do not stack component LoRAs.
+- Tasks: ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/assets/comparisons/case1/base29.mp4>, <https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/assets/comparisons/case1/pika_mix4.mp4>, <https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/assets/comparisons/case1/ours_mix4.mp4>, <https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/assets/comparisons/case1/pika_mix8.mp4>, <https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/assets/comparisons/case1/ours_mix8.mp4>, <https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/assets/comparisons/case2/base29.mp4>.
+
+Sampling steps:
+
+> "Use **Euler** sampling with **video flow shift 12** and **audio flow shift 3**." (lightx2v/Minimax-H3-Turbo-Fusion model card, read 2026-12-06)
+
+Relation, merged with · Pika-Labs/Pika-H3-Flex:
+
+> "[Pika's Ref2VA Flex adapter](https://huggingface.co/Pika-Labs/Pika-H3-Flex)" (lightx2v/Minimax-H3-Turbo-Fusion model card, read 2026-12-06)
+
+Relation, merged with · larryvrh/MiniMax-H3-Turbo-Lora:
+
+> "[Larry's Turbo v4 step-600 EMA](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora) into **one LoRA**." (lightx2v/Minimax-H3-Turbo-Fusion model card, read 2026-12-06)
+
+Relation, built on · LightX2V Ref2VA distillation checkpoint:
+
+> "we combine **our latest LightX2V Ref2VA distillation checkpoint**" (lightx2v/Minimax-H3-Turbo-Fusion model card, read 2026-12-06)
+
+Reading notes:
+
+- Independent LightX2V fusion, not an official Pika release. Lite spectral-energy retention is not a perceptual score. API includes four additional pruned/ variants not described in the card download table. No timing or memory claims.
+
 
 ### FastH3 family
 
@@ -1071,7 +2009,7 @@ Reading notes:
 
 #### FastVideo/FastVideo-FastH3-4-step-Preview-v1-LoRA
 
-- Page: <https://huggingface.co/FastVideo/FastVideo-FastH3-4-step-Preview-v1-LoRA> · revision read: [f509e62937](https://huggingface.co/FastVideo/FastVideo-FastH3-4-step-Preview-v1-LoRA/blob/f509e629374cac104e7f62daecce6d1488a3041d/README.md)
+- Page: <https://huggingface.co/FastVideo/FastVideo-FastH3-4-step-Preview-v1-LoRA> · revision read: [f509e62937](https://huggingface.co/FastVideo/FastVideo-FastH3-4-step-Preview-v1-LoRA/blob/f509e629374cac104e7f62daecce6d1488a3041d/README.md) · read 2026-11-11
 - Created 2026-08-27, last change 2026-09-04.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -1079,6 +2017,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 12169.
 - Variants named: vsa-datafree (recommended); vsa-synthetic-step1300; vsa-synthetic-step1900; dense-datafree.
 - Links on the page: <https://haoailab.com/blogs/fasth3-preview/>, <https://github.com/hao-ai-lab/FastVideo>, <https://huggingface.co/collections/FastVideo/fastvideo-fasth3>, <https://arxiv.org/abs/2405.14867>.
+
 
 Memory and hardware:
 
@@ -1116,7 +2055,7 @@ Reading notes:
 
 #### FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree
 
-- Page: <https://huggingface.co/FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree> · revision read: [5ea076f35b](https://huggingface.co/FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree/blob/5ea076f35b84da4c3c82217112fa733d8eea2ae1/README.md)
+- Page: <https://huggingface.co/FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree> · revision read: [5ea076f35b](https://huggingface.co/FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree/blob/5ea076f35b84da4c3c82217112fa733d8eea2ae1/README.md) · read 2026-11-11
 - Created 2026-08-27, last change 2026-09-04.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -1124,6 +2063,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 1610.
 - Variants named: step-1300 data-free VSA; matching LoRA in FastVideo-FastH3-4-step-Preview-v1-LoRA/vsa-datafree.
 - Links on the page: <https://haoailab.com/blogs/fasth3-preview/>, <https://github.com/hao-ai-lab/FastVideo>, <https://huggingface.co/collections/FastVideo/fastvideo-fasth3>.
+
 
 Memory and hardware:
 
@@ -1156,7 +2096,7 @@ Reading notes:
 
 #### FastVideo/FastVideo-FastH3-8-Step-V2
 
-- Page: <https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2> · revision read: [3da2ddfe19](https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2/blob/3da2ddfe1954d9cda4c05b643dc0f26007a655c5/README.md)
+- Page: <https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2> · revision read: [3da2ddfe19](https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2/blob/3da2ddfe1954d9cda4c05b643dc0f26007a655c5/README.md) · read 2026-11-11
 - Created 2026-09-04, last change 2026-09-15.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, LICENSE-Qwen3-VL, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -1164,6 +2104,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 1054.
 - Variants named: step-1300 data-free VSA, video scheduler shift 10.
 - Links on the page: <https://haoailab.com/blogs/fasth3-preview/>, <https://github.com/hao-ai-lab/FastVideo>, <https://huggingface.co/collections/FastVideo/fastvideo-fasth3>.
+
 
 Memory and hardware:
 
@@ -1193,7 +2134,7 @@ Reading notes:
 
 #### FastVideo/FastVideo-FastH3-Omni-8-Step-V1
 
-- Page: <https://huggingface.co/FastVideo/FastVideo-FastH3-Omni-8-Step-V1> · revision read: [53e0d26a16](https://huggingface.co/FastVideo/FastVideo-FastH3-Omni-8-Step-V1/blob/53e0d26a1691aa473b6262d8196a8feb2c297df0/README.md)
+- Page: <https://huggingface.co/FastVideo/FastVideo-FastH3-Omni-8-Step-V1> · revision read: [53e0d26a16](https://huggingface.co/FastVideo/FastVideo-FastH3-Omni-8-Step-V1/blob/53e0d26a1691aa473b6262d8196a8feb2c297df0/README.md) · read 2026-11-11
 - Created 2026-10-05, last change 2026-10-20.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -1201,6 +2142,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 1339.
 - Variants named: BF16 reference-conditioned transformer (this repo); NVFP4 QAD variant; FP8 variant; ComfyUI variants; NVFP4 VAE decoders (36-layer quality, 8-layer fast).
 - Links on the page: <https://github.com/hao-ai-lab/FastVideo>, <https://github.com/hao-ai-lab/uniserve>, <https://huggingface.co/collections/FastVideo/fasth3-omniref>.
+
 
 Memory and hardware:
 
@@ -1230,7 +2172,7 @@ Reading notes:
 
 #### FastVideo/FastH3-Omni-NVFP4-QAD
 
-- Page: <https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD> · revision read: [f01e6a23ac](https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD/blob/f01e6a23ac6066aa9eb622cf94b6259442e70ec2/README.md)
+- Page: <https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD> · revision read: [f01e6a23ac](https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD/blob/f01e6a23ac6066aa9eb622cf94b6259442e70ec2/README.md) · read 2026-11-11
 - Created 2026-10-17, last change 2026-10-20.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: FastVideo/FastVideo-FastH3-Omni-8-Step-V1.
@@ -1238,6 +2180,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 1246.
 - Variants named: transformer_ref/ NVFP4; vae_decoder_nvfp4 (36-layer quality); vae_decoder_nvfp4_fast (8-layer fast); profiles: spark, rtx-5090, rtx-pro-6000.
 - Links on the page: <https://github.com/hao-ai-lab/FastVideo/blob/main/docs/inference/fasth3_omniref.md>, <https://huggingface.co/collections/FastVideo/fasth3-omniref>.
+
 
 Memory and hardware:
 
@@ -1268,7 +2211,7 @@ Reading notes:
 
 #### FastVideo/FastH3-Omni-NVFP4-QAD-Comfy
 
-- Page: <https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD-Comfy> · revision read: [36dbf15cd1](https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD-Comfy/blob/36dbf15cd11113471114b1040c4f38646c031549/README.md)
+- Page: <https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD-Comfy> · revision read: [36dbf15cd1](https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD-Comfy/blob/36dbf15cd11113471114b1040c4f38646c031549/README.md) · read 2026-11-11
 - Created 2026-10-20, last change 2026-10-20.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: FastVideo/FastVideo-FastH3-Omni-8-Step-V1.
@@ -1276,6 +2219,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 147885.
 - Variants named: fasth3_omniref_qad_nvfp4_comfy.safetensors (diffusion_models).
 - Links on the page: <https://huggingface.co/collections/FastVideo/fasth3-omniref>.
+
 
 Sampling steps:
 
@@ -1301,13 +2245,14 @@ Reading notes:
 
 #### FastVideo/FastH3-QAD-v2
 
-- Page: <https://huggingface.co/FastVideo/FastH3-QAD-v2> · revision read: [a0dc05a76a](https://huggingface.co/FastVideo/FastH3-QAD-v2/blob/a0dc05a76acdba7733c196b67b424889b6a2272b/README.md)
+- Page: <https://huggingface.co/FastVideo/FastH3-QAD-v2> · revision read: [a0dc05a76a](https://huggingface.co/FastVideo/FastH3-QAD-v2/blob/a0dc05a76acdba7733c196b67b424889b6a2272b/README.md) · read 2026-11-11
 - Created 2026-10-17, last change 2026-10-19.
 - Licence fields: `license: other`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: FastVideo/FastVideo-FastH3-8-Step-V2.
 - Weight files: 15, 63.22 GB in total. Largest: `transformer/nvfp4_weights.safetensors` 11.92 GB; `transformer/diffusion_pytorch_model-00001-of-00006.safetensors` 5.33 GB; `transformer/diffusion_pytorch_model-00002-of-00006.safetensors` 5.2 GB; `transformer/diffusion_pytorch_model-00003-of-00006.safetensors` 5.2 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 443.
 - Variants named: transformer/ NVFP4 W4A4 (50 blocks); text encoder NVFP4 Qwen3-VL trimmed to 50 layers; transformer/adaln_tables.pt (155 MB).
+
 
 Memory and hardware:
 
@@ -1334,7 +2279,7 @@ Reading notes:
 
 #### FastVideo/FastVideo-FastH3-Comfy
 
-- Page: <https://huggingface.co/FastVideo/FastVideo-FastH3-Comfy> · revision read: [ec1e3aa374](https://huggingface.co/FastVideo/FastVideo-FastH3-Comfy/blob/ec1e3aa374a91c57b0b94a1623b7e657c0498cf2/README.md)
+- Page: <https://huggingface.co/FastVideo/FastVideo-FastH3-Comfy> · revision read: [ec1e3aa374](https://huggingface.co/FastVideo/FastVideo-FastH3-Comfy/blob/ec1e3aa374a91c57b0b94a1623b7e657c0498cf2/README.md) · read 2026-11-11
 - Created 2026-09-08, last change 2026-09-16.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -1342,6 +2287,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 628594.
 - Variants named: fastvideo_fasth3_8step_v2_pruned_bf16; fastvideo_fasth3_8step_v2_pruned_int8_convrot; qwen3vl_32b_minimax_h3 text encoder (bf16, int8_convrot, nvfp4_awq); minimax_h3 video VAE (fp16, int8_convrot), audio VAE fp32.
 - Links on the page: <https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2>.
+
 
 Relation, repack of · FastVideo/FastVideo-FastH3-8-Step-V2:
 
@@ -1353,6 +2299,70 @@ Reading notes:
 - FastH3 generation: V2 (8-step), via the linked original repository; file names say 'pruned'.
 - Metadata base_model is MiniMaxAI/MiniMax-H3; the card text points to FastH3-8-Step-V2 as original.
 
+#### FastVideo/FastVideo-FastH3-Trim-Comfy
+
+- Page: <https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-Comfy> · revision read: [f66c13dc17](https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-Comfy/blob/f66c13dc17391dd4da99242a407918b92bf7d5fc/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-10-06, last change 2026-10-06.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3, FastVideo/FastVideo-FastH3-Trim-8-Step.
+- Weight files: 10, 190.95 GB in total. Largest: `text_encoders/qwen3vl_32b_minimax_h3_bf16.safetensors` 51.51 GB; `diffusion_models/fastvideo_fasth3_trim_8step_bf16.safetensors` 37.49 GB; `text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors` 27.14 GB; `diffusion_models/fastvideo_fasth3_trim_8step_fp8.safetensors` 19.68 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 169807.
+- Variants named: fastvideo_fasth3_trim_8step_nvfp4.safetensors: Blackwell, 11.9 GB; fastvideo_fasth3_trim_8step_fp8.safetensors: Ada and newer, 19.7 GB; fastvideo_fasth3_trim_8step_int8_convrot.safetensors: recent NVIDIA GPUs, 18.9 GB; fastvideo_fasth3_trim_8step_bf16.safetensors: reference, 37.5 GB; qwen3vl_32b_minimax_h3_bf16.safetensors: text encoder; qwen3vl_32b_minimax_h3_int8_convrot.safetensors: text encoder; qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors: text encoder; minimax_h3_audio_vae_fp32.safetensors: audio VAE; minimax_h3_video_vae_fp16.safetensors: video VAE; minimax_h3_video_vae_int8_convrot.safetensors: video VAE.
+
+- Settings, as the page gives them: ComfyUI >=0.36.0 FastVideo FastH3: Text to Video template; UNETLoader, 8 steps, res_multistep/simple, MiniMaxH3SigmaShift video 10/audio 3.
+- Tasks: t2va.
+
+Sampling steps:
+
+> "8 steps, `res_multistep`, `simple`, and the
+`MiniMaxH3SigmaShift` node at 10 (video) and 3 (audio)." (FastVideo/FastVideo-FastH3-Trim-Comfy model card, read 2026-12-06)
+
+Release status:
+
+> "FastH3 Trim is an experimental pruned FastH3 model" (FastVideo/FastVideo-FastH3-Trim-Comfy model card, read 2026-12-06)
+
+Relation, repack of · FastVideo/FastVideo-FastH3-Trim-8-Step:
+
+> "Original model repository: https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-8-Step" (FastVideo/FastVideo-FastH3-Trim-Comfy model card, read 2026-12-06)
+
+Reading notes:
+
+- The 4.2× figure refers to model size, not speed. Faster than FastH3 V2 is asserted without timings, hardware or clip parameters.
+
+#### FastVideo/FastH3-Omni-Comfy
+
+- Page: <https://huggingface.co/FastVideo/FastH3-Omni-Comfy> · revision read: [82eff2a6ee](https://huggingface.co/FastVideo/FastH3-Omni-Comfy/blob/82eff2a6eee6c962846879f4bab52610a4df24d3/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-10-20, last change 2026-10-20.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: FastVideo/FastVideo-FastH3-Omni-8-Step-V1.
+- Weight files: 8, 169.41 GB in total. Largest: `text_encoders/qwen3vl_32b_minimax_h3_bf16.safetensors` 51.51 GB; `diffusion_models/fasth3_omniref_8step_pruned_bf16.safetensors` 44.24 GB; `text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors` 27.14 GB; `diffusion_models/fasth3_omniref_8step_pruned_int8_convrot.safetensors` 22.21 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 389436.
+- Variants named: fasth3_omniref_8step_pruned_bf16.safetensors: Ref2VA diffusion checkpoint in the precision indicated by the filename; fasth3_omniref_8step_pruned_int8_convrot.safetensors: Ref2VA diffusion checkpoint in the precision indicated by the filename; qwen3vl_32b_minimax_h3_bf16.safetensors: BF16 text encoder; qwen3vl_32b_minimax_h3_int8_convrot.safetensors: quantized text encoder; qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors: quantized text encoder; minimax_h3_audio_vae_fp32.safetensors: audio VAE; minimax_h3_video_vae_fp16.safetensors: video VAE; minimax_h3_video_vae_int8_convrot.safetensors: video VAE.
+- Links on the page: <https://github.com/Comfy-Org/ComfyUI>, <https://github.com/hao-ai-lab/uniserve/blob/main/docs/minimax_h3/minimax_h3.md>, <https://github.com/hao-ai-lab/FastVideo/blob/main/docs/inference/fasth3_omniref.md>, <https://github.com/hao-ai-lab/FastVideo/blob/main/examples/inference/basic/basic_fasth3_omniref_spark.yaml>, <https://github.com/hao-ai-lab/FastVideo/blob/main/examples/inference/basic/basic_fasth3_omniref_rtx5090.yaml>, <https://github.com/hao-ai-lab/FastVideo/blob/main/examples/inference/basic/basic_fasth3_omniref_rtx4090.yaml>.
+
+- Settings, as the page gives them: Current ComfyUI with native H3, MiniMax H3 Reference to Video conditioning, 8 steps, guidance 1, video shift 12/audio shift 3; <Picture 1>, <Video 1>, <Audio 1> references; matching encoder, video VAE and mandatory audio VAE.
+- Tasks: ref2va (omni-reference); audio reference.
+
+Memory and hardware:
+
+> "Accelerated NVFP4 text encoding requires Blackwell hardware; choose BF16 or INT8 for other devices." (FastVideo/FastH3-Omni-Comfy model card, read 2026-12-06)
+
+Sampling steps:
+
+> "Eight sampling steps, guidance 1.0." (FastVideo/FastH3-Omni-Comfy model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Use of these weights is governed by the [MiniMax-H3 Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)." (FastVideo/FastH3-Omni-Comfy model card, read 2026-12-06)
+
+Relation, repack of · FastVideo/FastVideo-FastH3-Omni-8-Step-V1:
+
+> "base_model: FastVideo/FastVideo-FastH3-Omni-8-Step-V1" (FastVideo/FastH3-Omni-Comfy model card, read 2026-12-06)
+
+Reading notes:
+
+- Other runtime hardware recipes refer to separate FastVideo/UniServe checkpoint formats. ComfyUI output may differ from those runtimes. No measured generation timing.
+
 
 ### FastVideo QAD of Pika H3 Flex
 
@@ -1361,7 +2371,7 @@ Reading notes:
 
 #### FastVideo/Pika-H3-Flex-NVFP4-QAD
 
-- Page: <https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-QAD> · revision read: [0434eb8946](https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-QAD/blob/0434eb89466c15ab451cb92fdd20995b4a2d1f1a/README.md)
+- Page: <https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-QAD> · revision read: [0434eb8946](https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-QAD/blob/0434eb89466c15ab451cb92fdd20995b4a2d1f1a/README.md) · read 2026-11-11
 - Created 2026-11-01, last change 2026-11-02.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: Pika-Labs/Pika-H3-Flex.
@@ -1369,6 +2379,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 216.
 - Variants named: transformer/ (T2VA, I2VA, L2VA, FL2VA); transformer_ref/ (Ref2VA); sibling: Pika-H3-Flex-NVFP4-FP4Attn-QAD (NVFP4 Q/K attention).
 - Links on the page: <https://github.com/hao-ai-lab/FastVideo>, <https://github.com/hao-ai-lab/FastVideo/blob/main/docs/inference/pika_h3_flex.md>, <https://github.com/hao-ai-lab/FastVideo/blob/main/docs/training/pika_h3_flex_qad.md>.
+
 
 Sampling steps:
 
@@ -1397,7 +2408,7 @@ Reading notes:
 
 #### FastVideo/Pika-H3-Flex-NVFP4-FP4Attn-QAD
 
-- Page: <https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-FP4Attn-QAD> · revision read: [71da10bc19](https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-FP4Attn-QAD/blob/71da10bc1944eb4a1fdb181f54709dad57077026/README.md)
+- Page: <https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-FP4Attn-QAD> · revision read: [71da10bc19](https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-FP4Attn-QAD/blob/71da10bc1944eb4a1fdb181f54709dad57077026/README.md) · read 2026-11-11
 - Created 2026-11-02, last change 2026-11-02.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: Pika-Labs/Pika-H3-Flex.
@@ -1405,6 +2416,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 44.
 - Variants named: transformer/ (T2VA, I2VA, L2VA, FL2VA); transformer_ref/ (Ref2VA); sibling: Pika-H3-Flex-NVFP4-QAD (BF16 attention).
 - Links on the page: <https://github.com/hao-ai-lab/FastVideo>, <https://github.com/hao-ai-lab/FastVideo/blob/main/docs/inference/pika_h3_flex.md>, <https://github.com/hao-ai-lab/FastVideo/blob/main/docs/training/pika_h3_flex_qad.md>.
+
 
 Memory and hardware:
 
@@ -1440,7 +2452,7 @@ Reading notes:
 
 #### OpenVDN/vdn-minimax-h3
 
-- Page: <https://huggingface.co/OpenVDN/vdn-minimax-h3> · revision read: [2ce18deb1d](https://huggingface.co/OpenVDN/vdn-minimax-h3/blob/2ce18deb1d1c6b115d6bb3732f3750fdbac95173/README.md)
+- Page: <https://huggingface.co/OpenVDN/vdn-minimax-h3> · revision read: [2ce18deb1d](https://huggingface.co/OpenVDN/vdn-minimax-h3/blob/2ce18deb1d1c6b115d6bb3732f3750fdbac95173/README.md) · read 2026-11-11
 - Created 2026-09-02, last change 2026-10-05.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, h3-base/LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -1448,6 +2460,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 3040.
 - Variants named: stage-b-step-2000 = VDN-H3-50-step (4.3 GB); stage-dmd-step-250 = VDN-H3-8-step (5.1 GB); h3-base (72 GB, released MiniMax-H3).
 - Links on the page: <https://arxiv.org/abs/2609.20744>, <https://openvdn.github.io/>, <https://github.com/OpenVDN/vdn-minimax-h3>, <https://github.com/FlashML-org/FreeVideo>, <https://github.com/sgl-project/sglang/blob/main/docs/cookbook/diffusion/MiniMax/MiniMax-H3.mdx#7-vdn-h3-hybrid-attention-8-step-distill>.
+
 
 Memory and hardware:
 
@@ -1487,49 +2500,38 @@ Reading notes:
 
 #### OpenVDN/vdn-minimax-h3-edge
 
-- Page: <https://huggingface.co/OpenVDN/vdn-minimax-h3-edge> · revision read: [94f5ccc7bb](https://huggingface.co/OpenVDN/vdn-minimax-h3-edge/blob/94f5ccc7bb78917e1eed47de4fc04a61465b8673/README.md)
-- Created 2026-09-13, last change 2026-10-13.
+- Page: <https://huggingface.co/OpenVDN/vdn-minimax-h3-edge> · revision read: [5ae9178301](https://huggingface.co/OpenVDN/vdn-minimax-h3-edge/blob/5ae917830174439a61655649694b499f6fec7d78/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-09-13, last change 2026-11-26.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE, community-sigma3-v1-20261005/LICENSE, community-sigma3-v1-20261005/NOTICE, community-sigma3-v1-audio-20261007/LICENSE, community-sigma3-v1-audio-20261007/NOTICE, sampling-presets-v1-20261005/LICENSE, sampling-presets-v1-20261005/NOTICE, sampling-presets-v1-audio-20261007/LICENSE, sampling-presets-v1-audio-20261007/NOTICE, sampling-steps-v1-20261009/LICENSE, sampling-steps-v1-20261009/NOTICE.
 - `base_model` field: OpenVDN/vdn-minimax-h3.
 - Weight files: 4978, 133.72 GB in total. Largest: `int8-convrot/cache/root.safetensors` 0.93 GB; `int8/cache/root.safetensors` 0.93 GB; `rowwise/cache/root.safetensors` 0.93 GB; `cache/root.safetensors` 0.93 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
-- Variants named: cache/ per-tensor FP8 (Blackwell incl. RTX 50); rowwise/cache/ per-channel FP8 (Ada, Hopper; Ampere with BF16 compute).
-- Links on the page: <https://github.com/FlashML-org/FreeVideo>, <https://huggingface.co/OpenVDN/vdn-minimax-h3-edge>.
+- Variants named: cache/: per-tensor FP8, Blackwell/RTX 50; rowwise/cache/: per-channel FP8, Ada/RTX 40 and Hopper; Ampere/RTX 30 uses BF16 compute; freevideo-adaln-v2: eight-step text and visual-keyframe constant tables.
+- Links on the page: <https://github.com/FlashML-org/FreeVideo>.
 
-Memory and hardware:
-
-> "an eight-step 1344×768, 243-frame request on Linux SM120" (OpenVDN/vdn-minimax-h3-edge model card, read 2026-11-11)
+- Settings, as the page gives them: FreeVideo installer chooses matching format. Standard eight-step text-to-video and visual-keyframe schedules; visual requests must match the exact timestep contract. Unsupported schedules or modulation-changing LoRAs need optional original projections from historical revision.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); other.
 
 Sampling steps:
 
-> "standard eight-step text-to-video and visual-keyframe schedules." (OpenVDN/vdn-minimax-h3-edge model card, read 2026-11-11)
+> "Both formats contain the same two table sets: standard eight-step text-to-video and visual-keyframe schedules." (OpenVDN/vdn-minimax-h3-edge model card, read 2026-12-06)
 
 Licence, in the body of the page:
 
-> "The agreement grants rights only in its applicable territory, defined as worldwide excluding the European Union, the United Kingdom, the Republic of Korea, and the United States of America." (OpenVDN/vdn-minimax-h3-edge model card, read 2026-11-11)
+> "VDN-H3 is a derivative of MiniMax-H3 and is distributed under the MiniMax H3 Community License Agreement" (OpenVDN/vdn-minimax-h3-edge model card, read 2026-12-06)
 
-Relation, repack of · OpenVDN/vdn-minimax-h3 (revision 751739ee5b9e3ac802dca5d5111075fdaeb47885):
+Relation, repack of · OpenVDN/vdn-minimax-h3:
 
-> "The source is `OpenVDN/vdn-minimax-h3@751739ee5b9e3ac802dca5d5111075fdaeb47885`; no additional training was performed." (OpenVDN/vdn-minimax-h3-edge model card, read 2026-11-11)
-
-Relation, needs at runtime · FreeVideo (FlashML-org):
-
-> "Prepared FP8 weights and portable AdaLN constants for" (OpenVDN/vdn-minimax-h3-edge model card, read 2026-11-11)
-
-Relation, needs at runtime · Text encoder and decoders installed separately by FreeVideo:
-
-> "plus the separately installed text encoder and decoders" (OpenVDN/vdn-minimax-h3-edge model card, read 2026-11-11)
+> "The source is `OpenVDN/vdn-minimax-h3@751739ee5b9e3ac802dca5d5111075fdaeb47885`; no additional training was performed." (OpenVDN/vdn-minimax-h3-edge model card, read 2026-12-06)
 
 Reading notes:
 
-- Packages the 8-step schedules of VDN-H3; the card does not discuss the 50-step model.
-- Card says original AdaLN projections are omitted (about 26.02 GB saved) and unsupported schedules or modulation-changing LoRAs need the original projections from a historical revision.
-- Card says the formats derive from the same 101 merged BF16 groups and adds no new physical Hopper, Ada or Windows benchmark.
-- OpenVDN code licence is separate (OPENVDN-CODE-LICENSE).
+- Changed repository, API last_modified 2026-11-26. Current card explicitly announces a byte-preserving rowwise package with per-tensor files unchanged; November family index has no old inventory to date the delta more precisely.
+- 22.9 GB download and 26.02 GB omitted projections are storage figures, not VRAM or speed measurements. No new physical Ada/Hopper/Windows benchmark. API lists 4,978 weight files and int8/int8-convrot roots beyond the two documented formats; all_weight_files is only an 80-entry subset.
 
 #### t8star/Vdn-Minimax-H3-Comfy
 
-- Page: <https://huggingface.co/t8star/Vdn-Minimax-H3-Comfy> · revision read: [d6aa5dfc66](https://huggingface.co/t8star/Vdn-Minimax-H3-Comfy/blob/d6aa5dfc669a749dc9364a36f3b6d4d1545a53e8/README.md)
+- Page: <https://huggingface.co/t8star/Vdn-Minimax-H3-Comfy> · revision read: [d6aa5dfc66](https://huggingface.co/t8star/Vdn-Minimax-H3-Comfy/blob/d6aa5dfc669a749dc9364a36f3b6d4d1545a53e8/README.md) · read 2026-11-11
 - Created 2026-09-03, last change 2026-09-03.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE, NOTICE, diffusion_models/OpenVDN/vdn-minimax-h3/LICENSE, diffusion_models/OpenVDN/vdn-minimax-h3/NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -1537,6 +2539,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 262642.
 - Variants named: minimax_h3_fl2va_int8_convrot (34.04 GB); minimax_h3_fl2va_pruned_int8_convrot (20.97 GB); OpenVDN/vdn-minimax-h3 folder (6.62 GB); qwen3vl_32b nvfp4_awq (15.69 GB); video VAE fp16, audio VAE fp32.
 - Links on the page: <https://github.com/T8mars/comfyui-minimax-h3-audio-T8>, <https://github.com/NVlabs/OpenVDN>, <https://huggingface.co/OpenVDN/vdn-minimax-h3>.
+
 
 Memory and hardware:
 
@@ -1583,7 +2586,7 @@ Reading notes:
 
 #### Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview
 
-- Page: <https://huggingface.co/Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview> · revision read: [76f2028746](https://huggingface.co/Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview/blob/76f202874608115408d73280be9531c4ab888242/README.md)
+- Page: <https://huggingface.co/Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview> · revision read: [76f2028746](https://huggingface.co/Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview/blob/76f202874608115408d73280be9531c4ab888242/README.md) · read 2026-11-11
 - Created 2026-09-25, last change 2026-10-05.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3, larryvrh/MiniMax-H3-Turbo-Lora.
@@ -1591,6 +2594,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 27008.
 - Variants named: minimax_h3_t2va_veda_8nfe_600step_preview_fp8.safetensors.
 - Links on the page: <https://arxiv.org/abs/2605.30325>, <https://veda-sparse.github.io/>, <https://github.com/veda-sparse/Miowtion>, <https://registry.comfy.org/publishers/veda-sparse/nodes/veda-sparse-attention>, <https://veda.hanxiao.run/>.
+
 
 Memory and hardware:
 
@@ -1629,7 +2633,7 @@ Reading notes:
 
 #### Veda-Sparse/Minimax-H3-R2VA-Veda-Preview
 
-- Page: <https://huggingface.co/Veda-Sparse/Minimax-H3-R2VA-Veda-Preview> · revision read: [1598b40790](https://huggingface.co/Veda-Sparse/Minimax-H3-R2VA-Veda-Preview/blob/1598b407905b7c0af85aa0c13acdfa6f01ff2982/README.md)
+- Page: <https://huggingface.co/Veda-Sparse/Minimax-H3-R2VA-Veda-Preview> · revision read: [1598b40790](https://huggingface.co/Veda-Sparse/Minimax-H3-R2VA-Veda-Preview/blob/1598b407905b7c0af85aa0c13acdfa6f01ff2982/README.md) · read 2026-11-11
 - Created 2026-10-07, last change 2026-10-08.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3, larryvrh/MiniMax-H3-Turbo-Lora.
@@ -1637,6 +2641,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 28179.
 - Variants named: minimax_h3_r2va_veda_preview_fp8.safetensors (32 reference tiles, 32 current-video tiles).
 - Links on the page: <https://arxiv.org/abs/2605.30325>, <https://veda-sparse.github.io/>, <https://github.com/veda-sparse/Miowtion/tree/main>, <https://veda.hanxiao.run/>.
+
 
 Memory and hardware:
 
@@ -1680,7 +2685,7 @@ Reading notes:
 
 #### ZhengmingYu/DMAD
 
-- Page: <https://huggingface.co/ZhengmingYu/DMAD> · revision read: [b08c2bf3be](https://huggingface.co/ZhengmingYu/DMAD/blob/b08c2bf3be8e67039c363781e6eaacc9713340cd/README.md)
+- Page: <https://huggingface.co/ZhengmingYu/DMAD> · revision read: [b08c2bf3be](https://huggingface.co/ZhengmingYu/DMAD/blob/b08c2bf3be8e67039c363781e6eaacc9713340cd/README.md) · read 2026-11-11
 - Created 2026-10-02, last change 2026-10-30.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE_EDM, LICENSE_SDXL, LICENSE_Wan2.1, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -1688,6 +2693,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 89601.
 - Variants named: H3: 4step_lora_critic (paper checkpoint); H3: 4step_full_critic; H3: 8step_full_critic; H3: three _comfyui converted versions (2.0 GB); wan2.1: 1.3B and 14B students; sdxl: 4step, 1step, 1step_frozencritic; imagenet64: gaproute, pgcritic, frozencritic.
 - Links on the page: <https://arxiv.org/abs/2610.02188>, <https://yzmblog.github.io/projects/DMAD/>, <https://github.com/Yzmblog/DMAD>, <https://modelscope.ai/models/ZhengmingYu-Community/DMAD>.
+
 
 Memory and hardware:
 
@@ -1737,7 +2743,7 @@ Reading notes:
 
 #### pdmd2026/pdmd_2NFE_lora
 
-- Page: <https://huggingface.co/pdmd2026/pdmd_2NFE_lora> · revision read: [3bc1bf125d](https://huggingface.co/pdmd2026/pdmd_2NFE_lora/blob/3bc1bf125da77483a5d7819dae6b745b0404dadf/README.md)
+- Page: <https://huggingface.co/pdmd2026/pdmd_2NFE_lora> · revision read: [3bc1bf125d](https://huggingface.co/pdmd2026/pdmd_2NFE_lora/blob/3bc1bf125da77483a5d7819dae6b745b0404dadf/README.md) · read 2026-11-11
 - Created 2026-09-23, last change 2026-10-04.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -1745,6 +2751,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 3375.
 - Variants named: lora_model_0.safetensors (bf16); lora_model_0_fp32.safetensors.
 - Links on the page: <https://arxiv.org/abs/2609.35768>, <https://pdmd2026.github.io/>.
+
 
 Sampling steps:
 
@@ -1765,7 +2772,7 @@ Reading notes:
 
 #### pdmd2026/pdmd_4NFE_lora
 
-- Page: <https://huggingface.co/pdmd2026/pdmd_4NFE_lora> · revision read: [9913253b4c](https://huggingface.co/pdmd2026/pdmd_4NFE_lora/blob/9913253b4cee1702671c38637bf3941e1de489f5/README.md)
+- Page: <https://huggingface.co/pdmd2026/pdmd_4NFE_lora> · revision read: [9913253b4c](https://huggingface.co/pdmd2026/pdmd_4NFE_lora/blob/9913253b4cee1702671c38637bf3941e1de489f5/README.md) · read 2026-11-11
 - Created 2026-09-29, last change 2026-10-04.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -1773,6 +2780,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 8282.
 - Variants named: lora_model_0.safetensors.
 - Links on the page: <https://arxiv.org/abs/2609.35768>, <https://pdmd2026.github.io/>.
+
 
 Sampling steps:
 
@@ -1786,6 +2794,100 @@ Relation, other · pdmd2026/pdmd_4NFE_full:
 
 > "The same model is also available as full transformer weights in [pdmd2026/pdmd_4NFE_full](https://huggingface.co/pdmd2026/pdmd_4NFE_full)." (pdmd2026/pdmd_4NFE_lora model card, read 2026-11-11)
 
+#### akhaliq/minimax-h3-image-pdmd-2step
+
+- Page: <https://huggingface.co/akhaliq/minimax-h3-image-pdmd-2step> · revision read: [ef1e3b9a23](https://huggingface.co/akhaliq/minimax-h3-image-pdmd-2step/blob/ef1e3b9a237fc7a57ba4d07174ecca397d695d8a/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-11-10, last change 2026-11-11.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image (`base_model_relation: adapter`).
+- Weight files: 10, 109.82 GB in total. Largest: `minimax_h3_image_pdmd_2step_bf16.safetensors` 40.23 GB; `transformer/diffusion_pytorch_model-00001-of-00007.safetensors` 9.99 GB; `transformer/diffusion_pytorch_model-00002-of-00007.safetensors` 9.94 GB; `transformer/diffusion_pytorch_model-00004-of-00007.safetensors` 9.87 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 54857.
+- Variants named: lora_model_0.safetensors: upstream bf16 pDMD LoRA, Diffusers split-QKV layout; minimax_h3_pdmd_2nfe_comfyui.safetensors: Iwannapose native/ComfyUI conversion; minimax_h3_image_pdmd_2step_bf16.safetensors: pruned Comfy-Org checkpoint with pDMD pre-merged; transformer/: official image transformer converted to sharded Diffusers bf16 layout; apply LoRA separately.
+- Links on the page: <https://arxiv.org/abs/2609.35768>, <https://github.com/huggingface/diffusers/pull/15230>, <https://github.com/huggingface/diffusers/blob/main/scripts/convert_minimax_h3_to_diffusers.py>, <https://github.com/MiniMax-AI/MiniMax-H3-Image/tree/main/skills/h3-image-prompt-writing>.
+
+- Speed, as the page states it: At 4096x4096, bf16/FA3 on one H200: ~17.4 s at 2 steps versus ~25.1 s at the stock 6 steps (1.4x); IC refinement adds ~33 s. A separate grid reports ~17.7 s/image. ComfyUI at 2048² reports ~20 s on H200 with bf16 DiT/int8 encoder. The FP8/Triton demo reports ~4.6 s at 2048² including lightweight refinement and ~1–1.5 s for ~1 MP two-step previews.
+- Settings, as the page gives them: ComfyUI: euler/simple, 2 steps, denoise 1, BasicGuider without CFG/negative prompt, shift_video=12, shift_audio=3; native LoRA strength 1.0. Diffusers: shift 12, N+1 timesteps for N evaluations; 3–4 steps optional. Detail: half-size 2-step draft, pixel Lanczos upscale, VAE encode, 3 steps starting sigma 0.4–0.55 for edits or 0.5–0.7 otherwise. Heavy IC option: HyperFlow 8-step + LMS Sharp + IC LoRA, 3-step up3 grid, sigma 0.835.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/spaces/akhaliq/minimax-h3-image-2step>, <https://huggingface.co/akhaliq/minimax-h3-image-pdmd-2step/resolve/main/workflows/minimax-h3-image-pdmd-2step-t2i.json>, <https://huggingface.co/akhaliq/minimax-h3-image-pdmd-2step/resolve/main/workflows/minimax-h3-image-pdmd-2step-lora-t2i.json>, <https://huggingface.co/akhaliq/minimax-h3-image-pdmd-2step/resolve/main/workflows/minimax-h3-image-pdmd-2step-detail-t2i.json>, <https://huggingface.co/akhaliq/minimax-h3-image-pdmd-2step/resolve/main/assets/realtime_showcase.mp4>, <https://huggingface.co/akhaliq/minimax-h3-image-pdmd-2step/resolve/main/assets/pdmd_2step_grid.jpg>.
+
+Memory and hardware:
+
+> "Peak GPU 84 GB;" (akhaliq/minimax-h3-image-pdmd-2step model card, read 2026-12-06)
+
+Sampling steps:
+
+> "lands a finished image in **2 denoising evaluations** on a plain flow-matching grid." (akhaliq/minimax-h3-image-pdmd-2step model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The pDMD 2-NFE LoRA is **Apache-2.0** (© the pDMD authors; this repo redistributes it unmodified)." (akhaliq/minimax-h3-image-pdmd-2step model card, read 2026-12-06)
+
+Release status:
+
+> "the pDMD LoRA's key fit with the new 2D transformer class
+> is untested." (akhaliq/minimax-h3-image-pdmd-2step model card, read 2026-12-06)
+
+Relation, repack of · pdmd2026/pdmd_2NFE_lora:
+
+> "`lora_model_0.safetensors` (bf16, byte-identical to the upstream pDMD release)" (akhaliq/minimax-h3-image-pdmd-2step model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3-Image:
+
+> "Base model: [MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) (MiniMax)" (akhaliq/minimax-h3-image-pdmd-2step model card, read 2026-12-06)
+
+Reading notes:
+
+- The converted transformer/ directory is not described as pre-merged; the one-file ComfyUI model is.
+- The 2D Diffusers transformer LoRA key fit is explicitly untested; validated grids use the P-H3-Image stack. Different reported timings use different stacks and refinement recipes.
+- Grouped with PDMD because the card identifies its LoRA as an unchanged upstream redistribution.
+
+#### Kevin67456/minimax-h3-image-pdmd-2step
+
+- Page: <https://huggingface.co/Kevin67456/minimax-h3-image-pdmd-2step> · revision read: [3f0ef8f32d](https://huggingface.co/Kevin67456/minimax-h3-image-pdmd-2step/blob/3f0ef8f32dcba4785686158690203657d967cef9/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-18, last change 2026-11-18.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image (`base_model_relation: adapter`).
+- Weight files: 10, 109.82 GB in total. Largest: `minimax_h3_image_pdmd_2step_bf16.safetensors` 40.23 GB; `transformer/diffusion_pytorch_model-00001-of-00007.safetensors` 9.99 GB; `transformer/diffusion_pytorch_model-00002-of-00007.safetensors` 9.94 GB; `transformer/diffusion_pytorch_model-00004-of-00007.safetensors` 9.87 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1274.
+- Variants named: lora_model_0.safetensors: upstream BF16 pDMD LoRA, byte-identical, diffusers layout; minimax_h3_pdmd_2nfe_comfyui.safetensors: native/ComfyUI layout converted by Iwannapose; minimax_h3_image_pdmd_2step_bf16.safetensors: pruned Comfy-Org checkpoint with 208 LoRA deltas merged; transformer/: official image transformer converted to sharded diffusers BF16; unused audio tensors zeroed.
+- Links on the page: <https://arxiv.org/abs/2609.35768>, <https://github.com/huggingface/diffusers/pull/15230>, <https://github.com/huggingface/diffusers/blob/main/scripts/convert_minimax_h3_to_diffusers.py>, <https://github.com/MiniMax-AI/MiniMax-H3-Image/tree/main/skills/h3-image-prompt-writing>, <https://arxiv.org/abs/2609.35768},>.
+
+- Speed, as the page states it: BF16/FA3 on one H200 at 4096×4096: stock 6 steps ~25.1 s, pDMD 2 steps ~17.4 s (1.4×); another grid reports ~17.7 s. Heavy IC refinement adds ~33 s. ComfyUI 2048² BF16 DiT/INT8 encoder: ~20 s. ZeroGPU RTX PRO 6000 FP8/Triton demo: ~4.6 s at 2048² including lightweight refinement, ~1-1.5 s for ~1 MP two-step previews.
+- Settings, as the page gives them: ComfyUI: Euler/simple, 2 steps, denoise 1, Basic Guider, no CFG or negative prompt; MiniMaxH3SigmaShift video=12/audio=3; LoRA strength 1.0; EmptyHunyuanLatentVideo one frame, native 4096². Diffusers: shift 12 and N+1 timesteps for N evaluations. Lightweight detail: half-size draft, Lanczos upscale, VAE encode, 3 steps starting sigma 0.4-0.55 for edits or 0.7 for more change. Heavy IC: HyperFlow 8-step + LMS Sharp + IC LoRA, up3 grid, 3 steps, sigma 0.835.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/spaces/akhaliq/minimax-h3-image-2step>, <https://huggingface.co/akhaliq/minimax-h3-image-pdmd-2step/resolve/main/assets/realtime_showcase.mp4>, <https://huggingface.co/Kevin67456/minimax-h3-image-pdmd-2step/blob/main/workflows/minimax-h3-image-pdmd-2step-t2i.json>, <https://huggingface.co/Kevin67456/minimax-h3-image-pdmd-2step/blob/main/workflows/minimax-h3-image-pdmd-2step-lora-t2i.json>, <https://huggingface.co/Kevin67456/minimax-h3-image-pdmd-2step/blob/main/workflows/minimax-h3-image-pdmd-2step-detail-t2i.json>.
+
+Memory and hardware:
+
+> "Peak GPU 84 GB" (Kevin67456/minimax-h3-image-pdmd-2step model card, read 2026-12-06)
+
+Sampling steps:
+
+> "**2 denoising evaluations instead of 6**" (Kevin67456/minimax-h3-image-pdmd-2step model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The pDMD 2-NFE LoRA is **Apache-2.0** (© the pDMD authors; this repo redistributes it unmodified)." (Kevin67456/minimax-h3-image-pdmd-2step model card, read 2026-12-06)
+
+Release status:
+
+> "the pDMD LoRA's key fit with the new 2D transformer class
+> is untested." (Kevin67456/minimax-h3-image-pdmd-2step model card, read 2026-12-06)
+
+Relation, repack of · pdmd2026/pdmd_2NFE_lora:
+
+> "`lora_model_0.safetensors` (bf16, byte-identical to the upstream pDMD release)" (Kevin67456/minimax-h3-image-pdmd-2step model card, read 2026-12-06)
+
+Relation, repack of · Iwannapose/minimax_h3_pdmd_2nfe_comfyui:
+
+> "[Iwannapose](https://huggingface.co/Iwannapose/minimax_h3_pdmd_2nfe_comfyui), mirrored here for" (Kevin67456/minimax-h3-image-pdmd-2step model card, read 2026-12-06)
+
+Reading notes:
+
+- The card repeatedly names akhaliq repositories and dates verification to 2026-11-10; this repository belongs to Kevin67456 and API creation is 2026-11-18. No independent Kevin67456 authorship or benchmark is established.
+- The card gives different timing claims for different stacks and an ~8 s native-resolution showcase without a clearly attached hardware specification. These are not interchangeable.
+- Assigned to existing PDMD because it explicitly redistributes that family’s weights; image branch reflects this application.
+
 
 ### H3 Acc-LoRAs / PDD
 
@@ -1794,7 +2896,7 @@ Relation, other · pdmd2026/pdmd_4NFE_full:
 
 #### alibaba-pai/MiniMax-H3-Acc-LoRAs
 
-- Page: <https://huggingface.co/alibaba-pai/MiniMax-H3-Acc-LoRAs> · revision read: [335001fb9e](https://huggingface.co/alibaba-pai/MiniMax-H3-Acc-LoRAs/blob/335001fb9e5455d68a0caa18ec2e319072150328/README.md)
+- Page: <https://huggingface.co/alibaba-pai/MiniMax-H3-Acc-LoRAs> · revision read: [335001fb9e](https://huggingface.co/alibaba-pai/MiniMax-H3-Acc-LoRAs/blob/335001fb9e5455d68a0caa18ec2e319072150328/README.md) · read 2026-11-11
 - Created 2026-08-26, last change 2026-08-27.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: alibaba-pai/MiniMax-H3-Acc-LoRAs, MiniMaxAI/MiniMax-H3.
@@ -1802,6 +2904,7 @@ Relation, other · pdmd2026/pdmd_4NFE_full:
 - Access: open. Downloads counted by Hugging Face on the read date: 57257.
 - Variants named: MiniMax-H3-FL2VA-Acc-8Step.safetensors; MiniMax-H3-Ref2VA-Acc-8Step.safetensors.
 - Links on the page: <https://github.com/aigc-apps/VideoX-Fun>, <arXiv:2607.26004 (PDD, cited as reference 1)>.
+
 
 Sampling steps:
 
@@ -1826,6 +2929,38 @@ Reading notes:
 - Requires diffusers >= 0.40.0 (ModularPipeline).
 - Card says 'Videos are generated with a LoRA weight of 1.0 at both 4 and 8 NFE' about the comparison cases; the released LoRAs are named 8Step.
 
+#### aptech0081/MiniMax-H3-PDD-ComfyUI
+
+- Page: <https://huggingface.co/aptech0081/MiniMax-H3-PDD-ComfyUI> · revision read: [c169e9cd1d](https://huggingface.co/aptech0081/MiniMax-H3-PDD-ComfyUI/blob/c169e9cd1dab4ac56b413b1343218ab4a3af2f19/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-26, last change 2026-10-20.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: alibaba-pai/MiniMax-H3-Acc-LoRAs, MiniMaxAI/MiniMax-H3.
+- Weight files: 5, 92.54 GB in total. Largest: `minimax_h3_ref2va_pdd_acc_8step_baked_with_heads_int8_convrot.safetensors` 34.12 GB; `minimax_h3_ref2va_pdd_acc_8step_baked_without_heads_int8_convrot.safetensors` 34.04 GB; `minimax_h3_ref2va_pruned_pdd_acc_8step_baked_with_heads_int8_convrot.safetensors` 21.06 GB; `minimax_h3_fl2va_pdd_acc_8step_comfyui.safetensors` 1.66 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 21836.
+- Variants named: minimax_h3_ref2va_pruned_pdd_acc_8step_baked_with_heads_int8_convrot.safetensors: pruned native PDD checkpoint, 21.06 GB; minimax_h3_ref2va_pdd_acc_8step_baked_with_heads_int8_convrot.safetensors: full native PDD checkpoint; minimax_h3_ref2va_pdd_acc_8step_baked_without_heads_int8_convrot.safetensors: merged trunk requiring external PDD heads; minimax_h3_fl2va_pdd_acc_8step_comfyui.safetensors: FL2VA rank-64 LoRA and external heads; minimax_h3_ref2va_pdd_acc_8step_comfyui.safetensors: Ref2VA rank-64 LoRA and external heads.
+- Links on the page: <https://github.com/Comfy-Org/ComfyUI/pull/17157>, <https://github.com/Jalen-Brunson/ComfyUI-MiniMax-H3-PDD-Acc>, <https://arxiv.org/abs/2607.26004>.
+
+- Settings, as the page gives them: Native with-heads: ComfyUI PR #17157, Euler/simple, 8 steps, CFG 1, denoise 1, video/audio shifts 12/3; do not reapply acceleration LoRAs. Four steps also supported. Without-heads: companion Apply node, trunk strength 0, heads 1, nfe 8. Standalone LoRAs: trunk and heads 1 with matching stock base.
+- Tasks: fl2va (first and last frame); ref2va (omni-reference).
+
+Sampling steps:
+
+> "Use **Euler**, the **simple** scheduler, **8 steps**, **CFG 1.0**, and **denoise 1.0**." (aptech0081/MiniMax-H3-PDD-ComfyUI model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The model card now reflects the upstream MiniMax H3 community license;" (aptech0081/MiniMax-H3-PDD-ComfyUI model card, read 2026-12-06)
+
+Relation, repack of · alibaba-pai/MiniMax-H3-Acc-LoRAs:
+
+> "ComfyUI conversions of the official
+[Alibaba PAI MiniMax-H3 PDD acceleration weights](https://huggingface.co/alibaba-pai/MiniMax-H3-Acc-LoRAs)." (aptech0081/MiniMax-H3-PDD-ComfyUI model card, read 2026-12-06)
+
+Reading notes:
+
+- No minimum VRAM claim; file size is explicitly distinguished from runtime memory.
+- Validation is structural and numerical, not rendered quality or memory benchmarking. The former baked_int8 filename was renamed without changing bytes.
+
 
 ### LongLive-Plug H3
 
@@ -1834,12 +2969,13 @@ Reading notes:
 
 #### Efficient-Large-Model/LongLive-Plug-MiniMax-H3-few-step
 
-- Page: <https://huggingface.co/Efficient-Large-Model/LongLive-Plug-MiniMax-H3-few-step> · revision read: [b3686f432d](https://huggingface.co/Efficient-Large-Model/LongLive-Plug-MiniMax-H3-few-step/blob/b3686f432d3f20d6d6462a91d4c09ba7f189c0a2/README.md)
+- Page: <https://huggingface.co/Efficient-Large-Model/LongLive-Plug-MiniMax-H3-few-step> · revision read: [b3686f432d](https://huggingface.co/Efficient-Large-Model/LongLive-Plug-MiniMax-H3-few-step/blob/b3686f432d3f20d6d6462a91d4c09ba7f189c0a2/README.md) · read 2026-11-11
 - Created 2026-09-29, last change 2026-09-29.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE-CODE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
 - Weight files: 1, 2.77 GB in total. Largest: `generator_lora.pt` 2.77 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 81.
+
 
 Licence, in the body of the page:
 
@@ -1860,12 +2996,13 @@ Reading notes:
 
 #### Efficient-Large-Model/LongLive-Plug-MiniMax-H3-cfg
 
-- Page: <https://huggingface.co/Efficient-Large-Model/LongLive-Plug-MiniMax-H3-cfg> · revision read: [de1f4e8c73](https://huggingface.co/Efficient-Large-Model/LongLive-Plug-MiniMax-H3-cfg/blob/de1f4e8c7310917a7bf0417ff041abb8bb7b0927/README.md)
+- Page: <https://huggingface.co/Efficient-Large-Model/LongLive-Plug-MiniMax-H3-cfg> · revision read: [de1f4e8c73](https://huggingface.co/Efficient-Large-Model/LongLive-Plug-MiniMax-H3-cfg/blob/de1f4e8c7310917a7bf0417ff041abb8bb7b0927/README.md) · read 2026-11-11
 - Created 2026-09-29, last change 2026-09-29.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
 - Weight files: 2, 5.68 GB in total. Largest: `sglang/adapter_model.safetensors` 2.91 GB; `adapter_model.safetensors` 2.77 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 46.
+
 
 Licence, in the body of the page:
 
@@ -1892,7 +3029,7 @@ Reading notes:
 
 #### Beidouqixing/minimax-h3-4step-lora-flashgen
 
-- Page: <https://huggingface.co/Beidouqixing/minimax-h3-4step-lora-flashgen> · revision read: [d0acd0f31d](https://huggingface.co/Beidouqixing/minimax-h3-4step-lora-flashgen/blob/d0acd0f31dedf1adc2508a4e50c31a41329648c6/README.md)
+- Page: <https://huggingface.co/Beidouqixing/minimax-h3-4step-lora-flashgen> · revision read: [d0acd0f31d](https://huggingface.co/Beidouqixing/minimax-h3-4step-lora-flashgen/blob/d0acd0f31dedf1adc2508a4e50c31a41329648c6/README.md) · read 2026-11-11
 - Created 2026-08-24, last change 2026-09-22.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -1900,6 +3037,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 1833.
 - Variants named: minimax_h3_4step_lora_flashgen_v1.0_768p_bf16.safetensors.
 - Links on the page: <https://gitcode.com/Ascend/MindIE-SD/blob/dev/examples/minimax-h3/infer.md>, <https://gitcode.com/Ascend/MindIE-SD>.
+
 
 Sampling steps:
 
@@ -1927,13 +3065,14 @@ Reading notes:
 
 #### Perflow-Shuai/H3-AR-Few-Step-LoRA
 
-- Page: <https://huggingface.co/Perflow-Shuai/H3-AR-Few-Step-LoRA> · revision read: [49dc2ad72b](https://huggingface.co/Perflow-Shuai/H3-AR-Few-Step-LoRA/blob/49dc2ad72b23df378f986fe05f9e61b8ca8b19b7/README.md)
+- Page: <https://huggingface.co/Perflow-Shuai/H3-AR-Few-Step-LoRA> · revision read: [49dc2ad72b](https://huggingface.co/Perflow-Shuai/H3-AR-Few-Step-LoRA/blob/49dc2ad72b23df378f986fe05f9e61b8ca8b19b7/README.md) · read 2026-11-11
 - Created 2026-11-03, last change 2026-11-03.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
 - Weight files: 1, 2.48 GB in total. Largest: `adapter_model.safetensors` 2.48 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 109.
 - Variants named: adapter_model.safetensors (416 FP32 tensors).
+
 
 Sampling steps:
 
@@ -1958,13 +3097,14 @@ Reading notes:
 
 #### Perflow-Shuai/MiniMax-H3-3Step-LoRA
 
-- Page: <https://huggingface.co/Perflow-Shuai/MiniMax-H3-3Step-LoRA> · revision read: [04dc3bec4f](https://huggingface.co/Perflow-Shuai/MiniMax-H3-3Step-LoRA/blob/04dc3bec4f0ab0c892c26c6535bf42cc79fe4bf1/README.md)
+- Page: <https://huggingface.co/Perflow-Shuai/MiniMax-H3-3Step-LoRA> · revision read: [04dc3bec4f](https://huggingface.co/Perflow-Shuai/MiniMax-H3-3Step-LoRA/blob/04dc3bec4f0ab0c892c26c6535bf42cc79fe4bf1/README.md) · read 2026-11-11
 - Created 2026-11-09, last change 2026-11-09.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
 - Weight files: 14, 66.28 GB in total. Largest: `transformer/diffusion_pytorch_model-00006-of-00014.safetensors` 4.93 GB; `transformer/diffusion_pytorch_model-00009-of-00014.safetensors` 4.93 GB; `transformer/diffusion_pytorch_model-00012-of-00014.safetensors` 4.93 GB; `transformer/diffusion_pytorch_model-00003-of-00014.safetensors` 4.93 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 10.
 - Variants named: merged transformer, 14 Safetensors shards.
+
 
 Memory and hardware:
 
@@ -1996,6 +3136,7 @@ Reading notes:
 - Card says the interface is first-clip text-to-audio/video, not long-video continuation.
 - Card does not name a teacher or distillation method.
 - Same author (Perflow-Shuai) as H3-AR-Few-Step-LoRA; the card does not link them.
+- On 6 December 2026 the Hugging Face API answers HTTP 401 for this repository: it is private or deleted. The quotes above come from the revision read on 11 November 2026 and can no longer be checked.
 
 
 ### PTD (EPFL VITA Lab)
@@ -2005,7 +3146,7 @@ Reading notes:
 
 #### epfl-vita/PTD-weights
 
-- Page: <https://huggingface.co/epfl-vita/PTD-weights> · revision read: [48418c1795](https://huggingface.co/epfl-vita/PTD-weights/blob/48418c17957fcf398595a3ada710ddcf38aa944d/README.md)
+- Page: <https://huggingface.co/epfl-vita/PTD-weights> · revision read: [48418c1795](https://huggingface.co/epfl-vita/PTD-weights/blob/48418c17957fcf398595a3ada710ddcf38aa944d/README.md) · read 2026-11-11
 - Created 2026-10-10, last change 2026-10-28.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE-MiniMax-H3.txt, NOTICE, ptd_h3_4step_sde/LICENSE-MiniMax-H3.txt, ptd_h3_4step_sde/NOTICE, ptd_h3_6step_sde/LICENSE-MiniMax-H3.txt, ptd_h3_6step_sde/NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -2013,6 +3154,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Variants named: ptd_h3_4step_sde/ (4 steps, 11.5 GB); ptd_h3_6step_sde/ (6 steps, 17.2 GB); replaced earlier ptd_h3_4step/ and ptd_h3_6step/ (paper checkpoints).
 - Links on the page: <https://github.com/vita-epfl/PTD-inference>, <arXiv:2610.11498 (BibTeX)>.
+
 
 Sampling steps:
 
@@ -2046,7 +3188,7 @@ Reading notes:
 
 #### taobao-content-ai/MiniMax-H3-PTD-LoRAs
 
-- Page: <https://huggingface.co/taobao-content-ai/MiniMax-H3-PTD-LoRAs> · revision read: [56a28ad9fb](https://huggingface.co/taobao-content-ai/MiniMax-H3-PTD-LoRAs/blob/56a28ad9fb0352fc6f9ddf9cb1d945e5cd960b54/README.md)
+- Page: <https://huggingface.co/taobao-content-ai/MiniMax-H3-PTD-LoRAs> · revision read: [56a28ad9fb](https://huggingface.co/taobao-content-ai/MiniMax-H3-PTD-LoRAs/blob/56a28ad9fb0352fc6f9ddf9cb1d945e5cd960b54/README.md) · read 2026-11-11
 - Created 2026-10-20, last change 2026-10-25.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: comfyui_node/ComfyUI-MiniMaxH3-PTD/NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3, alibaba-pai/MiniMax-H3-Acc-LoRAs (`base_model_relation: adapter`).
@@ -2054,6 +3196,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 9116.
 - Variants named: MiniMax-H3-Ref2VA-PTD-8Step.safetensors; MiniMax-H3-Ref2VA-PTD-4Step.safetensors.
 - Links on the page: <https://alan-lanfeng.github.io/PTD/>, <arXiv:2610.11498 (reference 1)>, <arXiv:2607.26004 (PDD, reference 2)>, <https://github.com/vita-epfl/PTD-inference>.
+
 
 Sampling steps:
 
@@ -2080,7 +3223,7 @@ Reading notes:
 
 #### taobao-content-ai/MiniMax-H3-PTD-RefAsymOPD-LoRAs
 
-- Page: <https://huggingface.co/taobao-content-ai/MiniMax-H3-PTD-RefAsymOPD-LoRAs> · revision read: [d1f88c89c3](https://huggingface.co/taobao-content-ai/MiniMax-H3-PTD-RefAsymOPD-LoRAs/blob/d1f88c89c352e7751b56b5f32c7b657fb3e0f2c5/README.md)
+- Page: <https://huggingface.co/taobao-content-ai/MiniMax-H3-PTD-RefAsymOPD-LoRAs> · revision read: [d1f88c89c3](https://huggingface.co/taobao-content-ai/MiniMax-H3-PTD-RefAsymOPD-LoRAs/blob/d1f88c89c352e7751b56b5f32c7b657fb3e0f2c5/README.md) · read 2026-11-11
 - Created 2026-10-22, last change 2026-10-26.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: comfyui_node/ComfyUI-MiniMaxH3-PTD/NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -2088,6 +3231,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 6905.
 - Variants named: MiniMax-H3-Ref2VA-PTD-RefAsymOPD-8Step.safetensors; MiniMax-H3-Ref2VA-PTD-RefAsymOPD-6Step.safetensors.
 - Links on the page: <https://alan-lanfeng.github.io/PTD/>, <arXiv:2610.11498 (front matter)>, <arXiv:2607.26004 (PDD, reference 2)>, <https://github.com/vita-epfl/PTD-inference>.
+
 
 Sampling steps:
 
@@ -2120,7 +3264,7 @@ Reading notes:
 
 #### zjwfufu/SMD-MiniMax-H3-T2VA-8step
 
-- Page: <https://huggingface.co/zjwfufu/SMD-MiniMax-H3-T2VA-8step> · revision read: [dfc34974c1](https://huggingface.co/zjwfufu/SMD-MiniMax-H3-T2VA-8step/blob/dfc34974c134b442d108c408383711033232157a/README.md)
+- Page: <https://huggingface.co/zjwfufu/SMD-MiniMax-H3-T2VA-8step> · revision read: [dfc34974c1](https://huggingface.co/zjwfufu/SMD-MiniMax-H3-T2VA-8step/blob/dfc34974c134b442d108c408383711033232157a/README.md) · read 2026-11-11
 - Created 2026-10-07, last change 2026-10-29.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE-code.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -2128,6 +3272,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 1072.
 - Variants named: default LoRA, 8 steps, 1.38 GB.
 - Links on the page: <https://github.com/zjwfufu/SMD>, <https://huggingface.co/collections/zjwfufu/smd-6ac5f4b53c26548a75672189>.
+
 
 Memory and hardware:
 
@@ -2157,7 +3302,7 @@ Reading notes:
 
 #### zjwfufu/SMD-MiniMax-H3-Ref2VA-8step-ComfyUI
 
-- Page: <https://huggingface.co/zjwfufu/SMD-MiniMax-H3-Ref2VA-8step-ComfyUI> · revision read: [9b11922372](https://huggingface.co/zjwfufu/SMD-MiniMax-H3-Ref2VA-8step-ComfyUI/blob/9b119223724535142a758eaed65d9e0fc50b37ee/README.md)
+- Page: <https://huggingface.co/zjwfufu/SMD-MiniMax-H3-Ref2VA-8step-ComfyUI> · revision read: [9b11922372](https://huggingface.co/zjwfufu/SMD-MiniMax-H3-Ref2VA-8step-ComfyUI/blob/9b119223724535142a758eaed65d9e0fc50b37ee/README.md) · read 2026-11-11
 - Created 2026-10-13, last change 2026-10-29.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -2165,6 +3310,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 5530.
 - Variants named: Compact profile (workflow.json, 42.0 GB download); Unpruned BF16 transformer profile (workflow_bf16.json, 101.2 GB download).
 - Links on the page: <https://github.com/zjwfufu/SMD>.
+
 
 Memory and hardware:
 
@@ -2205,7 +3351,7 @@ Reading notes:
 
 #### TurboDiffusion/TurboH3-FL2VA-I2VA
 
-- Page: <https://huggingface.co/TurboDiffusion/TurboH3-FL2VA-I2VA> · revision read: [60266aa6c4](https://huggingface.co/TurboDiffusion/TurboH3-FL2VA-I2VA/blob/60266aa6c44e2ff371bc6aa89af8437ed9494507/README.md)
+- Page: <https://huggingface.co/TurboDiffusion/TurboH3-FL2VA-I2VA> · revision read: [60266aa6c4](https://huggingface.co/TurboDiffusion/TurboH3-FL2VA-I2VA/blob/60266aa6c44e2ff371bc6aa89af8437ed9494507/README.md) · read 2026-11-11
 - Created 2026-11-04, last change 2026-11-04.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -2213,6 +3359,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Variants named: transformer/ BF16 (34 shards); w8a8/model_w8a8.safetensors; adaln/.
 - Links on the page: <https://github.com/thu-ml/TurboDiffusion>, <https://github.com/thu-ml/TurboDiffusion/pull/144>.
+
 
 Sampling steps:
 
@@ -2244,7 +3391,7 @@ Reading notes:
 
 #### liran12345/h3-turbo-diffusion
 
-- Page: <https://huggingface.co/liran12345/h3-turbo-diffusion> · revision read: [a6369c0b0e](https://huggingface.co/liran12345/h3-turbo-diffusion/blob/a6369c0b0ef1d6f49c7889cca3b94c678ae7e634/README.md)
+- Page: <https://huggingface.co/liran12345/h3-turbo-diffusion> · revision read: [a6369c0b0e](https://huggingface.co/liran12345/h3-turbo-diffusion/blob/a6369c0b0ef1d6f49c7889cca3b94c678ae7e634/README.md) · read 2026-11-11
 - Created 2026-10-29, last change 2026-11-03.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -2252,6 +3399,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Variants named: transformer/ (34 shards); adaln/ (replaced 2026-11-03 with FP32 timestep MLP table).
 - Links on the page: <https://github.com/thu-ml/TurboDiffusion/pull/144>.
+
 
 Sampling steps:
 
@@ -2277,6 +3425,40 @@ Reading notes:
 - Card mentions license 'not MIT or TurboDiffusion's code license'.
 - Card calls the source checkpoint 'the source DMD checkpoint' without naming a trainer or teacher.
 
+#### Kijai/MiniMax-H3_comfy
+
+- Page: <https://huggingface.co/Kijai/MiniMax-H3_comfy> · revision read: [01187b7590](https://huggingface.co/Kijai/MiniMax-H3_comfy/blob/01187b7590c2b2d9a4317ad35570604b7f3e8267/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-07, last change 2026-12-02.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 14, 28.31 GB in total. Largest: `diffusion_models/minimax_h3_fl2va_turboh3_i2va_pruned_int8_convrot.safetensors` 20.97 GB; `loras/minimax_h3_fl2v_lightx2v_turbo_4step_v0.1_comfy.safetensors` 1.96 GB; `loras/pi-H3/minimax_pi_h3_1_5_4step_fl2va_pruned_rank_64_fp16.safetensors` 0.58 GB; `loras/pi-H3/minimax_pi_h3_4step_fl2va_pruned_rank_64_fp16.safetensors` 0.58 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: TurboH3-FL2VA-I2VA: pruned INT8 ConvRot ComfyUI conversion; Lightx2v distill lora: linked source, no individual files described.
+
+- Settings, as the page gives them: TurboH3: euler/simple, 4 steps, CFG 1.0.
+- Tasks: fl2va (first and last frame); i2va (first frame).
+
+Sampling steps:
+
+> "euler/simple, 4 steps, cfg 1.0" (Kijai/MiniMax-H3_comfy model card, read 2026-12-06)
+
+Relation, repack of · TurboDiffusion/TurboH3-FL2VA-I2VA:
+
+> "https://huggingface.co/TurboDiffusion/TurboH3-FL2VA-I2VA
+
+Converted and pruned to ComfyUI int8-convrot format" (Kijai/MiniMax-H3_comfy model card, read 2026-12-06)
+
+Relation, other · lightx2v/Minimax-h3-Turbo:
+
+> "# Lightx2v distill lora:
+
+https://huggingface.co/lightx2v/Minimax-h3-Turbo/tree/main" (Kijai/MiniMax-H3_comfy model card, read 2026-12-06)
+
+Reading notes:
+
+- Very short but substantive card; API lists 14 files, including Pika, TaoMate and pi-H3 LoRAs not explained by the text.
+- Assigned to TurboH3 for the documented checkpoint; the repository also contains adapters from other families.
+
 
 ### HyperFlow / H3 Flash
 
@@ -2285,7 +3467,7 @@ Reading notes:
 
 #### VideoRebirthAI/hyperflow
 
-- Page: <https://huggingface.co/VideoRebirthAI/hyperflow> · revision read: [5bde94d7de](https://huggingface.co/VideoRebirthAI/hyperflow/blob/5bde94d7de3e78dafa2abc43ee2f280a1cb244e8/README.md)
+- Page: <https://huggingface.co/VideoRebirthAI/hyperflow> · revision read: [5bde94d7de](https://huggingface.co/VideoRebirthAI/hyperflow/blob/5bde94d7de3e78dafa2abc43ee2f280a1cb244e8/README.md) · read 2026-11-11
 - Created 2026-09-17, last change 2026-09-19.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -2293,6 +3475,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 6647.
 - Variants named: minimax_h3_hyperflow_8step_v1.0.safetensors (hyperflow_version 1.0, default).
 - Links on the page: <https://github.com/Video-Rebirth/hyperflow>, <https://www.videorebirth.com/lp/hyperflow>.
+
 
 Memory and hardware:
 
@@ -2332,49 +3515,233 @@ Reading notes:
 
 #### VideoRebirthAI/hyperflow-h3-flash
 
-- Page: <https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash> · revision read: [61f1311bb1](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash/blob/61f1311bb1c8fac290d1c5121f4ebbb44525f446/README.md)
-- Created 2026-11-04, last change 2026-11-09.
+- Page: <https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash> · revision read: [6834923e1a](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash/blob/6834923e1a9ca4d15a2349a622b6677bea1404cb/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-11-04, last change 2026-11-14.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
-- Weight files: 21, 187.79 GB in total. Largest: `ref2va_int8_convrot_comfyui/minimax_h3_ref2va_hyperflow_flash_14b-int8_convrot.safetensors` 16.43 GB; `fl2va_int8_convrot_comfyui/minimax_h3_fl2va_hyperflow_flash_14b-int8_convrot.safetensors` 16.01 GB; `ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q8_0.gguf` 15.16 GB; `fl2va_gguf/minimax_h3_fl2va_hyperflow_flash_14b-Q8_0.gguf` 14.93 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 110752.
-- Variants named: fl2va_int8_convrot; ref2va_int8_convrot; fl2va_int8_convrot_comfyui; ref2va_int8_convrot_comfyui; fl2va_gguf (Q3_K_M to Q8_0); ref2va_gguf (Q3_K_M to Q8_0); 4, 6 (default) or 8 steps.
-- Links on the page: <https://github.com/Video-Rebirth/hyperflow-h3-flash>, <https://www.videorebirth.com/lp/hyperflow-flash>, <https://github.com/NVlabs/Sana/tree/sol-engine/models/minimax_h3/HyperFlow-Flash>.
+- Weight files: 33, 243.09 GB in total. Largest: `ref2va_int8_convrot_comfyui/minimax_h3_ref2va_hyperflow_flash_14b-int8_convrot.safetensors` 16.43 GB; `fl2va_int8_convrot_comfyui/minimax_h3_fl2va_hyperflow_flash_14b-int8_convrot.safetensors` 16.01 GB; `ref2va_gguf/minimax_h3_ref2va_hyperflow_flash_14b-Q8_0.gguf` 15.16 GB; `fl2va_gguf/minimax_h3_fl2va_hyperflow_flash_14b-Q8_0.gguf` 14.93 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1163355.
+- Variants named: fl2va_int8_convrot/: 13.7B transformer for T2VA and FL2VA; ref2va_int8_convrot/: 13.9B transformer for Ref2VA; fl2va_int8_convrot_comfyui/minimax_h3_fl2va_hyperflow_flash_14b-int8_convrot.safetensors: single-file ComfyUI INT8, 16.0 GB; ref2va_int8_convrot_comfyui/minimax_h3_ref2va_hyperflow_flash_14b-int8_convrot.safetensors: single-file ComfyUI INT8, 16.4 GB; fl2va_gguf/ and ref2va_gguf/: Q3_K_M, Q4_K_S, Q4_K_M (recommended), Q5_K_M, Q6_K, Q8_0; fl2va_bf16/: 27.4 GB unquantized transformer for conversion/requantization; ref2va_bf16/: 27.9 GB unquantized transformer for conversion/requantization.
+- Links on the page: <https://github.com/NVlabs/Sana/tree/sol-engine/models/minimax_h3/HyperFlow-Flash>, <https://github.com/Video-Rebirth/hyperflow-h3-flash>, <https://github.com/Video-Rebirth/hyperflow>, <https://github.com/Video-Rebirth/hyperflow-h3-flash/blob/main/integrations/README.md>, <https://github.com/city96/ComfyUI-GGUF>, <https://github.com/Video-Rebirth/ComfyUI-HyperFlow-Flash>, <https://github.com/Video-Rebirth/hyperflow-h3-flash/tree/main/integrations/stable-diffusion.cpp>, <https://github.com/Video-Rebirth/hyperflow-h3-flash/blob/main/integrations/README.md#int8-performance>.
+
+- Speed, as the page states it: At 1344×768, 6 steps, end-to-end 5.2 s / 15 s clips: Python INT8 36/229 s on 1 H200, 12.6/66 s on 4 H200; 8.7 s for 5.2 s on 4 B200. ComfyUI INT8: 83/518 s on RTX 5090, 152/747 s on RTX 4090, 53/333 s on RTX PRO 6000. Python INT8 RTX 5090: 92/551 s. Ref2VA timings are separate and depend on reference inputs.
+- Settings, as the page gives them: 4/6/8 steps, default 6; Euler, CFG 1, no negative prompt; video_shift=12, audio_shift=3. Raw sigma grids: 4=[1,0.681872,0.205019,0.036496,0]; 6=[1,0.825217,0.471725,0.147401,0.049626,0.015517,0]; 8=[1,0.931506,0.839236,0.703462,0.5,0.296538,0.160764,0.068494,0]. 124-362 frames, 24 fps, rounded to 17n+5. ComfyUI-HyperFlow-Flash >=1.1.0; GGUF also needs ComfyUI-GGUF. INT8: CUDA 13+ PyTorch or --enable-triton-backend. GGUF low-RAM PCs: --fast-disk. Python 15 s mixed references on 24 GB: --block-chunk 16384.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference.
+- Examples and workflows: <https://www.videorebirth.com/lp/hyperflow-flash>.
 
 Memory and hardware:
 
-> "It runs on 24 GB and 32 GB GPUs in PCs with 16 GB of system RAM. 16 GB GPUs are not measured yet." (VideoRebirthAI/hyperflow-h3-flash model card, read 2026-11-11)
+> "It runs on 24 GB and 32 GB GPUs in PCs with 16 GB of system RAM. 16 GB GPUs are not measured yet." (VideoRebirthAI/hyperflow-h3-flash model card, read 2026-12-06)
 
 Sampling steps:
 
-> "**Sampling:** 4, 6, or 8 steps without classifier-free guidance (CFG). The default is 6 steps." (VideoRebirthAI/hyperflow-h3-flash model card, read 2026-11-11)
+> "4, 6, or 8 steps without classifier-free guidance (CFG). The default is 6 steps." (VideoRebirthAI/hyperflow-h3-flash model card, read 2026-12-06)
 
 Licence, in the body of the page:
 
-> "The transformer weights in this repository (both INT8 convrot and GGUF) are a Model Derivative of MiniMax-H3 and are distributed under the [MiniMax H3 Community License Agreement](LICENSE) with no additional terms." (VideoRebirthAI/hyperflow-h3-flash model card, read 2026-11-11)
+> "The transformer weights in this repository (INT8 convrot, GGUF, and BF16) are a Model Derivative of MiniMax-H3 and are distributed under the [MiniMax H3 Community License Agreement](LICENSE) with no additional terms." (VideoRebirthAI/hyperflow-h3-flash model card, read 2026-12-06)
 
-Relation, distilled from · MiniMax-H3:
+Relation, built on · MiniMaxAI/MiniMax-H3:
 
-> "HyperFlow H3 Flash is [Video Rebirth](https://www.videorebirth.com/)'s compressed, few-step version of [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)." (VideoRebirthAI/hyperflow-h3-flash model card, read 2026-11-11)
-
-Relation, other · VideoRebirthAI/hyperflow:
-
-> "For the 8-step LoRA on the full-size MiniMax-H3 transformer, see [`VideoRebirthAI/hyperflow`]" (VideoRebirthAI/hyperflow-h3-flash model card, read 2026-11-11)
-
-Relation, needs at runtime · MiniMaxAI/MiniMax-H3 (text encoder, VAEs); Comfy-Org/MiniMax-H3:
-
-> "This repository stores only the compressed transformers (`transformer` for `fl2va`, `transformer_ref` for `ref2va`)." (VideoRebirthAI/hyperflow-h3-flash model card, read 2026-11-11)
-
-Relation, other · WAS/Minimax-h3_Singularity_v2_pruned:
-
-> "for pioneering rotated INT8 on MiniMax-H3" (VideoRebirthAI/hyperflow-h3-flash model card, read 2026-11-11)
+> "HyperFlow H3 Flash is [Video Rebirth](https://www.videorebirth.com/)'s compressed, few-step version of [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)." (VideoRebirthAI/hyperflow-h3-flash model card, read 2026-12-06)
 
 Reading notes:
 
-- Card says it drops 3 of 50 blocks (fl2va) or 1 of 50 (ref2va) and factors linear layers; this is structural pruning, so classed as repack/quantization though the card also calls it a 'few-step version' using two-time (t, r) conditioning.
-- Card does not state the teacher or training data for the few-step behaviour; it says only 'compressed, few-step version of MiniMax-H3'.
-- Card says 'not an official MiniMax product'.
-- Card does not say HyperFlow-H3-Flash was trained from the 8-step LoRA of VideoRebirthAI/hyperflow; only points to it for the full-size LoRA.
+- GGUF and ComfyUI INT8 accept image references only; Python INT8 also accepts video and audio. Audio references require an image or video reference.
+- The card recommends BF16 for conversion rather than generation but also supplies BF16 generation commands. It does not restrict those weights to training.
+- Current card documents six GGUF levels, single-file INT8, BF16 and low-RAM benchmarks; the November family list does not date these additions.
+- November family registry lists this repository but contains no old card text or file inventory; exact changes since 11 November cannot be established. Current API last_modified: 2026-11-14.
+
+#### moonbox-dev/hyperflow-h3-flash-GGUF
+
+- Page: <https://huggingface.co/moonbox-dev/hyperflow-h3-flash-GGUF> · revision read: [d84aa32fa8](https://huggingface.co/moonbox-dev/hyperflow-h3-flash-GGUF/blob/d84aa32fa8b8945ac6701138ef93146e94d947b4/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-12.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: VideoRebirthAI/hyperflow-h3-flash (`base_model_relation: quantized`).
+- Weight files: 4, 45.84 GB in total. Largest: `hyperflow-h3-flash-Q8_0.gguf` 14.93 GB; `hyperflow-h3-flash-Q6_K.gguf` 11.58 GB; `hyperflow-h3-flash-Q5_K_M.gguf` 10.28 GB; `hyperflow-h3-flash-Q4_K_M.gguf` 9.05 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 2892.
+- Variants named: hyperflow-h3-flash-Q8_0.gguf: unchanged FL2VA transformer mirror, 14.93 GB; hyperflow-h3-flash-Q6_K.gguf: unchanged FL2VA transformer mirror, 11.58 GB; hyperflow-h3-flash-Q5_K_M.gguf: unchanged FL2VA transformer mirror, 10.28 GB; hyperflow-h3-flash-Q4_K_M.gguf: unchanged FL2VA transformer mirror, 9.05 GB.
+- Links on the page: <https://github.com/Video-Rebirth/hyperflow-h3-flash>, <https://github.com/Video-Rebirth/ComfyUI-HyperFlow-Flash>, <https://github.com/city96/ComfyUI-GGUF>, <https://github.com/leejet/stable-diffusion.cpp>.
+
+- Speed, as the page states it: Reproduced upstream ComfyUI Q4_K_M benchmark, at 1344×768, 6 steps, ≥64 GB RAM: RTX 5090 takes 99/575 s for 5.2/15 s clips; RTX 4090 takes 157/830 s. These are upstream timings, not a separate mirror test.
+- Settings, as the page gives them: ComfyUI-GGUF plus ComfyUI-HyperFlow-Flash; 6-step HyperFlow schedule, CFG 1, Qwen3-VL encoder and H3 VAEs. Upstream grids support 4/6/8 steps, video/audio shifts 12/3, Euler, no negative prompt; default 1344×768, 124 frames at 24 fps.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame).
+- Examples and workflows: <https://www.videorebirth.com/lp/hyperflow-flash>.
+
+Memory and hardware:
+
+> "Q4_K_M runs on a 24 GB GPU." (moonbox-dev/hyperflow-h3-flash-GGUF model card, read 2026-12-06)
+
+Sampling steps:
+
+> "with the 6-step HyperFlow schedule at CFG 1." (moonbox-dev/hyperflow-h3-flash-GGUF model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "MiniMax H3 Community License (derivative; code Apache-2.0)." (moonbox-dev/hyperflow-h3-flash-GGUF model card, read 2026-12-06)
+
+Relation, repack of · VideoRebirthAI/hyperflow-h3-flash:
+
+> "The publisher's own GGUF files of [HyperFlow H3 Flash](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash), mirrored unchanged by Moonbox." (moonbox-dev/hyperflow-h3-flash-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- The four API files match the mirror table. Ref2VA, Q3_K_M, Q4_K_S and INT8 files described in the reproduced upstream card are not files of this mirror.
+- Several mirror links use moonbox-ai although this saved repository id is moonbox-dev.
+
+#### BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI
+
+- Page: <https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI> · revision read: [6d5b689d7d](https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI/blob/6d5b689d7de98a93a961912e050375f0a98fbda0/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-15, last change 2026-11-15.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: VideoRebirthAI/hyperflow-h3-flash (`base_model_relation: quantized`).
+- Weight files: 2, 22.31 GB in total. Largest: `diffusion_models/HyperFlow-H3-Flash-ref2va-NVFP4-ComfyUI.safetensors` 11.37 GB; `diffusion_models/HyperFlow-H3-Flash-fl2va-NVFP4-ComfyUI.safetensors` 10.94 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 16085.
+- Variants named: diffusion_models/HyperFlow-H3-Flash-fl2va-NVFP4-ComfyUI.safetensors: 10.94 GB, text and first/last frame.; diffusion_models/HyperFlow-H3-Flash-ref2va-NVFP4-ComfyUI.safetensors: 11.37 GB, reference pictures..
+- Links on the page: <https://github.com/Video-Rebirth/ComfyUI-HyperFlow-Flash>, <https://github.com/BennyDaBall930/comfyui_hyperflow_int8_nodes>, <https://arxiv.org/abs/2210.17323>, <https://arxiv.org/abs/2609.36654>, <https://arxiv.org/abs/2512.02010>.
+
+- Speed, as the page states it: RTX 5090, ComfyUI 0.45.0, FL2VA 1344×768, 124 frames, Euler CFG 1, warm complete prompt including decode/save: 45.8 s at 6 steps, 36.6/55.7 s at 4/8. MAX SPEED with sparse attention and Sol INT8 VAE: 23.4/29.4/39.5 s at 4/6/8 steps. NVFP4 timings are single warm runs.
+- Settings, as the page gives them: ComfyUI >=0.43 and ComfyUI-HyperFlow-Flash >=1.1.0; HyperFlow Loader/Sigmas, recommended 8 steps (6 default, 4 drafts), Euler, CFG 1, no negative prompt. 124/243 frames at 24 fps. MAX SPEED uses sol-attn tau 1.25 plus Sol INT8 VAE; regular H3 LoRAs require HyperFlow LoRA mapping node >=0.1.4.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI/resolve/main/assets/hero/hero01_cafe_terrier.mp4>, <https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI/resolve/main/assets/hero/hero02_diner.mp4>, <https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI/resolve/main/assets/hero/hero03_portrait.mp4>, <https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI/resolve/main/assets/hero/hero04_ramen.mp4>, <https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI/tree/main/workflows>, <https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI/tree/main/comparisons>.
+
+Memory and hardware:
+
+> "the FP4 speed-up needs an NVIDIA Blackwell GPU (RTX 50 series, RTX PRO Blackwell, DGX Spark)." (BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI model card, read 2026-12-06)
+
+Sampling steps:
+
+> "8 is what I recommend for this file." (BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "This repository is a quantized derivative of Video Rebirth's BF16 release under the same Agreement; see [LICENSE](LICENSE) and [NOTICE](NOTICE)." (BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI model card, read 2026-12-06)
+
+Relation, repack of · VideoRebirthAI/hyperflow-h3-flash:
+
+> "A native ComfyUI NVFP4 build of [HyperFlow H3 Flash](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash), Video Rebirth's pruned, low-rank, few-step take on MiniMax H3." (BennyDaBall/HyperFlow-H3-Flash-NVFP4-ComfyUI model card, read 2026-12-06)
+
+Reading notes:
+
+- Reference support described here is pictures. No claim is made for audio/video reference inputs. MAX SPEED is approximate and can vary between runs.
+
+#### BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI
+
+- Page: <https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI> · revision read: [4755ade29b](https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI/blob/4755ade29bdd8d1e9b530dabb26787158362f642/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-11-07, last change 2026-11-15.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: VideoRebirthAI/hyperflow-h3-flash (`base_model_relation: quantized`).
+- Weight files: 2, 32.22 GB in total. Largest: `minimax_h3_ref2va_hyperflow_flash_int8_convrot.safetensors` 16.32 GB; `minimax_h3_fl2va_hyperflow_flash_int8_convrot.safetensors` 15.89 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 184951.
+- Variants named: minimax_h3_fl2va_hyperflow_flash_int8_convrot.safetensors: 47 blocks, text and first/last-frame conditioning; minimax_h3_ref2va_hyperflow_flash_int8_convrot.safetensors: 49 blocks, reference images.
+- Links on the page: <https://github.com/BennyDaBall930/comfyui_hyperflow_int8_nodes>, <https://github.com/Video-Rebirth/ComfyUI-HyperFlow-Flash>, <https://arxiv.org/abs/2210.17323>, <https://arxiv.org/abs/2609.36654>.
+
+- Speed, as the page states it: 46.1 s mean warm end-to-end for 1344×768, 124 frames (5.2 s, 24 fps), audio, 6 steps, CFG 1, RTX 5090, CK attention, legacy patcher; about 38 s with sol-attn tau 1.25. Five seeds; cold start excluded.
+- Settings, as the page gives them: HyperFlow Sigmas: 4 speed / 6 default / 8 quality; euler, CFG 1, no negative prompt; legacy patcher; 17n+5 frames at 24 fps. Bundled workflows need ComfyUI-HyperFlow-Flash and comfyui_hyperflow_int8_nodes. H3 LoRAs require HyperFlow LoRA node 0.1.4+.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI/resolve/main/examples/t2v_int8_example.mp4>, <https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI/resolve/main/examples/i2v_int8_example.mp4>, <https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI/resolve/main/examples/ref2va_int8_example.mp4>.
+
+Memory and hardware:
+
+> "Peak VRAM in the legacy run was 23.6 GiB (24,209 MiB, nvidia-smi, whole GPU including the desktop)." (BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI model card, read 2026-12-06)
+
+Sampling steps:
+
+> "**Steps:** `HyperFlow Sigmas` with 4 (speed), 6 (default) or 8 (quality) steps." (BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "They are distributed under the [MiniMax H3 Community License Agreement](LICENSE)
+with no additional or different terms." (BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI model card, read 2026-12-06)
+
+Release status:
+
+> "`auto` (ComfyUI DynamicVRAM) is experimental." (BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI model card, read 2026-12-06)
+
+Relation, repack of · VideoRebirthAI/hyperflow-h3-flash:
+
+> "base_model:
+  - VideoRebirthAI/hyperflow-h3-flash
+base_model_relation: quantized" (BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI model card, read 2026-12-06)
+
+Reading notes:
+
+- Benchmarks and quality comparisons are publisher measurements; sparse attention is approximate. Stock LoRA loaders target the wrong blocks of this pruned model.
+
+#### moonbox-dev/hyperflow-h3-flash-ref2va-GGUF
+
+- Page: <https://huggingface.co/moonbox-dev/hyperflow-h3-flash-ref2va-GGUF> · revision read: [79da435924](https://huggingface.co/moonbox-dev/hyperflow-h3-flash-ref2va-GGUF/blob/79da435924b4eeedc097ab370bf76b28e5f934c4/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-12.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: VideoRebirthAI/hyperflow-h3-flash (`base_model_relation: quantized`).
+- Weight files: 4, 46.6 GB in total. Largest: `hyperflow-h3-flash-ref2va-Q8_0.gguf` 15.16 GB; `hyperflow-h3-flash-ref2va-Q6_K.gguf` 11.76 GB; `hyperflow-h3-flash-ref2va-Q5_K_M.gguf` 10.45 GB; `hyperflow-h3-flash-ref2va-Q4_K_M.gguf` 9.22 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 8632.
+- Variants named: hyperflow-h3-flash-ref2va-Q4_K_M.gguf: Ref2VA transformer, 9.22 GB on disk; hyperflow-h3-flash-ref2va-Q5_K_M.gguf: Ref2VA transformer, 10.45 GB on disk; hyperflow-h3-flash-ref2va-Q6_K.gguf: Ref2VA transformer, 11.76 GB on disk; hyperflow-h3-flash-ref2va-Q8_0.gguf: Ref2VA transformer, 15.16 GB on disk.
+- Links on the page: <https://github.com/NVlabs/Sana/tree/sol-engine/models/minimax_h3/HyperFlow-Flash>, <https://github.com/Video-Rebirth/hyperflow-h3-flash>, <https://github.com/Video-Rebirth/hyperflow>, <https://github.com/Video-Rebirth/hyperflow-h3-flash/blob/main/integrations/README.md>, <https://github.com/city96/ComfyUI-GGUF>, <https://github.com/Video-Rebirth/ComfyUI-HyperFlow-Flash>, <https://github.com/Video-Rebirth/hyperflow-h3-flash/tree/main/integrations/stable-diffusion.cpp>, <https://github.com/Video-Rebirth/hyperflow-h3-flash/blob/main/integrations/README.md#int8-performance>.
+
+- Speed, as the page states it: Upstream Ref2VA GGUF, two images, match mode, 1344×768, 6 steps: 135/660 s on RTX 5090, 194/885 s on RTX 4090, 401/2059 s on RTX 3090 for 5.2/15 s clips. These are upstream measurements, not separate mirror tests.
+- Settings, as the page gives them: ComfyUI-GGUF plus ComfyUI-HyperFlow-Flash; base Qwen3-VL encoder and VAEs. Default 6 steps, CFG 1, no negative prompt; 4/8 steps also described. Raw six-step sigmas 1,0.825217,0.471725,0.147401,0.049626,0.015517,0; video_shift=12, audio_shift=3. GGUF accepts image references only.
+- Tasks: ref2va (omni-reference).
+
+Memory and hardware:
+
+> "It runs on 24 GB and 32 GB GPUs in PCs with 16 GB of system RAM." (moonbox-dev/hyperflow-h3-flash-ref2va-GGUF model card, read 2026-12-06)
+
+Sampling steps:
+
+> "with the 6-step HyperFlow schedule at CFG 1." (moonbox-dev/hyperflow-h3-flash-ref2va-GGUF model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "MiniMax H3 Community License (derivative; code Apache-2.0)." (moonbox-dev/hyperflow-h3-flash-ref2va-GGUF model card, read 2026-12-06)
+
+Relation, repack of · VideoRebirthAI/hyperflow-h3-flash:
+
+> "The publisher's own GGUF files of [HyperFlow H3 Flash (reference-to-video)](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash), mirrored unchanged by Moonbox." (moonbox-dev/hyperflow-h3-flash-ref2va-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- Card download links use moonbox-ai while the saved repository id is moonbox-dev. No F16/BF16 weights; Q3_K_M and Q4_K_S are not mirrored. Upstream mixed video/audio-reference support applies to Python INT8, not these GGUF files.
+
+#### hoidhxd/HyperFlow-H3-Flash-INT8-ComfyUI-Hybrid
+
+- Page: <https://huggingface.co/hoidhxd/HyperFlow-H3-Flash-INT8-ComfyUI-Hybrid> · revision read: [c8d8d2db9c](https://huggingface.co/hoidhxd/HyperFlow-H3-Flash-INT8-ComfyUI-Hybrid/blob/c8d8d2db9cb977890c398af414d50098cc094b24/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-20, last change 2026-11-20.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI, VideoRebirthAI/hyperflow-h3-flash (`base_model_relation: merge`).
+- Weight files: 1, 15.89 GB in total. Largest: `minimax_h3_hyperflow_flash_hybrid_aligned_fl2va_ref2va_b25-49_int8_convrot.safetensors` 15.89 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 306.
+- Variants named: minimax_h3_hyperflow_flash_hybrid_aligned_fl2va_ref2va_b25-49_int8_convrot.safetensors: 47-block aligned hybrid.
+- Links on the page: <https://github.com/Video-Rebirth/ComfyUI-HyperFlow-Flash>, <https://github.com/BennyDaBall930/comfyui_hyperflow_int8_nodes>, <https://github.com/Saganaki22/ComfyUI-sol-attn>.
+
+- Speed, as the page states it: RTX 5060 Ti 16 GB, 1344x768, 124 frames, 6 steps: dense T2V/FL2VA total 395/584 s; Sol sparse T2V/FL2VA/Ref2VA 301/284/262 s. HDD loading adds 80–90 s on first run.
+- Settings, as the page gives them: HyperFlow Sigmas 6 steps, Euler, CFG 1, patcher legacy; ComfyUI-HyperFlow-Flash and comfyui_hyperflow_int8_nodes required. Enable Triton backend on tested cu128 setup. Optional patched Sol attention tau 1.3, fused modulation, chunk feed-forward 2.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference).
+
+Memory and hardware:
+
+> "On a 16 GB card about 9.5 GB of the weights stay in system RAM (64 GB here) and stream in each step." (hoidhxd/HyperFlow-H3-Flash-INT8-ComfyUI-Hybrid model card, read 2026-12-06)
+
+Sampling steps:
+
+> "Recommended: `HyperFlow Sigmas` 6 steps, `euler`, CFG 1, `patcher: legacy`." (hoidhxd/HyperFlow-H3-Flash-INT8-ComfyUI-Hybrid model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "[MiniMax H3 Community License Agreement](LICENSE)" (hoidhxd/HyperFlow-H3-Flash-INT8-ComfyUI-Hybrid model card, read 2026-12-06)
+
+Release status:
+
+> "**Unofficial.**" (hoidhxd/HyperFlow-H3-Flash-INT8-ComfyUI-Hybrid model card, read 2026-12-06)
+
+Relation, merged with · BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI:
+
+> "A community hybrid of the two HyperFlow H3 Flash INT8 convrot transformers from
+[BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI](https://huggingface.co/BennyDaBall/HyperFlow-H3-Flash-INT8-ComfyUI)" (hoidhxd/HyperFlow-H3-Flash-INT8-ComfyUI-Hybrid model card, read 2026-12-06)
+
+Reading notes:
+
+- Sparse attention changes compositions and requires class-check changes to accept the HyperFlow subclass. Reported sampling totals and seconds-per-step do not consistently multiply to six; retained as reported.
 
 
 ### TaoMate-H3 / TaoMate-HD
@@ -2384,7 +3751,7 @@ Reading notes:
 
 #### TaoLiveAIGC/TaoMate-H3
 
-- Page: <https://huggingface.co/TaoLiveAIGC/TaoMate-H3> · revision read: [7d7a51f3e6](https://huggingface.co/TaoLiveAIGC/TaoMate-H3/blob/7d7a51f3e63972138882ec2f0e4d1d47728110cf/README.md)
+- Page: <https://huggingface.co/TaoLiveAIGC/TaoMate-H3> · revision read: [7d7a51f3e6](https://huggingface.co/TaoLiveAIGC/TaoMate-H3/blob/7d7a51f3e63972138882ec2f0e4d1d47728110cf/README.md) · read 2026-11-11
 - Created 2026-09-07, last change 2026-09-17.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -2392,6 +3759,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 452.
 - Variants named: TaoMate-H3 T2AV (step-3000 generator EMA adapter, rank 128, alpha 128).
 - Links on the page: <https://github.com/TaoLiveAIGC/TaoMate-H3>, <https://github.com/TaoLiveAIGC/TaoMate>, <https://arxiv.org/abs/2607.24359>, <https://modelscope.ai/models/TaoLiveAIGC/TaoMate-H3>.
+
 
 Memory and hardware:
 
@@ -2419,43 +3787,47 @@ Reading notes:
 
 #### TaoLiveAIGC/TaoMate-H3-FL2VA
 
-- Page: <https://huggingface.co/TaoLiveAIGC/TaoMate-H3-FL2VA> · revision read: [e40d1f68dd](https://huggingface.co/TaoLiveAIGC/TaoMate-H3-FL2VA/blob/e40d1f68dd14bfe32f0d1bec02433aed96c135f1/README.md)
-- Created 2026-10-15, last change 2026-10-15.
+- Page: <https://huggingface.co/TaoLiveAIGC/TaoMate-H3-FL2VA> · revision read: [38a17135df](https://huggingface.co/TaoLiveAIGC/TaoMate-H3-FL2VA/blob/38a17135dfa9a6f701d5d70358599a1f348e4a6e/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-10-15, last change 2026-12-01.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
 - Weight files: 1, 2.48 GB in total. Largest: `adapter_model.safetensors` 2.48 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 2086.
-- Variants named: TaoMate-H3-FL2VA adapter (config.json, adapter_config.json, adapter_model.safetensors); --time 5 / --time 10 / --time 30 modes.
-- Links on the page: <https://github.com/TaoLiveAIGC/TaoMate-H3>, <https://arxiv.org/abs/2607.24359>, <https://modelscope.ai/models/TaoLiveAIGC/TaoMate-H3>.
+- Access: open. Downloads counted by Hugging Face on the read date: 243.
+- Variants named: Taomate-F1 2026-12-01: latest adapter, 416 FP32 tensors, rank/alpha 128; Taomate-F1 2026-10-15: earlier release; adapter_model.safetensors: generator LoRA.
+- Links on the page: <https://arxiv.org/abs/2611.38003>, <https://arxiv.org/pdf/2611.38003>, <https://github.com/TaoLiveAIGC/TaoMate-H3/tree/main/src/taomate-fl2av>, <https://gatswei.github.io/Taomate-F1-Demo/>.
+
+- Settings, as the page gives them: Three denoising steps per causal block; example uses --time 10, schedules 5/10/15/30 s. Download base FL2VA separately and supply a case file with endpoint frames/prompt. Base-model audio supplies guidance and final soundtrack.
+- Tasks: fl2va (first and last frame).
+- Examples and workflows: <https://gatswei.github.io/Taomate-F1-Demo/>.
 
 Memory and hardware:
 
-> "NVIDIA Hopper/SM90 GPUs; 8 × H20 96 GB is the validated configuration" (TaoLiveAIGC/TaoMate-H3-FL2VA model card, read 2026-11-11)
+> "The example uses eight GPUs and three denoising steps per block." (TaoLiveAIGC/TaoMate-H3-FL2VA model card, read 2026-12-06)
 
 Sampling steps:
 
-> "three-step denoising" (TaoLiveAIGC/TaoMate-H3-FL2VA model card, read 2026-11-11)
+> "three denoising steps per block" (TaoLiveAIGC/TaoMate-H3-FL2VA model card, read 2026-12-06)
 
 Licence, in the body of the page:
 
-> "[MiniMax H3 Community License Agreement](LICENSE). Use and distribution must" (TaoLiveAIGC/TaoMate-H3-FL2VA model card, read 2026-11-11)
+> "The weights are distributed under the [MiniMax H3 Community License Agreement](./LICENSE)." (TaoLiveAIGC/TaoMate-H3-FL2VA model card, read 2026-12-06)
 
-Relation, needs at runtime · MiniMax H3 FL2VA partition (base weights to download):
+Release status:
 
-> "| `--model-root` | MiniMax H3 directory containing `FL2VA/` | Required |" (TaoLiveAIGC/TaoMate-H3-FL2VA model card, read 2026-11-11)
+> "**December 1, 2026** — We’ve released the [latest Taomate-F1 weights](https://huggingface.co/TaoLiveAIGC/TaoMate-H3-FL2VA/tree/5d09413ba21d958e60a8caab6e61bc69883592b4)." (TaoLiveAIGC/TaoMate-H3-FL2VA model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3:
+
+> "The generator LoRA uses the FL2VA partition of [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)." (TaoLiveAIGC/TaoMate-H3-FL2VA model card, read 2026-12-06)
 
 Reading notes:
 
-- Card is largely a copy of the TaoMate-H3 (T2AV) card; title, intro, install and benchmark sections are unchanged, with an added FL2VA section.
-- The T2AV benchmark table in this card is labelled T2AV, not FL2VA.
-- Card calls it FL2VA in the repo name and FL2AV in its model table.
-- Card says 2026/10/15: to its knowledge the first real-time streaming first/last-frame-to-audio-video model.
-- FL2VA code lives in src/taomate-fl2av of the TaoMate-H3 GitHub repo; modes: 5 s, 10 s, 30 s.
-- Card says optimizer state, EMA and training-only score models are excluded from this adapter.
+- Clearly documented post-atlas update: December 1 weights, versus the October 15 release, plus the Taomate-F1 name and paper 2611.38003. API last_modified is December 1.
+- The card gives output durations and step count, not throughput or elapsed generation time.
 
 #### TaoLiveAIGC/TaoMate-HD-preview
 
-- Page: <https://huggingface.co/TaoLiveAIGC/TaoMate-HD-preview> · revision read: [c25f383f51](https://huggingface.co/TaoLiveAIGC/TaoMate-HD-preview/blob/c25f383f517ad12a99469d689b2682fe9f5284c0/README.md)
+- Page: <https://huggingface.co/TaoLiveAIGC/TaoMate-HD-preview> · revision read: [c25f383f51](https://huggingface.co/TaoLiveAIGC/TaoMate-HD-preview/blob/c25f383f517ad12a99469d689b2682fe9f5284c0/README.md) · read 2026-11-11
 - Created 2026-11-02, last change 2026-11-03.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -2463,6 +3835,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 134.
 - Variants named: config.json + adapter_model.safetensors (preview LoRA); --mode serial / --mode accelerated.
 - Links on the page: <https://arxiv.org/abs/2611.03394>, <https://taoliveaigc.github.io/TaoMate-HD/>, <https://github.com/TaoLiveAIGC/TaoMate-HD>.
+
 
 Sampling steps:
 
@@ -2488,38 +3861,826 @@ Reading notes:
 
 #### TaoLiveAIGC/TaoMate-R1
 
-- Page: <https://huggingface.co/TaoLiveAIGC/TaoMate-R1> · revision read: [f69bf7af2a](https://huggingface.co/TaoLiveAIGC/TaoMate-R1/blob/f69bf7af2a13830157b680471698d0011c1b0c4b/README.md)
-- Created 2026-11-06, last change 2026-11-10.
+- Page: <https://huggingface.co/TaoLiveAIGC/TaoMate-R1> · revision read: [377b70c611](https://huggingface.co/TaoLiveAIGC/TaoMate-R1/blob/377b70c6116c5381ddbae542f0ee3e1517c8d30c/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-11-06, last change 2026-11-11.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
 - Weight files: 2, 4.96 GB in total. Largest: `cold/adapter_model.safetensors` 2.48 GB; `warm/adapter_model.safetensors` 2.48 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 1.
-- Variants named: cold/ (cold/adapter_model.safetensors); warm/ (warm/adapter_model.safetensors).
-- Links on the page: <https://github.com/TaoLiveAIGC/TaoMate-H3>.
+- Access: open. Downloads counted by Hugging Face on the read date: 350.
+- Variants named: cold/adapter_model.safetensors: opening chunk LoRA, FP32 rank/alpha 128; warm/adapter_model.safetensors: continuation LoRA, FP32 rank/alpha 128.
+- Links on the page: <https://github.com/TaoLiveAIGC/TaoMate-H3>, <https://github.com/TaoLiveAIGC>, <https://github.com/TaoLiveAIGC/TaoMate-H3#-ref2av-taomate-r1>, <https://github.com/user-attachments/assets/8a95695b-3e6a-410f-a82d-e74169b06173>.
+
+- Settings, as the page gives them: 3 denoising steps per chunk; native Ref2VA partition; example duration 10 s, 768×1344, seed 9111, --gpus 8. Ordered image/video references; reference-video audio ignored.
+- Tasks: ref2va (omni-reference).
+- Examples and workflows: <https://github.com/user-attachments/assets/8a95695b-3e6a-410f-a82d-e74169b06173>.
+
+Memory and hardware:
+
+> "--gpus 8 --output outputs/ref2av" (TaoLiveAIGC/TaoMate-R1 model card, read 2026-12-06)
 
 Sampling steps:
 
-> "jointly in three denoising steps per chunk" (TaoLiveAIGC/TaoMate-R1 model card, read 2026-11-11)
+> "The model generates audio and video jointly in three denoising steps per chunk." (TaoLiveAIGC/TaoMate-R1 model card, read 2026-12-06)
 
 Licence, in the body of the page:
 
-> "This release follows the [MiniMax H3 Community License Agreement](LICENSE)." (TaoLiveAIGC/TaoMate-R1 model card, read 2026-11-11)
+> "This release follows the [MiniMax H3 Community License Agreement](LICENSE)." (TaoLiveAIGC/TaoMate-R1 model card, read 2026-12-06)
 
-Relation, needs at runtime · MiniMax H3 Ref2VA base-model partition:
+Relation, needs at runtime · MiniMax H3 Ref2VA:
 
-> "--include "Ref2VA/*" --local-dir models/MiniMax-H3" (TaoLiveAIGC/TaoMate-R1 model card, read 2026-11-11)
-
-Relation, needs at runtime · TaoMate-H3 (runtime code):
-
-> "Install [TaoMate-H3](https://github.com/TaoLiveAIGC/TaoMate-H3) using its shared" (TaoLiveAIGC/TaoMate-R1 model card, read 2026-11-11)
+> "The runtime loads these adapters
+onto the MiniMax H3 **Ref2VA** base-model partition." (TaoLiveAIGC/TaoMate-R1 model card, read 2026-12-06)
 
 Reading notes:
 
-- Card states no VRAM or hardware figure; example command uses --gpus 8.
-- Card says each bank holds 416 native H3 LoRA tensors, float32, rank 128, alpha 128.
-- Card describes an opening LoRA and a continuation LoRA, and lists cold/ and warm/ banks, without writing which is which.
-- Card says reference-video audio is ignored; output audio is generated by the model.
-- Card thanks the Self Forcing authors among others.
+- November family already includes TaoMate-R1, but provides no earlier card content or file list, so exact changes cannot be established. API last_modified is 2026-11-11. No measured streaming throughput or latency given.
+
+#### Robert1212star/TaoMate-H3-3Step-ComfyUI
+
+- Page: <https://huggingface.co/Robert1212star/TaoMate-H3-3Step-ComfyUI> · revision read: [083bbb817f](https://huggingface.co/Robert1212star/TaoMate-H3-3Step-ComfyUI/blob/083bbb817fd9b7ba241ee71c867b6973a4a27f4d/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-13, last change 2026-10-15.
+- Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
+- Weight files: 2, 3.72 GB in total. Largest: `taomate_h3_3step_comfy.safetensors` 2.48 GB; `TaoMate-H3-FL2VA-3Step-ComfyUI-BF16.safetensors` 1.24 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 10617.
+- Variants named: taomate_h3_3step_comfy.safetensors: original TaoMate-H3 conversion, about 2.48 GB.; TaoMate-H3-FL2VA-3Step-ComfyUI-BF16.safetensors: separate FL2VA checkpoint, rank/alpha 128, 208 A/B pairs, about 1.24 GB..
+- Links on the page: <https://github.com/TaoLiveAIGC/TaoMate-H3>.
+
+- Settings, as the page gives them: Target 3 steps as a ComfyUI testing starting point, not a reproduction of official runtime. Compatible MiniMax-H3 model/conditioning/LoRA loader required. No universal sampler, scheduler, CFG or strength specified.
+- Tasks: fl2va (first and last frame).
+
+Sampling steps:
+
+> "The official TaoMate adapters target **3-step generation**." (Robert1212star/TaoMate-H3-3Step-ComfyUI model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The converted weights remain subject to the original TaoMate H3 and MiniMax H3 licensing terms, including the **MiniMax H3 Community License Agreement**." (Robert1212star/TaoMate-H3-3Step-ComfyUI model card, read 2026-12-06)
+
+Release status:
+
+> "Full checkpoint loading and generation in ComfyUI have not been independently verified by the converter author in this environment." (Robert1212star/TaoMate-H3-3Step-ComfyUI model card, read 2026-12-06)
+
+Relation, repack of · TaoLiveAIGC/TaoMate-H3:
+
+> "It was converted from the original [TaoMate-H3](https://huggingface.co/TaoLiveAIGC/TaoMate-H3) checkpoint to the parameter/key layout used by compatible ComfyUI MiniMax H3 LoRA loaders." (Robert1212star/TaoMate-H3-3Step-ComfyUI model card, read 2026-12-06)
+
+Relation, repack of · TaoLiveAIGC/TaoMate-H3-FL2VA:
+
+> "The FL2VA file is converted from the separate official **TaoMate-H3-FL2VA** release." (Robert1212star/TaoMate-H3-3Step-ComfyUI model card, read 2026-12-06)
+
+Reading notes:
+
+- Weights alone do not install streaming, persistent KV caching or first/last-frame conditioning. No measured generation speed or memory requirement.
+- The card labels FL2VA as new, but the API last_modified is 2026-10-15; this does not establish a December addition.
+
+
+### Raretutor Dual Turbo
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI
+
+- Page: <https://huggingface.co/Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI> · revision read: [0a148a39bb](https://huggingface.co/Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI/blob/0a148a39bb8e6cbe35fc0ac953877076e32a024f/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-18, last change 2026-11-22.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: NOTICE.txt.
+- `base_model` field: MiniMaxAI/MiniMax-H3, larryvrh/MiniMax-H3-Turbo-Lora, TaoLiveAIGC/TaoMate-H3, ZhengmingYu/DMAD.
+- Weight files: 2, 0.62 GB in total. Largest: `turbo_lora_001.safetensors` 0.31 GB; `turbo_lora_002.safetensors` 0.31 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1838.
+- Variants named: turbo_lora_001.safetensors: first half of the required dual pair.; turbo_lora_002.safetensors: second half of the required dual pair..
+- Links on the page: <https://arxiv.org/abs/2610.02188>.
+
+- Settings, as the page gives them: Load both adapters on MiniMaxH3Transformer3DModel; 6 steps recommended, range 5 to 9; CFG 1; lcm + simple. Diffusers and ComfyUI named.
+- Tasks: t2va.
+- Examples and workflows: <https://www.youtube.com/watch?v=YcQA3wchRmU>.
+
+Sampling steps:
+
+> "**Recommended Sampling Steps:** `6` (Range: `5 - 9`)" (Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "this repository is distributed under the **MiniMax H3 Community License Agreement**." (Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI model card, read 2026-12-06)
+
+Relation, merged with · larryvrh/MiniMax-H3-Turbo-Lora:
+
+> "`larryvrh/MiniMax-H3-Turbo-Lora`(Turbo LoRA)" (Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI model card, read 2026-12-06)
+
+Relation, merged with · TaoLiveAIGC/TaoMate-H3:
+
+> "`TaoLiveAIGC/TaoMate-H3` (Turbo LoRA)" (Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI model card, read 2026-12-06)
+
+Relation, merged with · ZhengmingYu/DMAD:
+
+> "`ZhengmingYu/DMAD` (`DMAD LoRA)" (Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI model card, read 2026-12-06)
+
+Reading notes:
+
+- No measured speed, hardware or memory claim. The stated merge strategy lists SLERP / DARE-TIES / Weighted Add without coefficients or one reproducible recipe.
+- YouTube href and displayed URL differ; examples retains the actual href. Streaming is claimed without runtime instructions or timings.
+
+
+### ReDiverse
+
+- Not in the starting tree.
+- Status: verified.
+
+#### kabachuha/ReDiverse-MiniMax-H3-Comfy
+
+- Page: <https://huggingface.co/kabachuha/ReDiverse-MiniMax-H3-Comfy> · revision read: [f93406f18e](https://huggingface.co/kabachuha/ReDiverse-MiniMax-H3-Comfy/blob/f93406f18eecbe5a41bb5fdc97f0ad52aed5c46a/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-19, last change 2026-11-19.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: ReDiverse/ReDiverse-MiniMax-H3.
+- Weight files: 1, 0.43 GB in total. Largest: `rediverse_ft_h3_vanilla_comfyui.safetensors` 0.43 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1798.
+- Variants named: H3-ReDiverse-Comfy-4steps.json: first-step activation workflow, four steps total..
+
+- Settings, as the page gives them: Apply over lightx2v Comfy-supplied 4-step distilled adapter; activate ReDiverse on first step, then regular sampling, four total steps.
+- Examples and workflows: <https://huggingface.co/kabachuha/ReDiverse-MiniMax-H3-Comfy/blob/main/H3-ReDiverse-Comfy-4steps.json>.
+
+Sampling steps:
+
+> "The first-step activation workflow, then regular sampling (total 4 steps)" (kabachuha/ReDiverse-MiniMax-H3-Comfy model card, read 2026-12-06)
+
+Relation, repack of · ReDiverse/ReDiverse-MiniMax-H3:
+
+> "ComfyUI-compatible conversion of the https://huggingface.co/ReDiverse/ReDiverse-MiniMax-H3 LoRA." (kabachuha/ReDiverse-MiniMax-H3-Comfy model card, read 2026-12-06)
+
+Relation, needs at runtime · lightx2v (Comfy-supplied) 4-step distilled adapter:
+
+> "This LoRA is applied on top of the lightx2v (Comfy-supplied) 4-step distilled adapter for MiniMax-H3 with the goal of restoring the generation diversity after distillation." (kabachuha/ReDiverse-MiniMax-H3-Comfy model card, read 2026-12-06)
+
+Reading notes:
+
+- API lists rediverse_ft_h3_vanilla_comfyui.safetensors; the card does not name this weight file. No conditioning task, sampler, CFG, strength, memory requirement or timing stated. API finetune tag does not reflect the stated conversion.
+
+#### kabachuha/ReDiverse-Pika-H3-Flex-Comfy
+
+- Page: <https://huggingface.co/kabachuha/ReDiverse-Pika-H3-Flex-Comfy> · revision read: [a801b18346](https://huggingface.co/kabachuha/ReDiverse-Pika-H3-Flex-Comfy/blob/a801b1834619b6a07f94f86bc717b6a8863ad81b/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-19, last change 2026-11-19.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: ReDiverse/ReDiverse-Pika-H3-Flex.
+- Weight files: 1, 0.43 GB in total. Largest: `rediverse_ft_comfyui.safetensors` 0.43 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 946.
+- Variants named: rediverse_ft_comfyui.safetensors: the converted LoRA (0.43 GB according to the API); PikaFlex-ReDiverse-Comfy.json: example workflow in the repository root.
+
+- Settings, as the page gives them: First-step activation example workflow, then regular sampling, 6 steps in total.
+- Examples and workflows: <https://huggingface.co/kabachuha/ReDiverse-Pika-H3-Flex-Comfy/blob/main/PikaFlex-ReDiverse-Comfy.json>.
+
+Sampling steps:
+
+> "The first-step activation example workflow, then regular sampling (total 6 steps)" (kabachuha/ReDiverse-Pika-H3-Flex-Comfy model card, read 2026-12-06)
+
+Relation, repack of · ReDiverse/ReDiverse-Pika-H3-Flex:
+
+> "ComfyUI-compatible conversion of the https://huggingface.co/ReDiverse/ReDiverse-Pika-H3-Flex LoRA." (kabachuha/ReDiverse-Pika-H3-Flex-Comfy model card, read 2026-12-06)
+
+Relation, needs at runtime · Pika-Labs distilled adapter:
+
+> "This LoRA is applied on top of the Pika-Labs distilled adapter for MiniMax-H3" (kabachuha/ReDiverse-Pika-H3-Flex-Comfy model card, read 2026-12-06)
+
+Reading notes:
+
+- The card does not list H3 tasks, VRAM or speed; licence in the front matter only (MiniMax H3 community license agreement).
+
+#### ReDiverse/ReDiverse-MiniMax-H3
+
+- Page: <https://huggingface.co/ReDiverse/ReDiverse-MiniMax-H3> · revision read: [ca63d4c8d6](https://huggingface.co/ReDiverse/ReDiverse-MiniMax-H3/blob/ca63d4c8d645bdb095d6763ebb27e7f0bcfb04c0/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-16, last change 2026-11-19.
+- Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: lightx2v/Minimax-h3-Turbo (`base_model_relation: adapter`).
+- Weight files: 1, 0.61 GB in total. Largest: `rediverse_ft.safetensors` 0.61 GB.
+- Access: gated. Downloads counted by Hugging Face on the read date: 565.
+- Model card: not read.
+
+#### ReDiverse/ReDiverse-Pika-H3-Flex
+
+- Page: <https://huggingface.co/ReDiverse/ReDiverse-Pika-H3-Flex> · revision read: [875ef2c904](https://huggingface.co/ReDiverse/ReDiverse-Pika-H3-Flex/blob/875ef2c90427c3f5ad94d0f144f1ac3f3456e2d4/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-16, last change 2026-11-19.
+- Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: Pika-Labs/Pika-H3-Flex (`base_model_relation: adapter`).
+- Weight files: 1, 0.61 GB in total. Largest: `rediverse_ft.safetensors` 0.61 GB.
+- Access: gated. Downloads counted by Hugging Face on the read date: 37.
+- Model card: not read.
+
+
+### pi-H3
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Lakonik/pi-H3
+
+- Page: <https://huggingface.co/Lakonik/pi-H3> · revision read: [dc5e89e06d](https://huggingface.co/Lakonik/pi-H3/blob/dc5e89e06d898f014f705e6b1108fa5b25f3b396/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-12-03.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE.md, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 12, 26.01 GB in total. Largest: `pi_h3_1_5_2step_dwd_adapter/diffusion_pytorch_model.safetensors` 3.81 GB; `pi_h3_1_5_4step_dwd_adapter/diffusion_pytorch_model.safetensors` 3.81 GB; `pi_h3_2step_dwd_adapter/diffusion_pytorch_model.safetensors` 3.81 GB; `pi_h3_4step_dwd_adapter/diffusion_pytorch_model.safetensors` 3.81 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 201745.
+- Variants named: pi_h3_1_5_2step_dwd_adapter and pi_h3_1_5_4step_dwd_adapter: 2 and 4 steps, DWD video output (recommended); pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors and pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors: INT8 ConvRot versions, ComfyUI only; pi_h3_1_5_2step_adapter and pi_h3_1_5_4step_adapter: 2 and 4 steps, VAE decoder output; pi_h3_2step_* and pi_h3_4step_* (1.0 files listed by the API; the card table covers only the 1.5 adapters).
+- Links on the page: <https://hanshengchen.com/blog/pi-h3/>, <https://github.com/Lakonik/LakonLab/blob/main/docs/piH3.md>, <https://github.com/Lakonik/ComfyUI-piFlow/blob/main/docs/piH3.md>, <https://huggingface.co/spaces/Lakonik/pi-H3>, <https://arxiv.org/abs/2611.22287>.
+
+- Speed, as the page states it: No timings given; the card calls it the fastest way to generate MiniMax H3 videos with synchronized audio (2 or 4 steps).
+- Settings, as the page gives them: NUM_STEPS 2 or 4; FlowEulerODEScheduler with shift 12.0 (video) and 3.0 (audio), max_raw_t=1.0, final_step_size_scale=0.5; FP8 W8A8 quantization of the transformer and text encoder; optional Sol sparse attention after the first 2 blocks; example 1344x768, 124 frames at 24 fps; detailed prompts in the official H3 format work best.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame).
+- Examples and workflows: <https://huggingface.co/spaces/Lakonik/pi-H3>, <https://hanshengchen.com/blog/pi-h3/>, <https://github.com/Lakonik/ComfyUI-piFlow/blob/main/docs/piH3.md>.
+
+Sampling steps:
+
+> "pi-H3 1.5 also uses a simplified sampling schedule, `max_raw_t=1.0` and `final_step_size_scale=0.5` for both 2 and 4 steps." (Lakonik/pi-H3 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The pi-H3 adapters are Model Derivatives of MiniMax H3 and are distributed under the [MiniMax H3 Community License Agreement](LICENSE.md)." (Lakonik/pi-H3 model card, read 2026-12-06)
+
+Release status:
+
+> "pi-H3 1.5 improves image-to-video consistency and slightly reduces flickering over pi-H3 1.0" (Lakonik/pi-H3 model card, read 2026-12-06)
+
+Relation, distilled from · MiniMaxAI/MiniMax-H3:
+
+> "pi-H3 combines pi-Flow v2 few-step distillation with [DWD](https://hanshengchen.com/dwd/) (Decoding Without a Decoder)" (Lakonik/pi-H3 model card, read 2026-12-06)
+
+Relation, needs at runtime · multimodalart/MiniMax-H3-Pruned:
+
+> "pipe = MiniMaxH3DWDBlocks().init_pipeline('multimodalart/MiniMax-H3-Pruned', components_manager=manager)" (Lakonik/pi-H3 model card, read 2026-12-06)
+
+Reading notes:
+
+- No VRAM figure on the card. The Diffusers example loads the pipeline from multimodalart/MiniMax-H3-Pruned, not from MiniMaxAI/MiniMax-H3.
+- API shows 201,745 downloads and weights of 26 GB across 1.0 and 1.5 files; created 2026-11-12, last modified 2026-12-03.
+- The card warns that pi-H3 1.5 is more sensitive to the prompt: short or loosely formatted prompts can be worse than with 1.0.
+
+
+### MPEG-Diffusion for H3
+
+- Not in the starting tree.
+- Status: verified.
+
+#### johndpope/MiniMax-H3-MPEG-Diffusion
+
+- Page: <https://huggingface.co/johndpope/MiniMax-H3-MPEG-Diffusion> · revision read: [e2cc71831f](https://huggingface.co/johndpope/MiniMax-H3-MPEG-Diffusion/blob/e2cc71831ff468374024d78e2b53d6607daab84d/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-13.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 3, 0.03 GB in total. Largest: `kv_maps/up_maps_tt.safetensors` 0.03 GB; `region_head/region_head_tt.safetensors` 0.0 GB; `region_head_v3/region_head_tt.safetensors` 0.0 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: kv_maps/up_maps_tt.safetensors: fitted K/V maps (rank 128, 50 blocks); region_head_v3/region_head_tt.safetensors: region head v3, used by the quality recipe; region_head/region_head_tt.safetensors: self-selected region head (one linear layer on block 25); LoRA: not published.
+- Links on the page: <https://arxiv.org/abs/2611.12069>, <https://github.com/scrya-com/mpeg-diffusion>, <https://scrya.com/mpeg_diffusion>, <https://github.com/scrya-com/mpeg-diffusion/issues/2>.
+
+- Speed, as the page states it: 1.94 times the speed of full resolution on 22-frame 1344x768 video (RTX 5090).
+- Settings, as the page gives them: Use with `render --preset quality` or the ComfyUI node's `maps` input; code in scrya-com/mpeg-diffusion (lot/two_track_h3.py).
+- Tasks: other (mixed-resolution video sampling; task coverage not stated).
+
+Licence, in the body of the page:
+
+> "Derived from MiniMax H3 under the [MiniMax H3 Community License Agreement](LICENSE) (see [`NOTICE`](NOTICE))." (johndpope/MiniMax-H3-MPEG-Diffusion model card, read 2026-12-06)
+
+Release status:
+
+> "Research weights, help wanted." (johndpope/MiniMax-H3-MPEG-Diffusion model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3:
+
+> "Weights for two-track mixed-resolution sampling on the MiniMax H3 DiT." (johndpope/MiniMax-H3-MPEG-Diffusion model card, read 2026-12-06)
+
+Relation, other · MPEG-Diffusion (arXiv 2611.12069):
+
+> "This repository is an independent port to H3, not their release." (johndpope/MiniMax-H3-MPEG-Diffusion model card, read 2026-12-06)
+
+Relation, other · johndpope/MiniMax-H3-LoT:
+
+> "The earlier Level-of-Token adapters are in [johndpope/MiniMax-H3-LoT](https://huggingface.co/johndpope/MiniMax-H3-LoT)." (johndpope/MiniMax-H3-MPEG-Diffusion model card, read 2026-12-06)
+
+Reading notes:
+
+- The card states the LoRA is not published because its 500-step run changes the whole picture; region head held-out mIoU 0.468 and it favours the centre of the frame.
+- No VRAM figure; the card says no DiT fine-tune is used in the working configuration.
+- Tiny weight files (0.03 GB in total according to the API).
+
+
+### H3-Tiny
+
+- Not in the starting tree.
+- Status: verified.
+
+#### H3-Tiny/MiniMax-H3-Tiny-14B-OKD-Ref2VA-v0.1
+
+- Page: <https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-14B-OKD-Ref2VA-v0.1> · revision read: [30b4ca94a4](https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-14B-OKD-Ref2VA-v0.1/blob/30b4ca94a49929602ba665d21ff50169fd815826/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-19, last change 2026-11-22.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE-MiniMax-H3, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: finetune`).
+- Weight files: 6, 28.01 GB in total. Largest: `diffusion_pytorch_model-00001.safetensors` 4.93 GB; `diffusion_pytorch_model-00002.safetensors` 4.93 GB; `diffusion_pytorch_model-00005.safetensors` 4.93 GB; `diffusion_pytorch_model-00003.safetensors` 4.9 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 3905.
+- Variants named: diffusion_pytorch_model-00001 to 00006.safetensors: six shards of the diffusers transformer (28.01 GB according to the API); H3-Tiny/MiniMax-H3-Tiny-ComfyUI: single-file ComfyUI version, separate repository.
+- Links on the page: <https://github.com/fuyi25/MiniMax-H3-Tiny>, <https://fuyi25.github.io/MiniMax-H3-Tiny/>, <https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-ComfyUI>.
+
+- Settings, as the page gives them: Sampling steps 50; `scripts/infer.py --num-frames 124 --references ref1.png` with the official H3 checkpoint as base model; text encoder, VAEs and processors come from the official diffusers checkpoint.
+- Tasks: ref2va (omni-reference).
+
+Sampling steps:
+
+> "Sampling steps | 50" (H3-Tiny/MiniMax-H3-Tiny-14B-OKD-Ref2VA-v0.1 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "These weights are Model Derivatives of MiniMax H3 and are distributed under the [MiniMax H3 Community License Agreement](LICENSE-MiniMax-H3); see [NOTICE](NOTICE)." (H3-Tiny/MiniMax-H3-Tiny-14B-OKD-Ref2VA-v0.1 model card, read 2026-12-06)
+
+Relation, built on · MiniMax-H3-Tiny-17B-Pruned-Ref2VA:
+
+> "MiniMax-H3-Tiny-17B-Pruned-Ref2VA with every block FFN narrowed from 14336 to 9792 channels, then recovered by OKD (distillation from the 33B teacher)." (H3-Tiny/MiniMax-H3-Tiny-14B-OKD-Ref2VA-v0.1 model card, read 2026-12-06)
+
+Relation, distilled from · MiniMaxAI/MiniMax-H3 (33B teacher):
+
+> "recovered by OKD (distillation from the 33B teacher)" (H3-Tiny/MiniMax-H3-Tiny-14B-OKD-Ref2VA-v0.1 model card, read 2026-12-06)
+
+Relation, needs at runtime · MiniMaxAI/MiniMax-H3:
+
+> "The text encoder, VAEs and processors come from the official MiniMax H3 checkpoint in diffusers format." (H3-Tiny/MiniMax-H3-Tiny-14B-OKD-Ref2VA-v0.1 model card, read 2026-12-06)
+
+Reading notes:
+
+- No VRAM or speed figure on the card (the pruning is presented as a size reduction; speed is not quantified).
+- Version v0.1; the card says H3-Tiny is independent and not endorsed by MiniMax.
+
+#### H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-FL2VA
+
+- Page: <https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-FL2VA> · revision read: [e026f495b8](https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-FL2VA/blob/e026f495b8816b87b8441dee82f718867e9f5d42/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-20, last change 2026-11-22.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE-MiniMax-H3, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: finetune`).
+- Weight files: 7, 34.17 GB in total. Largest: `diffusion_pytorch_model-00001.safetensors` 4.97 GB; `diffusion_pytorch_model-00004.safetensors` 4.95 GB; `diffusion_pytorch_model-00003.safetensors` 4.94 GB; `diffusion_pytorch_model-00006.safetensors` 4.94 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 3341.
+- Variants named: 17.07B FL2VA: transformer in sharded Diffusers format.
+- Links on the page: <https://fuyi25.github.io/MiniMax-H3-Tiny/>, <https://github.com/fuyi25/MiniMax-H3-Tiny>, <https://github.com/fuyi25/MiniMax-H3-Tiny/issues>.
+
+- Settings, as the page gives them: 50 sampling steps; example 124 frames with h3tiny.pipeline or scripts/infer.py. Official H3 Diffusers text encoder, VAEs and processors required.
+- Tasks: t2va; fl2va (first and last frame).
+
+Sampling steps:
+
+> "| Sampling steps | 50 |" (H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-FL2VA model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "These weights are Model Derivatives of MiniMax H3 and are distributed under the
+[MiniMax H3 Community License Agreement](LICENSE-MiniMax-H3);" (H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-FL2VA model card, read 2026-12-06)
+
+Release status:
+
+> "**No training.**" (H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-FL2VA model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3:
+
+> "base_model: MiniMaxAI/MiniMax-H3" (H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-FL2VA model card, read 2026-12-06)
+
+Relation, needs at runtime · MiniMax H3:
+
+> "The text encoder,
+VAEs and processors come from the official MiniMax H3 checkpoint in diffusers format." (H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-FL2VA model card, read 2026-12-06)
+
+Reading notes:
+
+- API marks the relation finetune, but the body explicitly says no training. Classified as other because this is structural pruning, not a trained few-step model.
+- No VRAM requirement or measured generation time.
+
+#### H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-Ref2VA
+
+- Page: <https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-Ref2VA> · revision read: [e0ce7d0de6](https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-Ref2VA/blob/e0ce7d0de6becc72e2de98f4cafe29c4b1e1c445/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-19, last change 2026-11-22.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE-MiniMax-H3, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: finetune`).
+- Weight files: 8, 34.17 GB in total. Largest: `diffusion_pytorch_model-00002.safetensors` 4.79 GB; `diffusion_pytorch_model-00007.safetensors` 4.79 GB; `diffusion_pytorch_model-00003.safetensors` 4.79 GB; `diffusion_pytorch_model-00004.safetensors` 4.79 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 6153.
+- Variants named: 17.07B Ref2VA: transformer in sharded Diffusers format.
+- Links on the page: <https://fuyi25.github.io/MiniMax-H3-Tiny/>, <https://github.com/fuyi25/MiniMax-H3-Tiny>, <https://github.com/fuyi25/MiniMax-H3-Tiny/issues>.
+
+- Settings, as the page gives them: 50 sampling steps; example 124 frames with h3tiny.pipeline or scripts/infer.py. Official H3 Diffusers text encoder, VAEs and processors required.
+- Tasks: ref2va (omni-reference).
+
+Sampling steps:
+
+> "| Sampling steps | 50 |" (H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-Ref2VA model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "These weights are Model Derivatives of MiniMax H3 and are distributed under the
+[MiniMax H3 Community License Agreement](LICENSE-MiniMax-H3);" (H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-Ref2VA model card, read 2026-12-06)
+
+Release status:
+
+> "**No training.**" (H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-Ref2VA model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3:
+
+> "base_model: MiniMaxAI/MiniMax-H3" (H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-Ref2VA model card, read 2026-12-06)
+
+Relation, needs at runtime · MiniMax H3:
+
+> "The text encoder,
+VAEs and processors come from the official MiniMax H3 checkpoint in diffusers format." (H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-Ref2VA model card, read 2026-12-06)
+
+Reading notes:
+
+- API marks the relation finetune, but the body explicitly says no training. Classified as other because this is structural pruning, not a trained few-step model.
+- No VRAM requirement or measured generation time.
+
+#### H3-Tiny/MiniMax-H3-Tiny-ComfyUI
+
+- Page: <https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-ComfyUI> · revision read: [d2fcb8e747](https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-ComfyUI/blob/d2fcb8e74751895630ffa54107b9f0cd0c952ee0/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-21, last change 2026-11-24.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE-MiniMax-H3, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: finetune`).
+- Weight files: 8, 200.16 GB in total. Largest: `minimax_h3_tiny_17b_fl2va_bf16.safetensors` 34.25 GB; `minimax_h3_tiny_17b_ref2va_bf16.safetensors` 34.25 GB; `minimax_h3_tiny_17b_fewstep_ref2va_bf16.safetensors` 34.23 GB; `minimax_h3_tiny_14b_okd_ref2va_bf16.safetensors` 28.09 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 109455.
+- Variants named: minimax_h3_tiny_17b_ref2va_bf16.safetensors / minimax_h3_tiny_17b_ref2va_int8_convrot.safetensors: 17.05B pruned Ref2VA; minimax_h3_tiny_17b_fl2va_bf16.safetensors / minimax_h3_tiny_17b_fl2va_int8_convrot.safetensors: 17.05B pruned FL2VA/T2VA; minimax_h3_tiny_14b_okd_ref2va_bf16.safetensors / minimax_h3_tiny_14b_okd_ref2va_int8_convrot.safetensors: 13.98B OKD Ref2VA v0.1; minimax_h3_tiny_17b_fewstep_ref2va_bf16.safetensors / minimax_h3_tiny_17b_fewstep_ref2va_int8_convrot.safetensors: 17.08B FewStep Ref2VA v0.1.
+- Links on the page: <https://fuyi25.github.io/MiniMax-H3-Tiny/>, <https://github.com/fuyi25/MiniMax-H3-Tiny>, <https://github.com/fuyi25/MiniMax-H3-Tiny/blob/main/scripts/quantize_comfyui_int8.py>, <https://github.com/fuyi25/MiniMax-H3-Tiny/blob/main/scripts/convert_comfyui.py>, <https://github.com/fuyi25/MiniMax-H3-Tiny/issues>.
+
+- Speed, as the page states it: INT8 sampling is described as as fast as BF16 at 1344×768 and 243 frames on one H200; no duration or numerical speedup is given.
+- Settings, as the page gives them: Non-FewStep: stock ComfyUI, 50 steps, Euler/simple, BasicGuider without CFG, no Turbo LoRA. FewStep: H3-Tiny Few-Step Loader and Few-Step Sigmas, default 6 steps (4+ work), Euler, BasicGuider, SamplerCustomAdvanced. H3-Tiny nodes also needed with --enable-triton-backend to split oversized INT8 calls. External Comfy-Org text encoder and video/audio VAEs. Tested ComfyUI afcb984, 1344×768, 243 frames.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference).
+
+Memory and hardware:
+
+> "At 1344×768 and 243 frames on one H200, the DiT takes about 17 GB of VRAM instead of 33 GB" (H3-Tiny/MiniMax-H3-Tiny-ComfyUI model card, read 2026-12-06)
+
+Sampling steps:
+
+> "FewStep samples in 6 steps (4 or more work) and needs our nodes, see below; the others use 50 steps with stock ComfyUI." (H3-Tiny/MiniMax-H3-Tiny-ComfyUI model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "These weights are Model Derivatives of MiniMax H3 and are distributed under the
+[MiniMax H3 Community License Agreement](LICENSE-MiniMax-H3); see [NOTICE](NOTICE)." (H3-Tiny/MiniMax-H3-Tiny-ComfyUI model card, read 2026-12-06)
+
+Relation, repack of · H3-Tiny:
+
+> "H3-Tiny transformers repackaged as single-file checkpoints for ComfyUI's native MiniMax H3 support." (H3-Tiny/MiniMax-H3-Tiny-ComfyUI model card, read 2026-12-06)
+
+Relation, needs at runtime · Comfy-Org/MiniMax-H3:
+
+> "Get the text encoder and VAEs from [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)" (H3-Tiny/MiniMax-H3-Tiny-ComfyUI model card, read 2026-12-06)
+
+Reading notes:
+
+- The blanket statement that no custom nodes are needed has an explicit exception for FewStep and Triton INT8 splitting. Comfy-Org 33B Turbo LoRAs are untested with H3-Tiny.
+
+#### H3-Tiny/MiniMax-H3-Tiny-17B-FewStep-Ref2VA-v0.1
+
+- Page: <https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-17B-FewStep-Ref2VA-v0.1> · revision read: [83aa809105](https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-17B-FewStep-Ref2VA-v0.1/blob/83aa8091053aeed77de0b94fe1a6450d112de512/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-19, last change 2026-11-22.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE-MiniMax-H3, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: finetune`).
+- Weight files: 7, 34.23 GB in total. Largest: `diffusion_pytorch_model-00001.safetensors` 4.96 GB; `diffusion_pytorch_model-00004.safetensors` 4.95 GB; `diffusion_pytorch_model-00003.safetensors` 4.94 GB; `diffusion_pytorch_model-00006.safetensors` 4.94 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 4616.
+- Variants named: MiniMax-H3-Tiny-17B-FewStep-Ref2VA-v0.1: transformer-only diffusers shards; MiniMax-H3-Tiny-ComfyUI: external single-file counterpart requiring project nodes.
+- Links on the page: <https://github.com/fuyi25/MiniMax-H3-Tiny>, <https://github.com/fuyi25/MiniMax-H3-Tiny/tree/main/comfyui>, <https://github.com/fuyi25/MiniMax-H3-Tiny/issues>.
+
+- Settings, as the page gives them: 6 steps default, 4 or more supported; 8 for more detail. Example 124 frames, CUDA, official H3 diffusers components; project h3tiny runtime.
+- Tasks: ref2va (omni-reference).
+
+Sampling steps:
+
+> "Sample with 6 steps by default; `--steps 4` is faster and `--steps 8` gives more detail." (H3-Tiny/MiniMax-H3-Tiny-17B-FewStep-Ref2VA-v0.1 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "These weights are Model Derivatives of MiniMax H3 and are distributed under the
+[MiniMax H3 Community License Agreement](LICENSE-MiniMax-H3)" (H3-Tiny/MiniMax-H3-Tiny-17B-FewStep-Ref2VA-v0.1 model card, read 2026-12-06)
+
+Relation, initialised from · MiniMax-H3-Tiny-17B-Pruned-Ref2VA:
+
+> "MiniMax-H3-Tiny-17B-Pruned-Ref2VA, then few-step distillation." (H3-Tiny/MiniMax-H3-Tiny-17B-FewStep-Ref2VA-v0.1 model card, read 2026-12-06)
+
+Relation, needs at runtime · official MiniMax H3 checkpoint:
+
+> "The text encoder,
+VAEs and processors come from the official MiniMax H3 checkpoint in diffusers format." (H3-Tiny/MiniMax-H3-Tiny-17B-FewStep-Ref2VA-v0.1 model card, read 2026-12-06)
+
+Reading notes:
+
+- No measured runtime, speed-up or memory requirement. Parameter count is not a memory figure.
+
+#### infosave/MiniMax-H3-Tiny-FewStep-cmf
+
+- Page: <https://huggingface.co/infosave/MiniMax-H3-Tiny-FewStep-cmf> · revision read: [1dc15181f8](https://huggingface.co/infosave/MiniMax-H3-Tiny-FewStep-cmf/blob/1dc15181f8b6d44de730aac82be307f5afa91b63/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-22, last change 2026-11-23.
+- Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: H3-Tiny/MiniMax-H3-Tiny-ComfyUI (`base_model_relation: quantized`).
+- Weight files: none listed by the API.
+- Access: open. Downloads counted by Hugging Face on the read date: 1050.
+- Variants named: h3tiny-17b-fewstep-clipproj4b-q4tp.cmf: complete 13.0 GB runtime bundle.
+- Links on the page: <https://github.com/infosave2007/cmf>, <https://github.com/infosave2007/cmf/releases>, <https://github.com/fuyi25/MiniMax-H3-Tiny>.
+
+- Speed, as the page states it: RTX 3060 12 GB at 120 W, i9-11900K, CUDA: 512x288/39 frames T2VA takes 24.1 s at 4 steps or 30.4 s at 6; two references take 32.5/40.9 s. 768x448/73 frames/6 steps/two references: 144.7 s. Vulkan 512x288/39: 34.7 s (4, text) or 63.2 s (6, two refs). M4 Metal: 148/265 s for those latter settings. Times include written AVI.
+- Settings, as the page gives them: cortiq >=0.9.17; default 6 steps, 4 faster, 8 adds detail; width/height multiples of 32, default 512x288; frames 17k+5, default 39 at 24 fps; seed 42; video shift 12. References are binary P6 PPM named <Picture N>.
+- Tasks: t2va; ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/infosave/MiniMax-H3-Tiny-FewStep-cmf/resolve/main/samples/frog_ref2va_768x448.gif>, <https://huggingface.co/infosave/MiniMax-H3-Tiny-FewStep-cmf/resolve/main/samples/frog_ref2va_768x448.mp4>, <https://huggingface.co/infosave/MiniMax-H3-Tiny-FewStep-cmf/resolve/main/samples/frog_t2va_4step_512x288.mp4>.
+
+Memory and hardware:
+
+> "**The whole DiT fits a 12 GB card.**" (infosave/MiniMax-H3-Tiny-FewStep-cmf model card, read 2026-12-06)
+
+Sampling steps:
+
+> "6 by default (the file's own); 4 is faster, 8 adds detail" (infosave/MiniMax-H3-Tiny-FewStep-cmf model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "**MiniMax H3 Community License** (`LICENSE`, `NOTICE` in this repository)" (infosave/MiniMax-H3-Tiny-FewStep-cmf model card, read 2026-12-06)
+
+Relation, repack of · H3-Tiny/MiniMax-H3-Tiny-ComfyUI:
+
+> "The DiT comes from [H3-Tiny/MiniMax-H3-Tiny-ComfyUI](https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-ComfyUI)" (infosave/MiniMax-H3-Tiny-FewStep-cmf model card, read 2026-12-06)
+
+Reading notes:
+
+- API weight inventory reports zero files, while the card names a 12,995,518,035-byte CMF bundle; this is not evidence that the bundle is absent.
+
+
+### AnyFlow 2.0
+
+- Not in the starting tree.
+- Status: verified.
+
+#### dc-ai/AnyFlow2-LoRA-Collections
+
+- Page: <https://huggingface.co/dc-ai/AnyFlow2-LoRA-Collections> · revision read: [8abc42a36a](https://huggingface.co/dc-ai/AnyFlow2-LoRA-Collections/blob/8abc42a36aada4722d6923d8ffb216223aee60e7/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-12-04, last change 2026-12-04.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: LICENSE.
+- `base_model` field: black-forest-labs/FLUX.1-dev, black-forest-labs/flux-3-image-klein-base, Wan-AI/Wan2.1-T2V-14B-Diffusers, MiniMaxAI/MiniMax-H3.
+- Weight files: 5, 10.31 GB in total. Largest: `H3-Ref2VA-33B/AnyFlow2-H3-Ref2VA-33B-4step.pt` 2.78 GB; `H3-T2VA-33B/AnyFlow2-H3-T2VA-33B-4step.pt` 2.78 GB; `Wan2.1-T2V-14B/AnyFlow2-Wan2.1-T2V-14B-4step.pt` 2.46 GB; `FLUX.1-Dev/AnyFlow2-FLUX.1-Dev-4step.pt` 1.27 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: FLUX.1-Dev/AnyFlow2-FLUX.1-Dev-4step.pt: non-H3 4-step adapter; FLUX.3-Klevin-Base/AnyFlow2-FLUX.3-Klevin-Base-4step.pt: non-H3 4-step adapter; H3-Ref2VA-33B/AnyFlow2-H3-Ref2VA-33B-4step.pt: H3 Ref2VA 4-step adapter; H3-T2VA-33B/AnyFlow2-H3-T2VA-33B-4step.pt: H3 T2VA 4-step adapter; Wan2.1-T2V-14B/AnyFlow2-Wan2.1-T2V-14B-4step.pt: non-H3 4-step adapter.
+- Links on the page: <https://github.com/NVlabs/AnyFlow>, <https://arxiv.org/abs/2612.05524>, <https://nvlabs.github.io/AnyFlow/2.0/>, <https://github.com/huggingface/diffusers>, <https://github.com/huggingface/peft>, <https://github.com/Wan-Video/Wan2.1>.
+
+- Settings, as the page gives them: 4 sampling steps, AnyFlow 2.0 model classes and schedulers, matching inference.yml, EMA LoRA weights. Demo seed 1; full set seeds 0 and 1. GPU sharding via --nproc_per_node (example 4).
+- Tasks: t2va; ref2va (omni-reference).
+- Examples and workflows: <https://www.youtube.com/watch?v=BZtCBaqqO4s>, <https://nvlabs.github.io/AnyFlow/2.0/assets/showcase/demo.mp4>.
+
+Sampling steps:
+
+> "The supplied inference configurations use **4 sampling steps**." (dc-ai/AnyFlow2-LoRA-Collections model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The LoRA adapter weights in this collection are released under the [Apache License 2.0](LICENSE)." (dc-ai/AnyFlow2-LoRA-Collections model card, read 2026-12-06)
+
+Relation, needs at runtime · MiniMaxAI/MiniMax-H3:
+
+> "# H3: shared base model for T2VA and Ref2VA
+hf download MiniMaxAI/MiniMax-H3 --local-dir experiments/pretrained_models/MiniMax-H3" (dc-ai/AnyFlow2-LoRA-Collections model card, read 2026-12-06)
+
+Reading notes:
+
+- Card download commands and Models link target guyuchao/AnyFlow2-LoRA-Collections, while this API snapshot is dc-ai.
+- The overview covers six paper tasks; the release contains five adapters. Image tasks in the collection are FLUX tasks, not H3-Image. No textual generation-time measurement.
+
+
+### CROWN HyperPDMD-HD
+
+- Not in the starting tree.
+- Status: verified.
+
+#### S3ckn11g0r/CROWN-MiniMax-H3-HyperPDMD-HD-3-4Step-LoRA
+
+- Page: <https://huggingface.co/S3ckn11g0r/CROWN-MiniMax-H3-HyperPDMD-HD-3-4Step-LoRA> · revision read: [d46b1a44cb](https://huggingface.co/S3ckn11g0r/CROWN-MiniMax-H3-HyperPDMD-HD-3-4Step-LoRA/blob/d46b1a44cbe41f14a272c87e8df5b546c076efae/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-14, last change 2026-11-23.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3, Comfy-Org/MiniMax-H3.
+- Weight files: 4, 1.96 GB in total. Largest: `full_rank64/CROWN_MiniMax_H3_HyperPDMD_HD_Ref2VA_3_4Step_r64_full.safetensors` 0.62 GB; `full_rank64/CROWN_MiniMax_H3_HyperPDMD_HD_FL2VA_3_4Step_r64_full.safetensors` 0.62 GB; `CROWN_MiniMax_H3_HyperPDMD_HD_FL2VA_3_4Step_r38.safetensors` 0.36 GB; `CROWN_MiniMax_H3_HyperPDMD_HD_Ref2VA_3_4Step_r38.safetensors` 0.36 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 3024.
+- Variants named: CROWN_MiniMax_H3_HyperPDMD_HD_FL2VA_3_4Step_r38.safetensors: FL2VA or Ref2VA 3–4-step adapter; r38 compressed or r64 full master; CROWN_MiniMax_H3_HyperPDMD_HD_Ref2VA_3_4Step_r38.safetensors: FL2VA or Ref2VA 3–4-step adapter; r38 compressed or r64 full master; CROWN_MiniMax_H3_HyperPDMD_HD_FL2VA_3_4Step_r64_full.safetensors: FL2VA or Ref2VA 3–4-step adapter; r38 compressed or r64 full master; CROWN_MiniMax_H3_HyperPDMD_HD_Ref2VA_3_4Step_r64_full.safetensors: FL2VA or Ref2VA 3–4-step adapter; r38 compressed or r64 full master.
+
+- Settings, as the page gives them: ComfyUI 0.33.0+, strength 1.0 (0.95–1.05), SamplerCustomAdvanced + BasicGuider CFG1 + euler; BetaSamplingScheduler 3 or 4 steps alpha=beta=.6; FL2VA shift 12/3, Ref2VA video shift 9 (9–12), audio 3, ref_image_size=max at 1344×768. Up to 362 frames at 24 fps.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference).
+
+Memory and hardware:
+
+> "Runs under **`< 9 GiB` VRAM** on consumer GPUs with `UnetLoaderGGUFAdvanced (patch_dtype="target")`" (S3ckn11g0r/CROWN-MiniMax-H3-HyperPDMD-HD-3-4Step-LoRA model card, read 2026-12-06)
+
+Sampling steps:
+
+> "`BetaSamplingScheduler` (`steps = 4` or `3`, `alpha = 0.6`, `beta = 0.6`)" (S3ckn11g0r/CROWN-MiniMax-H3-HyperPDMD-HD-3-4Step-LoRA model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3:
+
+> "base_model:
+  - MiniMaxAI/MiniMax-H3
+  - Comfy-Org/MiniMax-H3" (S3ckn11g0r/CROWN-MiniMax-H3-HyperPDMD-HD-3-4Step-LoRA model card, read 2026-12-06)
+
+Reading notes:
+
+- 6.5×–10× refers to an optical-sharpness metric, not speed. No wall-clock timing or fully specified low-memory benchmark; generic workflows/*.json and showcases/*.mp4 are named without concrete links.
+
+
+### Wuli H3 Turbo
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Wuli-art/MiniMax-H3-Turbo
+
+- Page: <https://huggingface.co/Wuli-art/MiniMax-H3-Turbo> · revision read: [962181f133](https://huggingface.co/Wuli-art/MiniMax-H3-Turbo/blob/962181f133ae047a80528d1752415b0762e9f313/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-23, last change 2026-11-11.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 24, 123.54 GB in total. Largest: `ref2va-turbo-8step/transformer/diffusion_pytorch_model-00004-of-00008.safetensors` 9.96 GB; `turbo-8step/transformer/diffusion_pytorch_model-00004-of-00008.safetensors` 9.95 GB; `ref2va-turbo-8step/transformer/diffusion_pytorch_model-00008-of-00008.safetensors` 9.81 GB; `turbo-8step/transformer/diffusion_pytorch_model-00008-of-00008.safetensors` 9.8 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 11946.
+- Variants named: turbo-4step/: compact LoRA and fused output projections for the official transformer; turbo-6step/: complete six-step Diffusers transformer; turbo-8step/: complete eight-step Diffusers transformer; ref2va-turbo-8step/: complete eight-step reference transformer.
+- Links on the page: <https://github.com/wuli-art/MiniMax-H3-Turbo-ComfyUI>, <https://modelscope.cn/models/Wuli-Art/MiniMax-H3-Turbo>.
+
+- Settings, as the page gives them: 4/6/8 steps for T2VA/FL2VA, fixed 8-step video/audio schedule for Ref2VA. Comfy defaults: seed 42, 124 frames, 768x1344, 24 fps. Wuli node pack, diffusers 0.40.0, transformers >=4.57.0, peft >=0.17.0; validated Ref stack torch 2.11.0/CUDA 13.0, torchvision 0.26.0, transformers 5.12.1. Audio reference requires at least one image/video reference.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference.
+- Examples and workflows: <https://cdn.wuli.art/image/minimax-h3-comparison-20261009-0ff4412f/index.html>, <https://raw.githubusercontent.com/wuli-art/MiniMax-H3-Turbo-ComfyUI/main/example_workflows/t2va_4step.json>, <https://raw.githubusercontent.com/wuli-art/MiniMax-H3-Turbo-ComfyUI/main/example_workflows/t2va_8step.json>, <https://raw.githubusercontent.com/wuli-art/MiniMax-H3-Turbo-ComfyUI/main/example_workflows/ref2va_8step.json>, <https://raw.githubusercontent.com/wuli-art/MiniMax-H3-Turbo-ComfyUI/main/example_workflows/fl2va_4step.json>, <https://raw.githubusercontent.com/wuli-art/MiniMax-H3-Turbo-ComfyUI/main/example_workflows/fl2va_8step.json>.
+
+Sampling steps:
+
+> "The checkpoint uses its fixed eight-step schedule for both video and audio." (Wuli-art/MiniMax-H3-Turbo model card, read 2026-12-06)
+
+Relation, needs at runtime · MiniMaxAI/MiniMax-H3:
+
+> "The demo downloads
+the remaining components from `MiniMaxAI/MiniMax-H3`." (Wuli-art/MiniMax-H3-Turbo model card, read 2026-12-06)
+
+Reading notes:
+
+- No elapsed generation times or measured speed-up are stated. The comparison gallery contains 99 videos but is not a timing table.
+
+
+### H3 MoE experts
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Winnougan/MiniMax-H3-MoE-Experts
+
+- Page: <https://huggingface.co/Winnougan/MiniMax-H3-MoE-Experts> · revision read: [100a79f23a](https://huggingface.co/Winnougan/MiniMax-H3-MoE-Experts/blob/100a79f23acaa03c8a91a79fe90fae018bd249a6/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-30, last change 2026-12-01.
+- Licence fields: `license: other`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 8, 118.68 GB in total. Largest: `h3_moe-Sulphur3-ErosMax-SingularityV2-Triprism-TFusion-Realism-Viggle-int8.safetensors` 16.86 GB; `h3_moe_Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8.safetensors` 16.86 GB; `h3_moe_Minimax-H3-Sulphur3-10Erosmax-Merge_int8_convrot.safetensors` 16.86 GB; `h3_moe-Minimax-h3_Singularity_ref2va_V2_pruned_int8.safetensors` 16.86 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 7447.
+- Variants named: h3_moe_minimax_h3_fl2va_pruned_int8.safetensors: pruned INT8 FL2VA experts; h3_moe_minimax-h3_ref2va_pruned_int8_convrot.safetensors: pruned INT8 ConvRot Ref2VA experts; h3_moe_Minimax-H3-Sulphur3-10Erosmax-Merge_int8_convrot.safetensors: Sulphur3/10Eros Max merge experts; h3_moe_Minimax-h3_Singularity_x_10Eros-Max_PRISM_int8.safetensors: Singularity/10Eros Max PRISM experts; h3_moe_Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8.safetensors: TriPRISM TurboFusion realism experts; init.json: Agnes neuron partition; step-60.safetensors: Agnes router and rank-64 LoRA.
+- Links on the page: <https://github.com/Winnougan/ComfyUI-H3-MoE>.
+
+- Settings, as the page gives them: Install ComfyUI-H3-MoE, load matching dense base, then H3 MoE Apply with experts file in models/h3_moe/. FFN LoRAs for blocks 15–34 do not apply. No sampling schedule is given.
+- Tasks: fl2va (first and last frame); ref2va (omni-reference).
+
+Memory and hardware:
+
+> "About 17 GB of system RAM is held while the experts are in use." (Winnougan/MiniMax-H3-MoE-Experts model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Use and redistribution of each file are subject to all of the licenses above." (Winnougan/MiniMax-H3-MoE-Experts model card, read 2026-12-06)
+
+Release status:
+
+> "No speed benchmark has been published." (Winnougan/MiniMax-H3-MoE-Experts model card, read 2026-12-06)
+
+Relation, built on · Agnes step-60 router + rank-64 LoRA:
+
+> "Each experts file was produced with the Build node from the Agnes `init.json`
+(neuron partition) and the Agnes step-60 router + rank-64 LoRA." (Winnougan/MiniMax-H3-MoE-Experts model card, read 2026-12-06)
+
+Relation, needs at runtime · matching base model:
+
+> "An experts file only works with the base it was built from." (Winnougan/MiniMax-H3-MoE-Experts model card, read 2026-12-06)
+
+Reading notes:
+
+- No speed benchmark is published. The router and LoRA were trained on original FL2VA FFNs; other variants may show artifacts.
+- API lists seven expert files plus step-60, while the card table describes five expert variants. The card says about 15.7 GB per expert file; API reports 16.86 GB, plausibly a unit difference.
+- The batch labels this a merge, but the card describes companion expert files requiring matching base weights.
+
+
+### Silveroxides H3 experiments
+
+- Not in the starting tree.
+- Status: verified.
+
+#### silveroxides/MiniMax-H3_tests
+
+- Page: <https://huggingface.co/silveroxides/MiniMax-H3_tests> · revision read: [62a70a7bcb](https://huggingface.co/silveroxides/MiniMax-H3_tests/blob/62a70a7bcbdfbb90a3ee02257eaec0c0fbc6043b/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-07, last change 2026-12-05.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 103, 773.4 GB in total. Largest: `fastvideo_fasth3/[INVALID]fastvideo_fasth3_4_step_preview_v1_vsa_datafree_comfyui.safetensors` 70.1 GB; `silver_official_releases/diffusion_models/minimax_h3_ref2va_silverturbo_bf16.safetensors` 66.29 GB; `silver_official_releases/diffusion_models/minimax_h3_ref2va_silverturbo_v2_bf16.safetensors` 66.28 GB; `silver_official_releases/diffusion_models/minimax_h3_ref2va_silverturbo_v2_pruned_bf16.safetensors` 40.23 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: silver_official_releases: current full and pruned turbo LoRA releases; v2: added attention configuration layers optimized for inference.
+
+- Settings, as the page gives them: No attention-backend patcher needed for v2; no steps, sampler or CFG stated.
+
+Release status:
+
+> "Repo for my experiments and tests with MiniMax H3" (silveroxides/MiniMax-H3_tests model card, read 2026-12-06)
+
+Reading notes:
+
+- Nearly empty card: no task-specific support, hardware or elapsed generation time.
+- The batch calls this a repackage; the API tags adapter. The API reports 103 weights, but its all_weight_files list is shorter, and includes experiments, conversions and checkpoints not described by the card. Do not infer their settings from filenames.
+
+
+### Joyfox H3 Turbo
+
+- Not in the starting tree.
+- Status: verified.
+
+#### joyfox/MiniMax-H3-Turbo
+
+- Page: <https://huggingface.co/joyfox/MiniMax-H3-Turbo> · revision read: [fc67f405ae](https://huggingface.co/joyfox/MiniMax-H3-Turbo/blob/fc67f405ae0ccb36fefe48243bc76775ee2ba8eb/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-10, last change 2026-08-12.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: Comfy-Org/MiniMax-H3.
+- Weight files: 1, 0.75 GB in total. Largest: `minimax_h3_fl2va_4step_lora.safetensors` 0.75 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: ComfyUI-native 4-step FL2VA LoRA: filename not specified in card.
+- Links on the page: <https://github.com/starsFriday/ComfyUI-MiniMax-H3-LegacySampling>.
+
+- Speed, as the page states it: 175–180 s in three comparisons, 10-second video, approximately 0.9 MP/frame, 4 steps, strength 1.0; hardware unspecified. All comparison arms also use four steps.
+- Settings, as the page gives them: Matching minimax_h3_fl2va_pruned_bf16 base; strength 1.0, Euler, simple, 4 steps, CFG disabled; sigmas 1,0.97297297,0.92307692,0.8,0. Legacy Audio Sampling after patches, shift_video=12, shift_audio=3; do not chain with ModelSamplingMiniMaxH3.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame).
+- Examples and workflows: <https://huggingface.co/joyfox/MiniMax-H3-Turbo/resolve/main/asset/asset1_official.mp4>, <https://huggingface.co/joyfox/MiniMax-H3-Turbo/resolve/main/asset/asset1_lightx2v.mp4>, <https://huggingface.co/joyfox/MiniMax-H3-Turbo/resolve/main/asset/asset1_ours.mp4>, <https://huggingface.co/joyfox/MiniMax-H3-Turbo/resolve/main/asset/asset2_official.mp4>, <https://huggingface.co/joyfox/MiniMax-H3-Turbo/resolve/main/asset/asset2_lightx2v.mp4>, <https://huggingface.co/joyfox/MiniMax-H3-Turbo/resolve/main/asset/asset2_ours.mp4>.
+
+Sampling steps:
+
+> "| Steps | `4` |" (joyfox/MiniMax-H3-Turbo model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Follow the upstream model's license and usage terms." (joyfox/MiniMax-H3-Turbo model card, read 2026-12-06)
+
+Relation, needs at runtime · Comfy-Org/MiniMax-H3:
+
+> "It must be paired with the matching BF16 base model from [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)." (joyfox/MiniMax-H3-Turbo model card, read 2026-12-06)
+
+Reading notes:
+
+- API names the single weight minimax_h3_fl2va_4step_lora.safetensors. Timings do not compare a full-step baseline against four steps.
+
+
+### CodecOPSD
+
+- Not in the starting tree.
+- Status: verified.
+
+#### HikariDawn/CodecOPSD-H3-Ref2VA
+
+- Page: <https://huggingface.co/HikariDawn/CodecOPSD-H3-Ref2VA> · revision read: [bbed8513c6](https://huggingface.co/HikariDawn/CodecOPSD-H3-Ref2VA/blob/bbed8513c65d06008f07d4e6be7140eab86c6d41/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-23, last change 2026-11-30.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
+- Weight files: 1, 2.62 GB in total. Largest: `codecopsd_minimax_h3_ref2va.safetensors` 2.62 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 5736.
+- Variants named: codecopsd_minimax_h3_ref2va.safetensors: FP32 LoRA, rank/alpha 128, 2.6 GB.
+- Links on the page: <https://github.com/Kiteretsu77/CodecOPSD>, <https://kiteretsu77.github.io/CodecOPSD_website/>, <https://arxiv.org/abs/2611.31184>, <https://kiteretsu77.github.io/CodecOPSD_website/#gallery>, <https://github.com/Kiteretsu77/CodecOPSD.git>.
+
+- Speed, as the page states it: Average 70% condition-token removal and 1.87x denoising speed-up; up to 8.4x with heavier reference conditions. Five-part short film: 768x1344, 737 frames total, 348.0 s denoising on one B200; step count unspecified.
+- Settings, as the page gives them: CodecOPSD diffusers pipeline, load_condition_lora, FP8 text encoder path, model CPU offload; example seed 42. No sampling count or CFG specified.
+- Tasks: ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/spaces/HikariDawn/CodecOPSD-H3-Ref2VA>, <https://huggingface.co/spaces/HikariDawn/CodecOPSD-H3-Image>, <https://huggingface.co/HikariDawn/CodecOPSD-H3-Ref2VA/resolve/main/assets/shortfilm/film.mp4>, <https://huggingface.co/HikariDawn/CodecOPSD-H3-Ref2VA/resolve/main/assets/shortfilm/part1.mp4>, <https://huggingface.co/HikariDawn/CodecOPSD-H3-Ref2VA/resolve/main/assets/shortfilm/part1_greybox.mp4>, <https://huggingface.co/HikariDawn/CodecOPSD-H3-Ref2VA/resolve/main/assets/shortfilm/part2.mp4>.
+
+Licence, in the body of the page:
+
+> "[MiniMax H3 Community License Agreement]" (HikariDawn/CodecOPSD-H3-Ref2VA model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3:
+
+> "This repo holds the CodecOPSD LoRA for **MiniMax-H3 Ref2VA** (reference-to-video generation)." (HikariDawn/CodecOPSD-H3-Ref2VA model card, read 2026-12-06)
+
+Reading notes:
+
+- This is reference-token pruning, not a stated few-step LoRA. Cosmos 3 Nano, Qwen-Image 2.1 and FLUX 3 Image Klein variants are listed as coming soon, not weights in this repository.
+
+#### HikariDawn/CodecOPSD-H3-Image
+
+- Page: <https://huggingface.co/HikariDawn/CodecOPSD-H3-Image> · revision read: [7e5fbd64c7](https://huggingface.co/HikariDawn/CodecOPSD-H3-Image/blob/7e5fbd64c7687b7fdf02c7af190e0833102428b8/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-23, last change 2026-11-30.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image (`base_model_relation: adapter`).
+- Weight files: 1, 2.62 GB in total. Largest: `codecopsd_minimax_h3_image.safetensors` 2.62 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 739.
+- Variants named: codecopsd_minimax_h3_image.safetensors: FP32 LoRA, rank/alpha 128, 2.6 GB.
+- Links on the page: <https://github.com/Kiteretsu77/CodecOPSD>, <https://kiteretsu77.github.io/CodecOPSD_website/>, <https://arxiv.org/abs/2611.31184>, <https://kiteretsu77.github.io/CodecOPSD_website/#gallery-h3img>, <https://github.com/Kiteretsu77/CodecOPSD.git>.
+
+- Speed, as the page states it: About 65% of reference tokens removed, about 2x faster denoising; hardware, resolution and step count unspecified.
+- Settings, as the page gives them: CodecOPSD diffusers pipeline, load_condition_lora, FP8 text encoder path, model CPU offload; example seed 42. No sampling count or CFG specified.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/spaces/HikariDawn/CodecOPSD-H3-Image>, <https://huggingface.co/spaces/HikariDawn/CodecOPSD-H3-Ref2VA>, <https://kiteretsu77.github.io/CodecOPSD_website/#gallery-h3img>.
+
+Licence, in the body of the page:
+
+> "[MiniMax-H3-Image Community License Agreement]" (HikariDawn/CodecOPSD-H3-Image model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3-Image:
+
+> "This repo holds the CodecOPSD LoRA for **MiniMax-H3-Image** (reference-to-image generation)." (HikariDawn/CodecOPSD-H3-Image model card, read 2026-12-06)
+
+Reading notes:
+
+- This is reference-token pruning, not a stated few-step LoRA. Cosmos 3 Nano, Qwen-Image 2.1 and FLUX 3 Image Klein variants are listed as coming soon, not weights in this repository.
 
 
 ## Quantization and ports
@@ -2532,7 +4693,7 @@ Reading notes:
 
 #### unsloth/MiniMax-H3-GGUF
 
-- Page: <https://huggingface.co/unsloth/MiniMax-H3-GGUF> · revision read: [babc040eff](https://huggingface.co/unsloth/MiniMax-H3-GGUF/blob/babc040eff0084465460ead58fdb8ec44296f8dd/README.md)
+- Page: <https://huggingface.co/unsloth/MiniMax-H3-GGUF> · revision read: [babc040eff](https://huggingface.co/unsloth/MiniMax-H3-GGUF/blob/babc040eff0084465460ead58fdb8ec44296f8dd/README.md) · read 2026-11-11
 - Created 2026-08-07, last change 2026-10-16.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
@@ -2540,6 +4701,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 2921905.
 - Variants named: fl2va_pruned: Q2_K, UD-Q2_K_XL, Q3_K, UD-Q3_K_XL, Q4_K, Q5_0, Q6_K, Q8_0; ref2va_pruned: Q2_K, Q3_K, Q4_K, Q5_0, Q6_K, Q8_0; text encoder: qwen3vl_32b_minimax_h3 Q2_K_M and Q4_K_M.
 - Links on the page: <https://github.com/unslothai/unsloth/>, <https://huggingface.co/unsloth/MiniMax-H3-FP8>.
+
 
 Memory and hardware:
 
@@ -2570,13 +4732,14 @@ Reading notes:
 
 #### Abiray/MiniMax-H3-Pruned-GGUF
 
-- Page: <https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF> · revision read: [76061e7fe4](https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF/blob/76061e7fe4866dbc68903bfdf852430f0f1b2487/README.md)
+- Page: <https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF> · revision read: [76061e7fe4](https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF/blob/76061e7fe4866dbc68903bfdf852430f0f1b2487/README.md) · read 2026-11-11
 - Created 2026-08-07, last change 2026-08-07.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
 - Weight files: 14, 196.97 GB in total. Largest: `MiniMax-H3-FL2VA-Pruned-Q8_0.gguf` 21.58 GB; `MiniMax-H3-Ref2VA-Pruned-Q8_0.gguf` 21.58 GB; `MiniMax-H3-FL2VA-Pruned-Q6_K.gguf` 16.73 GB; `MiniMax-H3-Ref2VA-Pruned-Q6_K.gguf` 16.73 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 928776.
 - Variants named: FL2VA Q3_K_M; FL2VA Q4_K_M; FL2VA Q4_K_S; FL2VA Q5_K_M; FL2VA Q5_K_S; FL2VA Q6_K; FL2VA Q8_0; Ref2VA Q3_K_M to Q8_0 (same ladder).
+
 
 Memory and hardware:
 
@@ -2603,7 +4766,7 @@ Reading notes:
 
 #### realrebelai/MiniMax-H3_GGUFs
 
-- Page: <https://huggingface.co/realrebelai/MiniMax-H3_GGUFs> · revision read: [daf03b4ca6](https://huggingface.co/realrebelai/MiniMax-H3_GGUFs/blob/daf03b4ca652cce16dfd4fcf91e79c52ffa5c1e7/README.md)
+- Page: <https://huggingface.co/realrebelai/MiniMax-H3_GGUFs> · revision read: [daf03b4ca6](https://huggingface.co/realrebelai/MiniMax-H3_GGUFs/blob/daf03b4ca652cce16dfd4fcf91e79c52ffa5c1e7/README.md) · read 2026-11-11
 - Created 2026-08-03, last change 2026-08-08.
 - Licence fields: `license: unknown`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: Comfy-Org/MiniMax-H3.
@@ -2611,6 +4774,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 400784.
 - Variants named: MiniMax-H3-FL2VA-<Q_>.gguf; MiniMax-H3-REF2V-<Q_>.gguf; qwen3vl_32b_minimax_h3_Q4_K_M.gguf.
 - Links on the page: <https://github.com/RealRebelAI>.
+
 
 Licence, in the body of the page:
 
@@ -2628,30 +4792,90 @@ Reading notes:
 
 #### leejet/MiniMax-H3-GGUF
 
-- Page: <https://huggingface.co/leejet/MiniMax-H3-GGUF> · revision read: [d9c4c6312b](https://huggingface.co/leejet/MiniMax-H3-GGUF/blob/d9c4c6312b4728a68a15a35626d84775a6523783/README.md)
-- Created 2026-08-03, last change 2026-08-30.
+- Page: <https://huggingface.co/leejet/MiniMax-H3-GGUF> · revision read: [eee1dd2f05](https://huggingface.co/leejet/MiniMax-H3-GGUF/blob/eee1dd2f05b755b28bd1b785925cbfeebfcba9d9/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-08-03, last change 2026-11-14.
 - Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
 - Weight files: 7, 98.45 GB in total. Largest: `minimax_h3_fl2va-Q4_K_M.gguf` 18.78 GB; `minimax_h3_ref2va-Q4_K_M.gguf` 18.78 GB; `qwen3vl_32b_minimax_h3-Q4_K_M.gguf` 18.22 GB; `qwen3vl_32b_minimax_h3-Q2_K_M.gguf` 13.1 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 224109.
-- Links on the page: <https://github.com/leejet/stable-diffusion.cpp>, <https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/minimax_h3.md>.
+- Access: open. Downloads counted by Hugging Face on the read date: 394867.
+- Links on the page: <https://github.com/leejet/stable-diffusion.cpp>, <https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/models/minimax_h3.md>, <https://github.com/leejet/ComfyUI-GGUF>.
+
+- Settings, as the page gives them: Use stable-diffusion.cpp or leejet/ComfyUI-GGUF; the card specifically requests the leejet fork. No sampling settings supplied.
+- Tasks: t2va; i2va (first frame).
+- Examples and workflows: <https://huggingface.co/leejet/MiniMax-H3-GGUF/blob/main/minimax_h3_fl2v_gguf.json>, <https://huggingface.co/leejet/MiniMax-H3-GGUF/resolve/main/assets/example.mp4>.
 
 Licence, in the body of the page:
 
-> "The license of the quantized files follows the license of the original model:" (leejet/MiniMax-H3-GGUF model card, read 2026-11-11)
+> "The license of the quantized files follows the license of the original model:" (leejet/MiniMax-H3-GGUF model card, read 2026-12-06)
 
 Relation, repack of · MiniMaxAI/MiniMax-H3:
 
-> "These files are converted using https://github.com/leejet/stable-diffusion.cpp" (leejet/MiniMax-H3-GGUF model card, read 2026-11-11)
-
-Relation, needs at runtime · leejet/ComfyUI-GGUF:
-
-> "Please use the **leejet** version of `ComfyUI-GGUF`, rather than the version maintained by `city96`." (leejet/MiniMax-H3-GGUF model card, read 2026-11-11)
+> "base_model:
+- MiniMaxAI/MiniMax-H3" (leejet/MiniMax-H3-GGUF model card, read 2026-12-06)
 
 Reading notes:
 
-- Card lists no quantization levels or sizes
-- Runtimes: stable-diffusion.cpp and ComfyUI (leejet ComfyUI-GGUF)
+- No individual quantization variants are described in the card. API lists seven GGUF files spanning FL2VA, Ref2VA, pruned forms and text encoders.
+- Already present in the November GGUF family. API last_modified 2026-11-14 is after the baseline, but the supplied family record has no old filenames or card text, so specific additions cannot be dated.
+
+#### molbal/MiniMax-H3-GGUF
+
+- Page: <https://huggingface.co/molbal/MiniMax-H3-GGUF> · revision read: [b45874371c](https://huggingface.co/molbal/MiniMax-H3-GGUF/blob/b45874371c61c49bf04096602f5527aac71b360b/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-03, last change 2026-08-12.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
+- Weight files: 9, 149.84 GB in total. Largest: `minimax-h3-ref2va-Q8_0.gguf` 21.41 GB; `minimax_h3_fl2va_pruned_fp8_Q8_0.gguf` 21.41 GB; `minimax-h3-ref2va-Q8_CR.gguf` 20.16 GB; `minimax_h3_fl2va_pruned_fp8_Q8_CR.gguf` 20.16 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 65920.
+- Variants named: minimax_h3_fl2va_pruned_fp8_Q4_0.gguf: FL2VA from pruned FP8, standard 4-bit; minimax_h3_fl2va_pruned_fp8_Q8_0.gguf: FL2VA from pruned FP8, standard 8-bit; minimax_h3_fl2va_pruned_fp8_Q8_CR.gguf: FL2VA from pruned FP8, INT8 ConvRot at approximately Q8_0 quality; minimax_h3_fl2va_pruned_fp8_U16G.gguf: FL2VA from pruned FP8, mixed INT8/Q4_0 for 16 GB VRAM; minimax-h3-ref2va-Q4_0.gguf: Ref2VA, standard 4-bit; minimax-h3-ref2va-Q8_0.gguf: Ref2VA, standard 8-bit; minimax-h3-ref2va-Q8_CR.gguf: Ref2VA, INT8 ConvRot at approximately Q8_0 quality; minimax-h3-ref2va-U16G.gguf: Ref2VA, mixed INT8/Q4_0 for 16 GB VRAM.
+- Links on the page: <https://github.com/molbal/ComfyUI-GGUF>.
+
+- Speed, as the page states it: U16G is claimed faster than Q4_0 on the card’s ambiguously written 16GB> VRAM cards; no GPU model, timing or generation settings accompany the claim.
+- Settings, as the page gives them: Q8_CR/U16G need molbal/ComfyUI-GGUF. Default short side 768, 24 fps, 4 to 15 s, 32 kHz stereo. Ref2VA up to 9 images, 3 video clips, 3 audio clips and 12 files total; audio cannot be sole input. No step count, CFG or sampler stated.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference.
+
+Memory and hardware:
+
+> "sized to fit comfortably in 16 GB VRAM cards." (molbal/MiniMax-H3-GGUF model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "MiniMax H3 is released under the MiniMax H3 Community License Agreement." (molbal/MiniMax-H3-GGUF model card, read 2026-12-06)
+
+Relation, repack of · MiniMaxAI/MiniMax-H3:
+
+> "This repository (`molbal/MiniMax-H3-GGUF`) provides GGUF quantized versions and necessary component files for the MiniMax H3 model." (molbal/MiniMax-H3-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- API additionally lists minimax-h3-ref2va-Q5_0.gguf, absent from the card. FL2VA Q8_0 is 20.2 GB in the card versus 21.41 GB in the API.
+- The opening mentions up to 2K; the output section clarifies that 2K uses H3-Regenerate-2K.
+
+#### Abiray/MiniMax-H3-GGUF
+
+- Page: <https://huggingface.co/Abiray/MiniMax-H3-GGUF> · revision read: [9fc3454d3e](https://huggingface.co/Abiray/MiniMax-H3-GGUF/blob/9fc3454d3ebe1be1bade862cd4a5011f325a22cb/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-03, last change 2026-08-08.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
+- Weight files: 25, 511.07 GB in total. Largest: `unet/MiniMax-H3-FL2VA-Q8_0.gguf` 36.04 GB; `unet/MiniMax-H3-Ref2VA-Q8_0.gguf` 36.04 GB; `unet/MiniMax-H3-FL2VA-Q6_K.gguf` 28.22 GB; `unet/MiniMax-H3-Ref2VA-Q6_K.gguf` 28.22 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 246676.
+- Variants named: qwen3vl_32b_minimax_h3-Q4_K_M.gguf: quantized text encoder; qwen3vl_32b_minimax_h3_int4_convrot.safetensors: quantized text encoder; qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors: quantized text encoder; MiniMax-H3-FL2VA-Q3_K_M.gguf: FL2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-FL2VA-Q3_K_S.gguf: FL2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-FL2VA-Q4_0.gguf: FL2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-FL2VA-Q4_K_M.gguf: FL2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-FL2VA-Q4_K_S.gguf: FL2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-FL2VA-Q5_0.gguf: FL2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-FL2VA-Q5_K_M.gguf: FL2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-FL2VA-Q5_K_S.gguf: FL2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-FL2VA-Q6_K.gguf: FL2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-FL2VA-Q8_0.gguf: FL2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-Ref2VA-Q3_K_M.gguf: Ref2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-Ref2VA-Q3_K_S.gguf: Ref2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-Ref2VA-Q4_0.gguf: Ref2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-Ref2VA-Q4_K_M.gguf: Ref2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-Ref2VA-Q4_K_S.gguf: Ref2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-Ref2VA-Q5_0.gguf: Ref2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-Ref2VA-Q5_K_M.gguf: Ref2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-Ref2VA-Q5_K_S.gguf: Ref2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-Ref2VA-Q6_K.gguf: Ref2VA diffusion checkpoint in the precision indicated by the filename; MiniMax-H3-Ref2VA-Q8_0.gguf: Ref2VA diffusion checkpoint in the precision indicated by the filename; minimax_h3_audio_vae_fp32.safetensors: audio VAE; minimax_h3_video_vae_fp16.safetensors: video VAE.
+
+- Settings, as the page gives them: Shorter side defaults to 768 pixels, 24 fps, 32 kHz stereo, 4–15 s. Ref2VA: up to 9 images, 3 video clips and 3 audio clips, at most 12 total files; video/audio 2–15 s per clip and ≤15 s total per modality; audio cannot be sole input. 2K via H3-Regenerate-2K. No steps/sampler/CFG stated.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference.
+- Examples and workflows: <https://huggingface.co/Abiray/MiniMax-H3-GGUF/resolve/main/Video/MiniMax_H3_00002_.mp4>.
+
+Licence, in the body of the page:
+
+> "MiniMax H3 is released under the MiniMax H3 Community License Agreement." (Abiray/MiniMax-H3-GGUF model card, read 2026-12-06)
+
+Relation, repack of · MiniMaxAI/MiniMax-H3:
+
+> "base_model: MiniMaxAI/MiniMax-H3
+base_model_relation: quantized" (Abiray/MiniMax-H3-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- Pruned quantizations advertised in the card belong to a separate repository. Listed GB values are file sizes, not VRAM requirements. No timing data.
 
 
 ### NVFP4, INT4 and INT8 ConvRot
@@ -2661,7 +4885,7 @@ Reading notes:
 
 #### Abiray/Minimax-H3-nvfp4-INT4-INT8-Convrot
 
-- Page: <https://huggingface.co/Abiray/Minimax-H3-nvfp4-INT4-INT8-Convrot> · revision read: [908eccad7e](https://huggingface.co/Abiray/Minimax-H3-nvfp4-INT4-INT8-Convrot/blob/908eccad7e68751190d04c171956f163bfeed741/README.md)
+- Page: <https://huggingface.co/Abiray/Minimax-H3-nvfp4-INT4-INT8-Convrot> · revision read: [908eccad7e](https://huggingface.co/Abiray/Minimax-H3-nvfp4-INT4-INT8-Convrot/blob/908eccad7e68751190d04c171956f163bfeed741/README.md) · read 2026-11-11
 - Created 2026-08-03, last change 2026-08-15.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
@@ -2669,6 +4893,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 155140.
 - Variants named: MIXED INT4/INT8 (FL2VA, Ref2VA); INT8 (FL2VA, Ref2VA); INT4 (FL2VA, Ref2VA); NVFP4 pruned (FL2VA, Ref2VA); Ref2VA nvfp4_mixed; text encoders int4/int8/nvfp4_awq; audio VAE fp32 and video VAE fp16.
 - Links on the page: <https://huggingface.co/MiniMaxAI/MiniMax-H3>.
+
 
 Memory and hardware:
 
@@ -2698,6 +4923,228 @@ Reading notes:
 - Card metadata language field says th, body is English
 - Second half of card copies the original MiniMax H3 system overview
 
+#### sfumato-ai/MiniMax-H3-NVFP4
+
+- Page: <https://huggingface.co/sfumato-ai/MiniMax-H3-NVFP4> · revision read: [10a77d08dd](https://huggingface.co/sfumato-ai/MiniMax-H3-NVFP4/blob/10a77d08dde3111d99c5f5cb20206183dd826333/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-12-02, last change 2026-12-03.
+- Licence fields: `license: other`, `license_name: minimax-h3-license`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
+- Weight files: 3, 38.5 GB in total. Largest: `dit/minimax-h3-image-nvfp4.safetensors` 12.84 GB; `dit/minimax-h3-fl2va-nvfp4.safetensors` 12.83 GB; `dit/minimax-h3-ref2va-nvfp4.safetensors` 12.83 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 17283.
+- Variants named: dit/minimax-h3-ref2va-nvfp4.safetensors: Blackwell Ref2VA character swap and I2V (12.83 GB); dit/minimax-h3-fl2va-nvfp4.safetensors: T2V, FL2VA first/last frame and synchronized speech (12.83 GB); dit/minimax-h3-image-nvfp4.safetensors: native 16.82 MP stills (12.84 GB).
+- Links on the page: <https://github.com/sfumato-ai/tela>, <https://huggingface.co/sfumato-ai/MiniMax-H3-INT4>, <https://huggingface.co/datasets/sfumato-ai/tela-showcase>, <https://huggingface.co/ostris/ostris_h3_image_vae>.
+
+- Speed, as the page states it: DiT time 17.5 to 18.2 s on 3 s Ref2VA swaps (RTX PRO 6000, sm_120) against 20.6 s for the 21 GB INT8 reference; 7.3 to 8.2 s DiT for a 16.82 MP still.
+- Settings, as the page gives them: Run through tela with `--quant dit=nvfp4` (or `dit=nvfp4a8` for 8-bit MXFP8 activations on the same file), `--lora none` or a Pika Ref2VA LoRA at 1.0, `--image-vae auto`, audio forced for swaps; calibration: Rank-32 SVDQuant, Full-Hessian GPTQ, Four-Over-Six.
+- Tasks: t2va; fl2va (first and last frame); ref2va (omni-reference); image.
+- Examples and workflows: <https://huggingface.co/datasets/sfumato-ai/tela-showcase/blob/main/videos/dama_crush_nvfp4_sm120.mp4>, <https://huggingface.co/datasets/sfumato-ai/tela-showcase/blob/main/videos/dama_car_nvfp4_sm120.mp4>, <https://huggingface.co/datasets/sfumato-ai/tela-showcase/blob/main/videos/dama_mountain_nvfp4_sm120.mp4>, <https://huggingface.co/datasets/sfumato-ai/tela-showcase/blob/main/stills/ig_03_golden_hallway_t2i_h3image_nvfp4_16mp_sm120.png>.
+
+Memory and hardware:
+
+> "Run a 16.82 MP still on Blackwell (7.3-8.2 s DiT, 14.3 GiB VRAM)" (sfumato-ai/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Weights are derived from [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) and inherit the MiniMax-H3 license terms." (sfumato-ai/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Relation, repack of · MiniMaxAI/MiniMax-H3:
+
+> "Weights are derived from [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) and inherit the MiniMax-H3 license terms." (sfumato-ai/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Relation, needs at runtime · sfumato-ai/tela:
+
+> "built by [Sfumato](https://huggingface.co/sfumato-ai) for [`tela`](https://github.com/sfumato-ai/tela)." (sfumato-ai/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Relation, other · ostris/ostris_h3_image_vae:
+
+> "All 16.82 MP stills are decoded at native `3552×4736` with [Ostris 2D Image VAE](https://huggingface.co/ostris/ostris_h3_image_vae)" (sfumato-ai/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Reading notes:
+
+- Fidelity figures (PSNR/SSIM) are measured against the same-GPU 21 GB INT8 render, not against real footage.
+- The card sends RTX 30/40 owners to sfumato-ai/MiniMax-H3-INT4 (a separate repository).
+- No step count is stated on the card. The quickstart uses a LoRA file (pika_h3_flex_ref2va_v1_bf16.safetensors) that is not in this repository.
+
+#### sfumato-ai/MiniMax-H3-INT4
+
+- Page: <https://huggingface.co/sfumato-ai/MiniMax-H3-INT4> · revision read: [afafd7d89f](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/blob/afafd7d89fa349fd1cd18e4ef9b3745b08522776/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-29, last change 2026-12-03.
+- Licence fields: `license: other`, `license_name: minimax-h3-license`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
+- Weight files: 5, 35.34 GB in total. Largest: `dit/minimax-h3-image-int4.safetensors` 11.79 GB; `dit/minimax-h3-fl2va-int4.safetensors` 11.78 GB; `dit/minimax-h3-ref2va-int4.safetensors` 11.77 GB; `calibration/h3-image-act-scales.safetensors` 0.0 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 36304.
+- Variants named: dit/minimax-h3-ref2va-int4.safetensors: Ref2VA, character swap and I2V, identified as Singularity v1.3; dit/minimax-h3-fl2va-int4.safetensors: T2V and synchronized speech; dit/minimax-h3-image-int4.safetensors: native 8–16.82 MP stills; calibration/h3-act-scales.safetensors: Ref2VA/FL2VA channel scales; calibration/h3-image-act-scales.safetensors: H3-Image channel scales.
+- Links on the page: <https://github.com/sfumato-ai/tela>, <https://arxiv.org/abs/2411.05007>, <https://arxiv.org/abs/2610.11315>, <https://arxiv.org/abs/2210.17323>, <https://github.com/sfumato-ai/tela/tree/main/docs/calibration>, <https://github.com/sfumato-ai/tela/blob/main/docs/calibration.md>.
+
+- Speed, as the page states it: RTX 4090 W4A8 DiT timings: 73.8 s for 5.17 s/124 frames at 736×1312; 33.6 s for 3 s/73 frames at 736×1312; 34.4 s at 1120×864 and 41.7 s at 1280×736 for 3 s clips. Steps are unspecified; these are DiT times, not end-to-end.
+- Settings, as the page gives them: tela --quant dit=w4a8. Still example: --lora none --image-vae auto, 3552×4736, seed 303. Swap example: INT8 video decoder, Pika Flex Ref2VA LoRA 1.0:branch, --audio forced. Streaming: --vram-budget 6gb.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); video edit; image.
+- Examples and workflows: <https://huggingface.co/datasets/sfumato-ai/tela-showcase/blob/main/videos/guide-steps-5s.mp4>, <https://huggingface.co/datasets/sfumato-ai/tela-showcase/blob/main/videos/dama_steps5s_int8.mp4>, <https://huggingface.co/datasets/sfumato-ai/tela-showcase/blob/main/videos/dama_steps5s_w4a8.mp4>, <https://huggingface.co/datasets/sfumato-ai/tela-showcase/blob/main/videos/dama_steps5s_6gb.mp4>, <https://huggingface.co/datasets/sfumato-ai/tela-showcase/blob/main/videos/dama_steps5s_nvfp4_sm120.mp4>, <https://huggingface.co/datasets/sfumato-ai/tela-showcase/blob/main/videos/guide-crush-3s.mp4>.
+
+Memory and hardware:
+
+> "runs 16.82 MP stills in `13.3 GiB` VRAM" (sfumato-ai/MiniMax-H3-INT4 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Weights are derived from [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) and inherit the MiniMax-H3 license terms." (sfumato-ai/MiniMax-H3-INT4 model card, read 2026-12-06)
+
+Relation, repack of · MiniMaxAI/MiniMax-H3:
+
+> "base_model: MiniMaxAI/MiniMax-H3" (sfumato-ai/MiniMax-H3-INT4 model card, read 2026-12-06)
+
+Relation, repack of · Singularity v1.3:
+
+> "Character swap, Ref2VA, and I2V (`Singularity v1.3`)" (sfumato-ai/MiniMax-H3-INT4 model card, read 2026-12-06)
+
+Reading notes:
+
+- Mixed repository: the Ref2VA file is specifically attributed to Singularity v1.3, while FL2VA and Image are also present. Kept in the existing INT4 family for the collection; a file-level Ref2VA entry belongs with Singularity.
+- NVFP4 benchmarks on the same card concern a separately linked repository, not these INT4 files.
+
+#### coolthor/MiniMax-H3-pruned-NVFP4
+
+- Page: <https://huggingface.co/coolthor/MiniMax-H3-pruned-NVFP4> · revision read: [d58ede2c8c](https://huggingface.co/coolthor/MiniMax-H3-pruned-NVFP4/blob/d58ede2c8c6d90f156e23b900f1a824ad9ef2619/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-04, last change 2026-11-14.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
+- Weight files: 7, 50.47 GB in total. Largest: `text_encoders/qwen3vl_32b_heretic_minimax_h3_nvfp4.safetensors` 15.68 GB; `diffusion_models/minimax_h3_fl2va_pruned_nvfp4.safetensors` 12.53 GB; `diffusion_models/minimax_h3_ref2va_pruned_nvfp4.safetensors` 12.53 GB; `vae/minimax_h3_video_vae_fp16.safetensors` 5.21 GB.
+- Access: gated. Downloads counted by Hugging Face on the read date: 5735.
+- Model card: not read.
+
+#### lilcheaty/MiniMax-H3-NVFP4
+
+- Page: <https://huggingface.co/lilcheaty/MiniMax-H3-NVFP4> · revision read: [8c5abfed61](https://huggingface.co/lilcheaty/MiniMax-H3-NVFP4/blob/8c5abfed61e1b6a170240792b65253fba1a65b7b/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-03, last change 2026-08-05.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
+- Weight files: 9, 129.88 GB in total. Largest: `minimax_h3_ref2va_nvfp4_mixed.safetensors` 24.44 GB; `minimax_h3_fl2va_pruned_nvfp4_convrot_int8.safetensors` 20.07 GB; `minimax_h3_ref2va_pruned_nvfp4_convrot_int8.safetensors` 20.07 GB; `minimax_h3_ref2va_nvfp4_full.safetensors` 18.75 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: minimax_h3_ref2va_pruned_nvfp4.safetensors: 12.5 GB single-pass pruned Ref2VA; minimax_h3_fl2va_pruned_nvfp4.safetensors: 12.5 GB pruned FL2VA, not benchmarked; minimax_h3_ref2va_nvfp4_mixed.safetensors: 24.4 GB unpruned mixed variant; minimax_h3_ref2va_nvfp4_full.safetensors: 18.7 GB experimental variant; minimax_h3_ref2va_pruned_nvfp4_convrot_int8.safetensors: rockerBOO mixed-precision mirror; minimax_h3_fl2va_pruned_nvfp4_convrot_int8.safetensors: rockerBOO mixed-precision mirror; text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors: unmodified Comfy-Org encoder; vae/minimax_h3_video_vae_fp16.safetensors: unmodified Comfy-Org video VAE; vae/minimax_h3_audio_vae_fp32.safetensors: unmodified Comfy-Org audio VAE.
+
+- Speed, as the page states it: RTX PRO 6000 Blackwell 96 GB, ComfyUI 0.30.0, Ref2VA, 864x480, 39 frames, 20 steps, res_multistep/beta: pruned NVFP4 1.90 s/iteration versus 2.17 for INT8 (12.4% less sampling time). These measurements predate the single-pass rebuild and have not been repeated. At 362 frames/20 steps the card reports 29.51 s/iteration at 768x960 and 28.73 at 1152x640.
+- Settings, as the page gives them: ComfyUI >=0.30.0; CLIPLoader type minimax, res_multistep, frame length 17n+5. Card corrects its beta benchmark scheduler to simple as used by official templates; use matching R2V or FL2V template.
+- Tasks: i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference.
+- Examples and workflows: <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_r2v.json>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_fl2v.json>.
+
+Memory and hardware:
+
+> "**NVFP4 requires an NVIDIA Blackwell GPU** (RTX 50-series, RTX PRO 6000, B200)." (lilcheaty/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Sampling steps:
+
+> "frame `length` must satisfy 17n+5." (lilcheaty/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Inherits the MiniMax-H3 Community License Agreement from the original model." (lilcheaty/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Relation, repack of · Comfy-Org/MiniMax-H3:
+
+> "ComfyUI repackage these derive from: https://huggingface.co/Comfy-Org/MiniMax-H3" (lilcheaty/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Relation, repack of · rockerBOO/minimax-h3-nvfp4:
+
+> "The two `_convrot_int8` files are **not ours** — they are
+[rockerBOO](https://huggingface.co/rockerBOO/minimax-h3-nvfp4)'s work, mirrored here for
+convenience under the same MiniMax community license." (lilcheaty/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Reading notes:
+
+- No-degradation claim is retracted. Quality comparisons used old doubly quantized files and different encoders; current single-pass files are not re-benchmarked. FL2VA has not been run end-to-end.
+
+#### nvidia/MiniMax-H3-NVFP4
+
+- Page: <https://huggingface.co/nvidia/MiniMax-H3-NVFP4> · revision read: [bbb191afb6](https://huggingface.co/nvidia/MiniMax-H3-NVFP4/blob/bbb191afb6c7ab34e71d2d13d1ed72e2c4108778/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-25, last change 2026-12-01.
+- Licence fields: `license: other`, `license_name: nvidia-open-model-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 23, 120.7 GB in total. Largest: `transformer/diffusion_pytorch_model-00003-of-00005.safetensors` 9.95 GB; `transformer/diffusion_pytorch_model-00004-of-00005.safetensors` 9.88 GB; `transformer/diffusion_pytorch_model-00002-of-00005.safetensors` 9.86 GB; `transformer/diffusion_pytorch_model-00001-of-00005.safetensors` 9.75 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1.
+- Variants named: NVFP4 1.0: quantized using nvidia-modelopt v0.49.0rc0; T2VA only; H3-Omni-Transformer: NVFP4 weights/activations for 248 linear layers; 52 sensitive layers retained in high precision; Text encoder, video VAE, audio VAE and schedulers: unchanged upstream components.
+- Links on the page: <https://github.com/NVIDIA/Model-Optimizer>, <https://github.com/NVIDIA/TensorRT-LLM>.
+
+- Settings, as the page gives them: Evaluation, not a general prescription: 1344×768, 124 frames, 24 fps, 50 sampling steps, seed 42, audio enabled, structured context_ir prompts. Default output short side 768, 4-15 seconds, stereo 32 kHz.
+- Tasks: t2va.
+- Examples and workflows: <https://huggingface.co/nvidia/MiniMax-H3-NVFP4/resolve/main/assets/nvfp4_samples/motorcycle_bf16.mp4>, <https://huggingface.co/nvidia/MiniMax-H3-NVFP4/resolve/main/assets/nvfp4_samples/motorcycle_nvfp4.mp4>, <https://huggingface.co/nvidia/MiniMax-H3-NVFP4/resolve/main/assets/nvfp4_samples/rainforest_bf16.mp4>, <https://huggingface.co/nvidia/MiniMax-H3-NVFP4/resolve/main/assets/nvfp4_samples/rainforest_nvfp4.mp4>, <https://huggingface.co/nvidia/MiniMax-H3-NVFP4/resolve/main/assets/nvfp4_samples/bottle_bf16.mp4>, <https://huggingface.co/nvidia/MiniMax-H3-NVFP4/resolve/main/assets/nvfp4_samples/bottle_nvfp4.mp4>.
+
+Memory and hardware:
+
+> "**Test Hardware:** **NVIDIA GB300**" (nvidia/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Sampling steps:
+
+> "50 sampling steps, with audio." (nvidia/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "**GOVERNING DOWNLOAD TERMS:** Use of this model is governed by the [NVIDIA Open Model Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/)." (nvidia/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Relation, repack of · MiniMaxAI/MiniMax-H3:
+
+> "The NVIDIA MiniMax-H3 NVFP4 model is the quantized version of MiniMax's MiniMax-H3 model" (nvidia/MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Reading notes:
+
+- Card release date is 12/01/2026; API created 2026-11-25 and last_modified 2026-12-01.
+- API tags say finetune; body explicitly describes post-training quantization. Transformer size reduction from 66.3 to 43.0 GB is a checkpoint-size claim, not a VRAM or runtime measurement.
+- No quantified generation speed. The blind preference score is 43.0 with 95% interval [36.3,50.0], not evidence of identical outputs.
+
+#### Merserk/MiniMax-H3-INT4-ConvRot
+
+- Page: <https://huggingface.co/Merserk/MiniMax-H3-INT4-ConvRot> · revision read: [3c167bc916](https://huggingface.co/Merserk/MiniMax-H3-INT4-ConvRot/blob/3c167bc916cab6cf3b85b9e3769952757ebb2e5d/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-03, last change 2026-08-03.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 5, 73.43 GB in total. Largest: `minimax_h3_fl2va_int4_convrot.safetensors` 17.9 GB; `minimax_h3_ref2va_int4_convrot.safetensors` 17.9 GB; `qwen3vl_32b_minimax_h3_int4_convrot.safetensors` 14.95 GB; `minimax_h3_fl2va_pruned_int4_convrot.safetensors` 11.34 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 151523.
+- Variants named: minimax_h3_fl2va_pruned_int4_convrot.safetensors: pruned T2V/first-last-frame checkpoint, 11.3 GB; minimax_h3_ref2va_pruned_int4_convrot.safetensors: pruned reference checkpoint, 11.3 GB; minimax_h3_fl2va_int4_convrot.safetensors: full FL2VA, 17.9 GB; minimax_h3_ref2va_int4_convrot.safetensors: full Ref2VA, 17.9 GB; qwen3vl_32b_minimax_h3_int4_convrot.safetensors: text encoder, 15.0 GB.
+
+- Settings, as the page gives them: ComfyUI 0.30.0+, Template Library > Video > MiniMax H3. Add official video/audio VAEs. No sampler, step count or guidance stated.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference.
+
+Memory and hardware:
+
+> "For **12 GB GPUs**, start with a **pruned** checkpoint. ComfyUI will rely on model offloading, so **32 GB+ system RAM** and a fast NVMe SSD are recommended." (Merserk/MiniMax-H3-INT4-ConvRot model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "These files are community conversions; the original **MiniMax H3 Community License** still applies." (Merserk/MiniMax-H3-INT4-ConvRot model card, read 2026-12-06)
+
+Relation, repack of · MiniMax H3:
+
+> "**Low-memory INT4 ConvRot weights for running MiniMax H3 locally in ComfyUI**" (Merserk/MiniMax-H3-INT4-ConvRot model card, read 2026-12-06)
+
+Reading notes:
+
+- The API lacks base_model metadata; the body identifies MiniMax H3 conversions. File sizes are not peak VRAM figures. No generation timing.
+
+#### yichengup/minimax_h3-tyc-zs05-ltxqnorm-int8-convrot
+
+- Page: <https://huggingface.co/yichengup/minimax_h3-tyc-zs05-ltxqnorm-int8-convrot> · revision read: [49ce929676](https://huggingface.co/yichengup/minimax_h3-tyc-zs05-ltxqnorm-int8-convrot/blob/49ce92967677df923545551b2badf10f1545b4e2/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-29.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 1, 20.97 GB in total. Largest: `minimax_h3-tyc-zs05-ltxqnorm-int8-convrot.safetensors` 20.97 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 3571.
+- Variants named: Single-file safetensors INT8 tensorwise + ConvRot checkpoint, 20.97 GB; filename not stated in card body.
+
+- Settings, as the page gives them: ComfyUI >=0.32, Load Diffusion Model; standard H3 encoder and VAEs. Short shots and moderate camera movement recommended; no step count given.
+- Tasks: i2va (first frame).
+
+Licence, in the body of the page:
+
+> "distributed under the **MiniMax H3 Community License Agreement**" (yichengup/minimax_h3-tyc-zs05-ltxqnorm-int8-convrot model card, read 2026-12-06)
+
+Relation, repack of · official pruned MiniMax H3 release:
+
+> "It is a variant of the official pruned release, tuned and quantized by **Yicheng**; it has not been retrained." (yichengup/minimax_h3-tyc-zs05-ltxqnorm-int8-convrot model card, read 2026-12-06)
+
+Reading notes:
+
+- Batch eco_rel says merge and API tags say finetune, but card explicitly says it has not been retrained and names no merged parent. API filename is minimax_h3-tyc-zs05-ltxqnorm-int8-convrot.safetensors.
+- Motion speed descriptions are not generation-time measurements.
+
 
 ### Intel AutoRound MXFP8
 
@@ -2706,7 +5153,7 @@ Reading notes:
 
 #### intel-ai/MiniMax-H3-MXFP8-CT-AutoRound
 
-- Page: <https://huggingface.co/intel-ai/MiniMax-H3-MXFP8-CT-AutoRound> · revision read: [eddba7fa09](https://huggingface.co/intel-ai/MiniMax-H3-MXFP8-CT-AutoRound/blob/eddba7fa098e320f28bc4d881098d55d83c018a7/README.md)
+- Page: <https://huggingface.co/intel-ai/MiniMax-H3-MXFP8-CT-AutoRound> · revision read: [eddba7fa09](https://huggingface.co/intel-ai/MiniMax-H3-MXFP8-CT-AutoRound/blob/eddba7fa098e320f28bc4d881098d55d83c018a7/README.md) · read 2026-11-11
 - Created 2026-10-14, last change 2026-10-15.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
@@ -2714,6 +5161,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 3024.
 - Variants named: FL2VA partition; Ref2VA partition; companion repo MiniMax-H3-mxfp8-native (DiTs only, text encoder BF16).
 - Links on the page: <https://github.com/intel/auto-round>, <https://github.com/intel/auto-round/pull/2481>.
+
 
 Memory and hardware:
 
@@ -2750,7 +5198,7 @@ Reading notes:
 
 #### pipenetwork/MiniMax-H3-MLX-8bit
 
-- Page: <https://huggingface.co/pipenetwork/MiniMax-H3-MLX-8bit> · revision read: [e55f97c8eb](https://huggingface.co/pipenetwork/MiniMax-H3-MLX-8bit/blob/e55f97c8ebf340066de8d6b4554a2a6767fe54e9/README.md)
+- Page: <https://huggingface.co/pipenetwork/MiniMax-H3-MLX-8bit> · revision read: [e55f97c8eb](https://huggingface.co/pipenetwork/MiniMax-H3-MLX-8bit/blob/e55f97c8ebf340066de8d6b4554a2a6767fe54e9/README.md) · read 2026-11-11
 - Created 2026-08-03, last change 2026-08-10.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -2758,6 +5206,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 1124.
 - Variants named: 8-bit (published); 4-bit (discussed, mentioned in tables); 3-bit (built, not published).
 - Links on the page: <https://github.com/PipeNetwork/minimax-h3-mlx>.
+
 
 Memory and hardware:
 
@@ -2784,7 +5233,7 @@ Reading notes:
 
 #### ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit
 
-- Page: <https://huggingface.co/ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit> · revision read: [64314cde0a](https://huggingface.co/ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit/blob/64314cde0ac6d90f132bc94ae58e0c82f77396c6/README.md)
+- Page: <https://huggingface.co/ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit> · revision read: [64314cde0a](https://huggingface.co/ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit/blob/64314cde0ac6d90f132bc94ae58e0c82f77396c6/README.md) · read 2026-11-11
 - Created 2026-08-03, last change 2026-08-07.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
@@ -2792,6 +5241,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 2880.
 - Variants named: turbo_lora.safetensors (bundled).
 - Links on the page: <https://github.com/ddalcu/mlx-serve>, <https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora>.
+
 
 Memory and hardware:
 
@@ -2827,6 +5277,197 @@ Reading notes:
 - Preview status applies to the bundled Turbo LoRA (EMA checkpoint 850)
 - Territorial restriction stated in card body: Applicable Territory excludes EU, UK, Republic of Korea and USA
 
+#### AbstractFramework/minimax-h3-8bit
+
+- Page: <https://huggingface.co/AbstractFramework/minimax-h3-8bit> · revision read: [bbe22953c7](https://huggingface.co/AbstractFramework/minimax-h3-8bit/blob/bbe22953c7e08315523ed58eb643d3ab7acd1006/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-22, last change 2026-11-23.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
+- Weight files: 36, 69.01 GB in total. Largest: `text_encoder/12.safetensors` 2.15 GB; `vae/1.safetensors` 2.14 GB; `vae/0.safetensors` 2.14 GB; `text_encoder/0.safetensors` 2.1 GB.
+- Access: gated. Downloads counted by Hugging Face on the read date: 0.
+- Model card: not read.
+
+
+### AXERA AX8860 port
+
+- Not in the starting tree.
+- Status: verified.
+
+#### AXERA-TECH/MiniMax-H3-AX8860
+
+- Page: <https://huggingface.co/AXERA-TECH/MiniMax-H3-AX8860> · revision read: [d878f5d561](https://huggingface.co/AXERA-TECH/MiniMax-H3-AX8860/blob/d878f5d561fc52a9f6e400211eb45306981aa236/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-30, last change 2026-12-04.
+- Licence fields: `license: other`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 210, 66.07 GB in total. Largest: `MiniMax-H3-AX8860/vae/sol_vae_mxfp8.safetensors` 2.04 GB; `MiniMax-H3-Ref2V-AX8860/vae/sol_vae_mxfp8.safetensors` 2.04 GB; `MiniMax-H3-AX8860/dit/shared.safetensors` 1.6 GB; `MiniMax-H3-Ref2V-AX8860/dit/shared.safetensors` 1.6 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 27042.
+- Variants named: MiniMax-H3-AX8860/: complete text/keyframe model directory.; MiniMax-H3-Ref2V-AX8860/: complete reference-image model directory, different DiT.; bin/: prebuilt aarch64 axdiffusion-cli and axdiffusion-server..
+- Links on the page: <https://github.com/AXERA-TECH/axdiffusion.cpp>.
+
+- Speed, as the page states it: AX8860, 4 NPU cores, 4 steps, first request: 1344×768 5 s/124 frames takes 520 s text-to-video, 576 s first-frame, 575 s one reference. Text at 360p/240p takes 39/19 s for 3 s and 59/33 s for 5 s. Startup about 26 s.
+- Settings, as the page gives them: Fixed 4 steps, no CFG, 24 fps and 32 kHz stereo. 3 s/73 or 5 s/124 frames. 768p six aspect ratios; 480p/360p/240p only 16:9. Reference-image mode 1 to 3 images; FFmpeg for H.264/AAC MP4.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference).
+
+Memory and hardware:
+
+> "加载后常驻 NPU 内存约 29.5 GiB" (AXERA-TECH/MiniMax-H3-AX8860 model card, read 2026-12-06)
+
+Sampling steps:
+
+> "4 步蒸馏采样，无 CFG" (AXERA-TECH/MiniMax-H3-AX8860 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "模型权重来自 MiniMax-H3，版权归 MiniMax 所有，使用须遵守上游模型仓库的许可协议。" (AXERA-TECH/MiniMax-H3-AX8860 model card, read 2026-12-06)
+
+Relation, repack of · MiniMax-H3:
+
+> "模型权重来自 MiniMax-H3" (AXERA-TECH/MiniMax-H3-AX8860 model card, read 2026-12-06)
+
+Reading notes:
+
+- First/last-frame mode exceeds sequence limits at 768p 5 s in 21:9, 16:9 and 9:16. Multiple references at 768p also exceed the current limit; two references are tested at 480p 3 s.
+- API has no base_model field; the batch ecosystem label says finetune, but the card describes a hardware port and does not document new fine-tuning.
+
+
+### H3 ncnn Vulkan
+
+- Not in the starting tree.
+- Status: verified.
+
+#### nihui-szyl/h3-ncnn
+
+- Page: <https://huggingface.co/nihui-szyl/h3-ncnn> · revision read: [61c41b4187](https://huggingface.co/nihui-szyl/h3-ncnn/blob/61c41b418728c618d89d8626f706f0144a2c3c4c/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-19, last change 2026-11-24.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: h3/LICENSE, h3/NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 24, 206.03 GB in total. Largest: `h3/text_encoder/text_encoder.ncnn.bin` 48.76 GB; `h3/transformer/fl2va/transformer-core.ncnn.bin` 40.14 GB; `h3/transformer/ref2va/transformer-core.ncnn.bin` 40.14 GB; `h3/transformer/fl2va/fixed-build/modulations.ncnn.bin` 26.14 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 751.
+- Variants named: h3/: runtime model directory for text, keyframes and multimodal references.; h3/transformer/: portable BF16 modulation banks for default 50-step schedule, selected by workflow/reference modalities.; h3/transformer/fl2va/: four optional pi-H3 BF16 banks, 2/4 steps with none/video conditioning presets, about 291 MB..
+
+- Settings, as the page gives them: Current h3-ncnn-vulkan executable required. Default 50 steps; optional pi-H3 banks for 2/4 steps require updated executable and matching pi-H3 adapter. FL2VA banks include experimental audio references.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference.
+
+Sampling steps:
+
+> "The default 50-step schedule has portable BF16 modulation banks under `h3/transformer/`." (nihui-szyl/h3-ncnn model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Access and use are subject to the MiniMax H3 Community License Agreement and its territory restrictions." (nihui-szyl/h3-ncnn model card, read 2026-12-06)
+
+Release status:
+
+> "The FL2VA banks cover keyframes, experimental audio references, and their combination." (nihui-szyl/h3-ncnn model card, read 2026-12-06)
+
+Relation, repack of · MiniMaxAI/MiniMax-H3:
+
+> "Converted MiniMax H3 weights for h3-ncnn-vulkan." (nihui-szyl/h3-ncnn model card, read 2026-12-06)
+
+Relation, repack of · Lakonik/pi-H3:
+
+> "The optional pi-H3 data is repackaged from the original adapter." (nihui-szyl/h3-ncnn model card, read 2026-12-06)
+
+Relation, needs at runtime · Lakonik/pi-H3:
+
+> "Use an updated executable and the matching adapter from the pi-H3 repository." (nihui-szyl/h3-ncnn model card, read 2026-12-06)
+
+Reading notes:
+
+- No hardware memory capacity or speed benchmark. API auto-tag says finetune, whereas the card explicitly describes a conversion.
+
+
+### MiniMax H3 Duo for AI Pod
+
+- Not in the starting tree.
+- Status: verified.
+
+#### manateelazycat/MiniMax-H3-Duo-AIPod
+
+- Page: <https://huggingface.co/manateelazycat/MiniMax-H3-Duo-AIPod> · revision read: [896c04e6c9](https://huggingface.co/manateelazycat/MiniMax-H3-Duo-AIPod/blob/896c04e6c95bc25cb0b24cacf4aac1a8a62efd22/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-12-04.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: evidence/appstore/license.png, models/license/LICENSE.
+- `base_model` field: empty.
+- Weight files: 4, 55.54 GB in total. Largest: `models/diffusion_models/minimax_h3_ref2va_int8_convrot.safetensors` 34.04 GB; `models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` 15.69 GB; `models/video_vae/minimax_h3_video_vae_fp16.safetensors` 5.21 GB; `models/audio_vae/minimax_h3_audio_vae_fp32.safetensors` 0.61 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 2329.
+- Variants named: models/diffusion_models/minimax_h3_ref2va_int8_convrot.safetensors (34.04 GB, listed by the API); models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors (15.69 GB, listed by the API); models/video_vae/minimax_h3_video_vae_fp16.safetensors and models/audio_vae/minimax_h3_audio_vae_fp32.safetensors (listed by the API); release/cloud.lazycat.aipod.minimax-h3-duo-0.2.1.lpk: the installable package.
+
+- Speed, as the page states it: Median full generation 39.14 s, of which 20-step sampling 33.70 s, for 832x480, 56 frames at 24 fps (about 2.33 s of video); the final installed package reports a median of 37.77 s (sampling 33.38 s). First request on an empty CUDA cache took 222.66 s.
+- Settings, as the page gives them: API POST /v2/video_generation with model, prompt, width, height, frames, steps, seed (example: 832x480, 56 frames, 20 steps); Bearer API key; one task at a time; no reference images, reference audio or LoRA exposed.
+- Tasks: t2va.
+
+Memory and hardware:
+
+> "将 GaryLauLGY/MinimaxH3-Dual-Dgx-Spark 的双机序列并行路径移植到两台 Jetson AGX Thor，通过四条 25Gbps 光口通信。" (manateelazycat/MiniMax-H3-Duo-AIPod model card, read 2026-12-06)
+
+Sampling steps:
+
+> ""width":832,"height":480,"frames":56,"steps":20,"seed":20260928" (manateelazycat/MiniMax-H3-Duo-AIPod model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "模型采用 MiniMax H3 Community License，适配器及依赖保留各自许可证，详见 `NOTICE` 和 `docs/licenses/`。" (manateelazycat/MiniMax-H3-Duo-AIPod model card, read 2026-12-06)
+
+Release status:
+
+> "已提交应用商店，审核状态未宣称通过。" (manateelazycat/MiniMax-H3-Duo-AIPod model card, read 2026-12-06)
+
+Relation, other · GaryLauLGY/MinimaxH3-Dual-Dgx-Spark:
+
+> "将 GaryLauLGY/MinimaxH3-Dual-Dgx-Spark 的双机序列并行路径移植到两台 Jetson AGX Thor" (manateelazycat/MiniMax-H3-Duo-AIPod model card, read 2026-12-06)
+
+Relation, needs at runtime · AI Pod / Agent 2.3.304:
+
+> "当前修复版本 **0.2.1**，配套 **AI Pod / Agent 2.3.304**" (manateelazycat/MiniMax-H3-Duo-AIPod model card, read 2026-12-06)
+
+Reading notes:
+
+- The card does not state which H3 checkpoint it ships; the API lists a ref2va INT8 ConvRot file, yet the card says the service exposes text-to-video only and no reference-image path.
+- The card reports app store review numbers and acceptance evidence files; the 0.2.0 package is described as passed, 0.2.1 as under review at submission.
+- No base_model field in the API.
+
+
+### MiniMini-H3
+
+- Not in the starting tree.
+- Status: verified.
+
+#### OrientLuna/MiniMini-H3-FL2VA
+
+- Page: <https://huggingface.co/OrientLuna/MiniMini-H3-FL2VA> · revision read: [9d2a6884a3](https://huggingface.co/OrientLuna/MiniMini-H3-FL2VA/blob/9d2a6884a3b27703dd674c7c3b582d35d69a588d/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-12-04, last change 2026-12-04.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 1, 9.97 GB in total. Largest: `minimini-h3-fl2va-svdq-v1.0.safetensors` 9.97 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 119.
+- Variants named: minimini-h3-fl2va-svdq-v1.0.safetensors: 9.29 GiB mixed-precision v1.0 checkpoint.
+- Links on the page: <https://github.com/OrientLuna/ComfyUI-OrbitX2V>, <https://github.com/OrientLuna/OrbitX2V>.
+
+- Speed, as the page states it: RTX 4090, 1024x576, 124 frames, 20 steps: denoising 147.42–161.25 s across four scenes, versus 139.80–152.39 s for official INT8 with keep=24. Card states about 5–15% slower.
+- Settings, as the page gives them: OrbitX2V v0.4.0 or ComfyUI-OrbitX2V OrbitX2VLoadH3UNET required; minimini_h3_fl2va_svdq_16g preset. Benchmark 20 steps. Standard H3 NVFP4 text encoder and VAEs; optional faster FastH3 VAE. VRAM budgets 12.0 (keep=20) or 8.0 (keep=0) enable two-slot streaming.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame).
+- Examples and workflows: <https://huggingface.co/OrientLuna/MiniMini-H3-FL2VA/resolve/main/demos/demo_blacksmith_forge.mp4>, <https://huggingface.co/OrientLuna/MiniMini-H3-FL2VA/resolve/main/demos/compare_blacksmith_forge.mp4>, <https://huggingface.co/OrientLuna/MiniMini-H3-FL2VA/resolve/main/demos/demo_cyberpunk_rain.mp4>, <https://huggingface.co/OrientLuna/MiniMini-H3-FL2VA/resolve/main/demos/compare_cyberpunk_rain.mp4>, <https://huggingface.co/OrientLuna/MiniMini-H3-FL2VA/resolve/main/demos/demo_pottery_raw_clay.mp4>, <https://huggingface.co/OrientLuna/MiniMini-H3-FL2VA/resolve/main/demos/demo_midnight_cafe_fl2va.mp4>.
+
+Memory and hardware:
+
+> "running full 50-block resident in `12.10–12.16 GiB` VRAM." (OrientLuna/MiniMini-H3-FL2VA model card, read 2026-12-06)
+
+Sampling steps:
+
+> "RTX 4090 Measurements (`1024×576 × 124f`, 20 steps)" (OrientLuna/MiniMini-H3-FL2VA model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "This derivative checkpoint is distributed under the **MiniMax H3 Community License Agreement**" (OrientLuna/MiniMini-H3-FL2VA model card, read 2026-12-06)
+
+Relation, distilled from · official MiniMax-H3 INT8 checkpoint:
+
+> "Distilled with temporal first-difference and velocity-RMS objectives against the official MiniMax-H3 INT8 checkpoint." (OrientLuna/MiniMini-H3-FL2VA model card, read 2026-12-06)
+
+Reading notes:
+
+- Batch labels adapter, API tags finetune, but the card describes a complete quantized transformer with distillation, not a standalone LoRA. Disk size 9.29 GiB corresponds to API 9.97 decimal GB.
+
 
 ## Control, streaming and world models
 
@@ -2838,7 +5479,7 @@ Reading notes:
 
 #### alibaba-pai/MiniMax-H3-Fun-Controlnet-Union
 
-- Page: <https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union> · revision read: [9df91437f0](https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union/blob/9df91437f0890b20f8a0b07c1d9500648cfcbf44/README.md)
+- Page: <https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union> · revision read: [9df91437f0](https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union/blob/9df91437f0890b20f8a0b07c1d9500648cfcbf44/README.md) · read 2026-11-11
 - Created 2026-08-24, last change 2026-09-22.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: empty.
@@ -2846,6 +5487,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 8971.
 - Variants named: MiniMax-H3-Fun-Controlnet-Union.safetensors (5 control blocks, about 6.8 GB).
 - Links on the page: <https://github.com/aigc-apps/VideoX-Fun>.
+
 
 Memory and hardware:
 
@@ -2880,7 +5522,7 @@ Reading notes:
 
 #### alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0
 
-- Page: <https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0> · revision read: [7d2c95de2e](https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0/blob/7d2c95de2e351ed6a0b360af45f62daa04c26f88/README.md)
+- Page: <https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0> · revision read: [7d2c95de2e](https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0/blob/7d2c95de2e351ed6a0b360af45f62daa04c26f88/README.md) · read 2026-11-11
 - Created 2026-09-22, last change 2026-09-22.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: empty.
@@ -2888,6 +5530,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 25739.
 - Variants named: MiniMax-H3-Fun-Controlnet-Union-2.0.safetensors (10 control blocks, about 13.5 GB).
 - Links on the page: <https://github.com/aigc-apps/VideoX-Fun>, <https://github.com/ali-vilab/VACE>.
+
 
 Memory and hardware:
 
@@ -2920,6 +5563,48 @@ Reading notes:
 - Card says it is guidance-distilled (guidance_scale = 1.0).
 - Layout condition follows the Wan2.1-VACE layout recipe, per the card.
 
+#### akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0
+
+- Page: <https://huggingface.co/akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0> · revision read: [5336524bcd](https://huggingface.co/akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0/blob/5336524bcd81bb284dfc50132c899f3fcd15ee7b/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-17, last change 2026-11-19.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE.controlnet, NOTICE.controlnet.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image, alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0 (`base_model_relation: merge`).
+- Weight files: 14, 82.18 GB in total. Largest: `controlnet/MiniMax-H3-Fun-Controlnet-Union-2.0.safetensors` 13.55 GB; `transformer_diffusers/diffusion_pytorch_model-00002-of-00012.safetensors` 5.84 GB; `transformer_diffusers/diffusion_pytorch_model-00005-of-00012.safetensors` 5.84 GB; `transformer_diffusers/diffusion_pytorch_model-00008-of-00012.safetensors` 5.84 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 515.
+- Variants named: controlnet/: original full-width AdaLN Union 2.0 branch, for VideoX-Fun; transformer_diffusers/: unmodified six-step H3-Image PDD DiT; Comfy-Org union_2.0_pruned_int8_convrot / pruned_bf16 patches: external curve-form patches required for ComfyUI pruned bases.
+- Links on the page: <https://github.com/aigc-apps/VideoX-Fun>.
+
+- Speed, as the page states it: Repeated 22-frame still control: about 8 min on H200; all nine demos about 1 hour including downloads. Demos use 40 steps and 704×1280 budget at 24 fps.
+- Settings, as the page gives them: 40 steps, guidance_scale=1, control_context_scale=1 (showcase also 0.6), 704×1280 budget, 24 fps, seed 43. Still controls: 22 repeated frames; canny/gray work, HED partial. ComfyUI >=0.35 core Apply MiniMax H3 Fun ControlNet, curve-form pruned patches. Frames 17n+5.
+- Tasks: video edit; image.
+- Examples and workflows: <https://huggingface.co/akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0/blob/main/comfyui/workflows/minimax-h3-fun-controlnet-union-2.0.json>, <https://huggingface.co/akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0/blob/main/assets/card-repro>, <https://huggingface.co/akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0/blob/main/assets/showcase2>, <https://huggingface.co/akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0/blob/main/assets/showcase3>.
+
+Memory and hardware:
+
+> "one H200, one model load" (akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0 model card, read 2026-12-06)
+
+Sampling steps:
+
+> "40 steps, `guidance_scale=1.0`, `control_context_scale=1.0`, seed 43," (akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "the same terms apply to this unofficial community repackaging." (akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0 model card, read 2026-12-06)
+
+Release status:
+
+> "it perturbs,
+never steers" (akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0 model card, read 2026-12-06)
+
+Relation, repack of · alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0:
+
+> "with the [alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0](https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0)
+control branch (8 union conditions + inpainting)" (akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0 model card, read 2026-12-06)
+
+Reading notes:
+
+- API labels this a merge of image and control models; the card says the branch cannot be folded into base weights. Repository name does not establish working H3-Image control. Static skeleton control is partial.
+
 
 ### RAVEN-H3
 
@@ -2928,7 +5613,7 @@ Reading notes:
 
 #### mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA
 
-- Page: <https://huggingface.co/mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA> · revision read: [90f30b1163](https://huggingface.co/mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA/blob/90f30b11639e73ce0e3f2ab6ed70d1a133a66caf/README.md)
+- Page: <https://huggingface.co/mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA> · revision read: [90f30b1163](https://huggingface.co/mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA/blob/90f30b11639e73ce0e3f2ab6ed70d1a133a66caf/README.md) · read 2026-11-11
 - Created 2026-08-18, last change 2026-08-20.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -2936,6 +5621,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Variants named: MiniMax-H3-RAVEN-Streaming-LoRA-4NFE-Preview (minimax_h3_raven_streaming_lora_4nfe_preview.safetensors).
 - Links on the page: <https://arxiv.org/abs/2605.15190>, <https://yanzuo.lu/raven>, <https://github.com/mvp-ai-lab/RAVEN>, <https://github.com/YanzuoLu/ComfyUI-MiniMax-H3-RAVEN-Streaming>.
+
 
 Memory and hardware:
 
@@ -2973,7 +5659,7 @@ Reading notes:
 
 #### Efficient-Large-Model/StreamRender-H3
 
-- Page: <https://huggingface.co/Efficient-Large-Model/StreamRender-H3> · revision read: [9f81b42fb6](https://huggingface.co/Efficient-Large-Model/StreamRender-H3/blob/9f81b42fb6bac3509ccc6ebf4cb6c8aec7469c62/README.md)
+- Page: <https://huggingface.co/Efficient-Large-Model/StreamRender-H3> · revision read: [9f81b42fb6](https://huggingface.co/Efficient-Large-Model/StreamRender-H3/blob/9f81b42fb6bac3509ccc6ebf4cb6c8aec7469c62/README.md) · read 2026-11-11
 - Created 2026-10-11, last change 2026-10-11.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, LICENSE-Qwen.txt, LICENSE-TAE.txt, NOTICE.
 - `base_model` field: empty.
@@ -2981,6 +5667,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 48321.
 - Variants named: backbone/ (50-layer streaming H3 renderer, 1008b step224 EMA, LoRA merged); causal_decoder/ (Fast Causal H3 VAE, distilled ViT24 decoder step6000); qwen_model/ and qwen_dcp/; tae/; audio_vae/; tokenizer/ and qwen_processor/.
 - Links on the page: <https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/>, <https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3>.
+
 
 Memory and hardware:
 
@@ -3023,7 +5710,7 @@ Reading notes:
 
 Project page identifies NVIDIA Research:
 
-> "StreamRender-H3 · NVIDIA Research" (NVlabs · StreamRender-H3 project page, read 2026-11-11)
+> "StreamRender-H3 · NVIDIA Research" (NVlabs · StreamRender-H3 project page, read 2026-12-06)
 
 
 ### SolarRenderer
@@ -3033,7 +5720,7 @@ Project page identifies NVIDIA Research:
 
 #### Enderfga/SolarRenderer
 
-- Page: <https://huggingface.co/Enderfga/SolarRenderer> · revision read: [c5512be825](https://huggingface.co/Enderfga/SolarRenderer/blob/c5512be825f297ed8db390cbeda0289fb0c24779/README.md)
+- Page: <https://huggingface.co/Enderfga/SolarRenderer> · revision read: [c5512be825](https://huggingface.co/Enderfga/SolarRenderer/blob/c5512be825f297ed8db390cbeda0289fb0c24779/README.md) · read 2026-11-11
 - Created 2026-10-13, last change 2026-10-22.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -3041,6 +5728,7 @@ Project page identifies NVIDIA Research:
 - Access: open. Downloads counted by Hugging Face on the read date: 779.
 - Variants named: solarrenderer_control_lora (rank 384); solarrenderer_4step_lora (rank 384); solarrenderer_causal_control_lora (rank 384); solarrenderer_causal_4step_lora (rank 384).
 - Links on the page: <https://arxiv.org/abs/2610.28630>, <https://enderfga.cn/SolarRenderer>, <https://github.com/Enderfga/SolarRenderer>, <https://huggingface.co/spaces/Enderfga/SolarRenderer>.
+
 
 Sampling steps:
 
@@ -3090,30 +5778,24 @@ Reading notes:
 
 #### junchaoh-cs/SolarWM-H3-33B
 
-- Page: <https://huggingface.co/junchaoh-cs/SolarWM-H3-33B> · revision read: [712617c2f3](https://huggingface.co/junchaoh-cs/SolarWM-H3-33B/blob/712617c2f39d6521ff58a8b203a67b9f49a0d491/README.md)
-- Created 2026-09-03, last change 2026-11-05.
+- Page: <https://huggingface.co/junchaoh-cs/SolarWM-H3-33B> · revision read: [e32a5e9564](https://huggingface.co/junchaoh-cs/SolarWM-H3-33B/blob/e32a5e95645da1c8cd21c46e94cb4259a845d8eb/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-09-03, last change 2026-11-13.
 - Licence fields: `license: None`, `license_name: None`. Licence files in the repository: SolarWM-h3-33B-base/LICENSE, SolarWM-h3-33B-base/NOTICE, SolarWM-h3-33B-bid-stage0p5-158f/LICENSE, SolarWM-h3-33B-bid-stage0p5-158f/NOTICE, SolarWM-h3-33B-sgf-stage2-158f-fix/LICENSE, SolarWM-h3-33B-sgf-stage2-158f-fix/NOTICE, SolarWM-h3-33B-sgf-stage2-158f/LICENSE, SolarWM-h3-33B-sgf-stage2-158f/NOTICE, SolarWM-h3-33B-tf-stage1-158f/LICENSE, SolarWM-h3-33B-tf-stage1-158f/NOTICE.
 - `base_model` field: empty.
 - Weight files: 38, 168.92 GB in total. Largest: `SolarWM-h3-33B-bid-stage0p5-158f/ema.pt` 8.3 GB; `SolarWM-h3-33B-base/vae/diffusion_pytorch_model-00001-of-00003.safetensors` 5.06 GB; `SolarWM-h3-33B-base/vae/diffusion_pytorch_model-00002-of-00003.safetensors` 4.96 GB; `SolarWM-h3-33B-base/transformer/diffusion_pytorch_model-00006-of-00014.safetensors` 4.93 GB.
-- Access: gated. Downloads counted by Hugging Face on the read date: 0.
-- Variants named: SolarWM-h3-33B-base; SolarWM-h3-33B-bid-stage0p5-158f; SolarWM-h3-33B-tf-stage1-158f; SolarWM-h3-33B-memory-stage1-158f; SolarWM-h3-33B-sgf-stage2-158f; SolarWM-h3-33B-sgf-stage2-158f-fix.
-
-Reading notes:
-
-- Gated repo: the card text is only 'Access to model junchaoh-cs/SolarWM-H3-33B is restricted. You must have access to it and be authenticated to access it. Please log in.'; no description, no licence, no parents.
-- Folder SolarWM-h3-33B-memory-stage1-158f holds adapter.pt and README.md; the other stage folders hold ema.pt.
-- Folder names use suffix 158f; the card does not explain it.
-- Metadata API lists gated as auto (access request approved automatically).
+- Access: gated. Downloads counted by Hugging Face on the read date: 89.
+- Model card: not read.
 
 #### junchaoh-cs/SolarWM
 
-- Page: <https://huggingface.co/junchaoh-cs/SolarWM> · revision read: [fe1587a939](https://huggingface.co/junchaoh-cs/SolarWM/blob/fe1587a9392bb91df5c90bcbe849064a5e88c546/README.md)
+- Page: <https://huggingface.co/junchaoh-cs/SolarWM> · revision read: [fe1587a939](https://huggingface.co/junchaoh-cs/SolarWM/blob/fe1587a9392bb91df5c90bcbe849064a5e88c546/README.md) · read 2026-11-11
 - Created 2026-08-28, last change 2026-09-03.
 - Licence fields: `license: None`, `license_name: None`. Licence files in the repository: SolarWM-14B-base-high/LICENSE.txt, SolarWM-14B-bid-stage0p5-81f/LICENSE.txt, SolarWM-14B-bid-stage0p5-81f/NOTICE.md, SolarWM-5B-base/LICENSE.txt, SolarWM-5B-bid-stage0p5-153f/LICENSE.txt, SolarWM-5B-bid-stage0p5-153f/NOTICE.md, SolarWM-5B-bid-stage0p5-81f/LICENSE.txt, SolarWM-5B-bid-stage0p5-81f/NOTICE.md, SolarWM-5B-sgf-stage2-81f/LICENSE.txt, SolarWM-5B-sgf-stage2-81f/NOTICE.md, SolarWM-5B-tf-stage1-81f/LICENSE.txt, SolarWM-5B-tf-stage1-81f/NOTICE.md, SolarWM-h3-33B-base/LICENSE, SolarWM-h3-33B-base/NOTICE, SolarWM-h3-33B-bid-stage0p5-158f/LICENSE, SolarWM-h3-33B-bid-stage0p5-158f/NOTICE, SolarWM-ltx-22B-base/LICENSE.md, SolarWM-ltx-22B-bid-stage0p5-153f/LICENSE.md, SolarWM-ltx-22B-bid-stage0p5-153f/NOTICE.md.
 - `base_model` field: empty.
 - Weight files: 57, 599.45 GB in total. Largest: `SolarWM-14B-bid-stage0p5-81f/model.pt` 114.31 GB; `SolarWM-ltx-22B-base/diffusion_models/ltx-2.5-22b-dev-transformer-bf16.safetensors` 42.02 GB; `SolarWM-5B-tf-stage1-81f/model.pt` 40.08 GB; `SolarWM-5B-sgf-stage2-81f/model.pt` 40.0 GB.
 - Access: gated. Downloads counted by Hugging Face on the read date: 0.
 - Variants named: SolarWM-h3-33B-base; SolarWM-h3-33B-bid-stage0p5-158f (adapter_config.json, adapter_model.safetensors); SolarWM-14B-base-high; SolarWM-14B-bid-stage0p5-81f; SolarWM-5B-base; SolarWM-5B-bid-stage0p5-153f; SolarWM-5B-bid-stage0p5-81f; SolarWM-5B-sgf-stage2-81f; SolarWM-5B-tf-stage1-81f; SolarWM-ltx-22B-base; SolarWM-ltx-22B-bid-stage0p5-153f.
+
 
 Reading notes:
 
@@ -3124,7 +5806,7 @@ Reading notes:
 
 #### pianzhikuang/world_h3_dense_stage0_SolarWM
 
-- Page: <https://huggingface.co/pianzhikuang/world_h3_dense_stage0_SolarWM> · revision read: [fa70a67916](https://huggingface.co/pianzhikuang/world_h3_dense_stage0_SolarWM/blob/fa70a679163e1656f4921c57539c5b5bbd8dd933/README.md)
+- Page: <https://huggingface.co/pianzhikuang/world_h3_dense_stage0_SolarWM> · revision read: [fa70a67916](https://huggingface.co/pianzhikuang/world_h3_dense_stage0_SolarWM/blob/fa70a679163e1656f4921c57539c5b5bbd8dd933/README.md) · read 2026-11-11
 - Created 2026-10-12, last change 2026-10-12.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -3132,6 +5814,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Variants named: checkpoint-001500 (stage0, dense).
 - Links on the page: <https://github.com/xuhaoran1/World-Model-Factory/tree/d7ab131a8d5237adc6ff579f4eb9b303ded5b65e>.
+
 
 Licence, in the body of the page:
 
@@ -3156,7 +5839,7 @@ Reading notes:
 
 #### pianzhikuang/world_h3_dense_stage1_first_frame_minwm
 
-- Page: <https://huggingface.co/pianzhikuang/world_h3_dense_stage1_first_frame_minwm> · revision read: [4803f4ddee](https://huggingface.co/pianzhikuang/world_h3_dense_stage1_first_frame_minwm/blob/4803f4ddeee63ea19de3374b9c038fc25d8e2c7c/README.md)
+- Page: <https://huggingface.co/pianzhikuang/world_h3_dense_stage1_first_frame_minwm> · revision read: [4803f4ddee](https://huggingface.co/pianzhikuang/world_h3_dense_stage1_first_frame_minwm/blob/4803f4ddeee63ea19de3374b9c038fc25d8e2c7c/README.md) · read 2026-11-11
 - Created 2026-10-12, last change 2026-10-12.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -3164,6 +5847,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Variants named: checkpoint-001000 (stage1, dense).
 - Links on the page: <https://github.com/xuhaoran1/World-Model-Factory/tree/d7ab131a8d5237adc6ff579f4eb9b303ded5b65e>.
+
 
 Licence, in the body of the page:
 
@@ -3187,7 +5871,7 @@ Reading notes:
 
 #### pianzhikuang/world_h3_dense_stage_2_minwm
 
-- Page: <https://huggingface.co/pianzhikuang/world_h3_dense_stage_2_minwm> · revision read: [4e5e85f52b](https://huggingface.co/pianzhikuang/world_h3_dense_stage_2_minwm/blob/4e5e85f52b368151c8547008b3447d6d97ee8951/README.md)
+- Page: <https://huggingface.co/pianzhikuang/world_h3_dense_stage_2_minwm> · revision read: [4e5e85f52b](https://huggingface.co/pianzhikuang/world_h3_dense_stage_2_minwm/blob/4e5e85f52b368151c8547008b3447d6d97ee8951/README.md) · read 2026-11-11
 - Created 2026-10-21, last change 2026-10-21.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE.
 - `base_model` field: pianzhikuang/world_h3_dense_stage1_first_frame_minwm.
@@ -3195,6 +5879,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Variants named: checkpoint-001000 (stage2_ode, dense).
 - Links on the page: <https://github.com/xuhaoran1/World-Model-Factory/tree/d7ab131a8d5237adc6ff579f4eb9b303ded5b65e>.
+
 
 Memory and hardware:
 
@@ -3233,15 +5918,15 @@ Reading notes:
 
 Link to MiniMax H3:
 
-> "In SolarWM, we implement this by freezing the H3 backbone and its trained Stage1 LoRA, then training a new Memory LoRA with teacher forcing." (SolarX-Team · SolarWM-H3 Memory, read 2026-11-11)
+> "In SolarWM, we implement this by freezing the H3 backbone and its trained Stage1 LoRA, then training a new Memory LoRA with teacher forcing." (SolarX-Team · SolarWM-H3 Memory, read 2026-12-06)
 
 Stages 0.5 / 1 / 2:
 
-> "SolarWM’s Stage0.5, Stage1, and Stage2 follow this pipeline." (SolarX-Team · SolarWM-H3 Memory, read 2026-11-11)
+> "SolarWM’s Stage0.5, Stage1, and Stage2 follow this pipeline." (SolarX-Team · SolarWM-H3 Memory, read 2026-12-06)
 
 Inference: Stage1 LoRA replaced by Stage2:
 
-> "At inference, we replace the Stage1 LoRA with the trained Stage2 LoRA and keep the Memory LoRA unchanged." (SolarX-Team · SolarWM-H3 Memory, read 2026-11-11)
+> "At inference, we replace the Stage1 LoRA with the trained Stage2 LoRA and keep the Memory LoRA unchanged." (SolarX-Team · SolarWM-H3 Memory, read 2026-12-06)
 
 #### GitHub · Junchao-cs/SolarWM
 
@@ -3250,11 +5935,11 @@ Inference: Stage1 LoRA replaced by Stage2:
 
 Third party calls the StreamRender decoder NVIDIA's:
 
-> "It supports both the official MiniMax-H3 VAE and NVIDIA’s distilled StreamRender-H3 decoder" (GitHub · Junchao-cs/SolarWM, read 2026-11-11)
+> "It supports both the official MiniMax-H3 VAE and NVIDIA’s distilled StreamRender-H3 decoder" (GitHub · Junchao-cs/SolarWM, read 2026-12-06)
 
 Release note:
 
-> "We release **SolarWM-H3 Memory**" (GitHub · Junchao-cs/SolarWM, read 2026-11-11)
+> "We release **SolarWM-H3 Memory**" (GitHub · Junchao-cs/SolarWM, read 2026-12-06)
 
 #### GitHub · SolarWM, MiniMax-H3 backend doc
 
@@ -3262,7 +5947,7 @@ Release note:
 
 Stage names in the H3 backend doc:
 
-> "MiniMax-H3 supports Stage0.5 FM, Stage1 TF-AnyFlow, and Stage2 SGF." (GitHub · SolarWM, MiniMax-H3 backend doc, read 2026-11-11)
+> "MiniMax-H3 supports Stage0.5 FM, Stage1 TF-AnyFlow, and Stage2 SGF." (GitHub · SolarWM, MiniMax-H3 backend doc, read 2026-12-06)
 
 #### arXiv 2609.02886 · SolarWM: Open Data and Scalable Training for Long-Horizon Video World Models
 
@@ -3271,11 +5956,11 @@ Stage names in the H3 backend doc:
 
 Abstract: three-stage recipe:
 
-> "A unified three-stage recipe combines bidirectional adaptation, teacher-forced autoregressive initialization, and distribution matching distillation." (arXiv 2609.02886 · SolarWM: Open Data and Scalable Training for Long-Horizon Video World Models, read 2026-11-11)
+> "A unified three-stage recipe combines bidirectional adaptation, teacher-forced autoregressive initialization, and distribution matching distillation." (arXiv 2609.02886 · SolarWM: Open Data and Scalable Training for Long-Horizon Video World Models, read 2026-12-06)
 
 Submission date:
 
-> "Submitted on 2 Sep 2026" (arXiv 2609.02886 · SolarWM: Open Data and Scalable Training for Long-Horizon Video World Models, read 2026-11-11)
+> "Submitted on 2 Sep 2026" (arXiv 2609.02886 · SolarWM: Open Data and Scalable Training for Long-Horizon Video World Models, read 2026-12-06)
 
 
 ### H3-World
@@ -3285,7 +5970,7 @@ Submission date:
 
 #### DANNY621/H3-World
 
-- Page: <https://huggingface.co/DANNY621/H3-World> · revision read: [cb1a1fe209](https://huggingface.co/DANNY621/H3-World/blob/cb1a1fe209415bd3c744a74b1058bb8bfd507268/README.md)
+- Page: <https://huggingface.co/DANNY621/H3-World> · revision read: [cb1a1fe209](https://huggingface.co/DANNY621/H3-World/blob/cb1a1fe209415bd3c744a74b1058bb8bfd507268/README.md) · read 2026-11-11
 - Created 2026-08-31, last change 2026-09-11.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -3293,6 +5978,7 @@ Submission date:
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Variants named: step-10000.safetensors (rank-32 LoRA).
 - Links on the page: <https://github.com/Danzer1xxxxChan/H3-World>, <https://arxiv.org/abs/2609.01560>.
+
 
 Licence, in the body of the page:
 
@@ -3314,6 +6000,7 @@ Reading notes:
 - Card self-describes as: the first interactive world model built on MiniMax-H3.
 - Card says source code is Apache-2.0 separately, and the checkpoint is under the MiniMax H3 Community License Agreement.
 - GitHub link owner (Danzer1xxxxChan) differs from the Hugging Face owner (DANNY621).
+- On 6 December 2026 the Hugging Face API answers HTTP 401 for this repository: it is private or deleted. The quotes above come from the revision read on 11 November 2026 and can no longer be checked.
 
 #### arXiv 2609.01560 · H3-World: Turning Language Understanding into World Control
 
@@ -3322,11 +6009,11 @@ Reading notes:
 
 Link to MiniMax H3:
 
-> "We present H3-World, an efficient framework that turns the 33B MiniMax-H3 video generator into an interactive world model." (arXiv 2609.01560 · H3-World: Turning Language Understanding into World Control, read 2026-11-11)
+> "We present H3-World, an efficient framework that turns the 33B MiniMax-H3 video generator into an interactive world model." (arXiv 2609.01560 · H3-World: Turning Language Understanding into World Control, read 2026-12-06)
 
 Submission date:
 
-> "Submitted on 1 Sep 2026" (arXiv 2609.01560 · H3-World: Turning Language Understanding into World Control, read 2026-11-11)
+> "Submitted on 1 Sep 2026" (arXiv 2609.01560 · H3-World: Turning Language Understanding into World Control, read 2026-12-06)
 
 #### arXiv 2609.01560v1 · full text
 
@@ -3334,7 +6021,7 @@ Submission date:
 
 Affiliations (arXiv HTML v1):
 
-> "Tencent 2 National University of Singapore 3 The Hong Kong Polytechnic University" (arXiv 2609.01560v1 · full text, read 2026-11-11)
+> "Tencent 2 National University of Singapore 3 The Hong Kong Polytechnic University" (arXiv 2609.01560v1 · full text, read 2026-12-06)
 
 
 ### Code World Model
@@ -3345,13 +6032,14 @@ Affiliations (arXiv HTML v1):
 
 #### NTU-yiwen/awm-minimax-h3-new1344-lora-checkpoints
 
-- Page: <https://huggingface.co/NTU-yiwen/awm-minimax-h3-new1344-lora-checkpoints> · revision read: [11896c6e79](https://huggingface.co/NTU-yiwen/awm-minimax-h3-new1344-lora-checkpoints/blob/11896c6e79a3e2ac5504682aa0ac04a518bbe7ca/README.md)
+- Page: <https://huggingface.co/NTU-yiwen/awm-minimax-h3-new1344-lora-checkpoints> · revision read: [11896c6e79](https://huggingface.co/NTU-yiwen/awm-minimax-h3-new1344-lora-checkpoints/blob/11896c6e79a3e2ac5504682aa0ac04a518bbe7ca/README.md) · read 2026-11-11
 - Created 2026-08-21, last change 2026-08-27.
 - Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: empty.
 - Weight files: 5, 11.93 GB in total. Largest: `q4_system_chat/dynamic_continuation_2e5_to_1e6/minimax-h3-new1344-q4-system-chat-dynamic-human-nodes-continuation-strict-step960-2ep-warmup100-cosine2e5to1e6-fa2-a100i-restart-v1-step00002160.safetensors` 2.39 GB; `q4_system_chat/dynamic_continuation_7e6_to_1e6/minimax-h3-new1344-q4-system-chat-dynamic-human-nodes-continuation-strict-2ep-warmup50-cosine7e6to1e6-fa3-v1.safetensors` 2.39 GB; `q4_system_chat/dynamic_fresh_1ep_2e5_to_1e6/minimax-h3-new1344-q4-system-chat-dynamic-human-nodes-fresh-official-1ep-warmup50-cosine2e5to1e6-fa3-v1-step00000960.safetensors` 2.39 GB; `q4_system_chat/rigid_3ep_1e5_to_1e6/minimax-h3-new1344-q4-system-chat-fresh-official-3ep-warmup100-cosine1e5to1e6-fa3-v1.safetensors` 2.39 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 4983.
 - Variants named: dynamic_continuation_2e5_to_1e6 (step 2160); dynamic_continuation_7e6_to_1e6; dynamic_fresh_1ep_2e5_to_1e6 (step 960); rigid_3ep_1e5_to_1e6; rigid_3ep_2e5_to_1e6.
+
 
 Relation, needs at runtime · MiniMax-H3 Ref2VA base model (not included):
 
@@ -3372,11 +6060,11 @@ Reading notes:
 
 Link to MiniMax H3:
 
-> "After fine-tuning on paired gameplay data, MiniMax-H3 follows proxy-based spatiotemporal specifications from simple interactive worlds built by the coding agent while preserving rich visual details and dynamics." (arXiv 2608.25927 · Code World Model: Coding Agent as World Brain, read 2026-11-11)
+> "After fine-tuning on paired gameplay data, MiniMax-H3 follows proxy-based spatiotemporal specifications from simple interactive worlds built by the coding agent while preserving rich visual details and dynamics." (arXiv 2608.25927 · Code World Model: Coding Agent as World Brain, read 2026-12-06)
 
 Submission date:
 
-> "Submitted on 26 Aug 2026" (arXiv 2608.25927 · Code World Model: Coding Agent as World Brain, read 2026-11-11)
+> "Submitted on 26 Aug 2026" (arXiv 2608.25927 · Code World Model: Coding Agent as World Brain, read 2026-12-06)
 
 #### GitHub · buaacyw/code-world-model
 
@@ -3385,7 +6073,7 @@ Submission date:
 
 GitHub README links the HF LoRA:
 
-> "[CWM LoRA](https://huggingface.co/NTU-yiwen/awm-minimax-h3-new1344-lora-checkpoints)" (GitHub · buaacyw/code-world-model, read 2026-11-11)
+> "[CWM LoRA](https://huggingface.co/NTU-yiwen/awm-minimax-h3-new1344-lora-checkpoints)" (GitHub · buaacyw/code-world-model, read 2026-12-06)
 
 #### Code World Model project page
 
@@ -3393,11 +6081,11 @@ GitHub README links the HF LoRA:
 
 Affiliation 1:
 
-> "AGI Lab, Westlake University" (Code World Model project page, read 2026-11-11)
+> "AGI Lab, Westlake University" (Code World Model project page, read 2026-12-06)
 
 Affiliation 2:
 
-> "Nanyang Technological University" (Code World Model project page, read 2026-11-11)
+> "Nanyang Technological University" (Code World Model project page, read 2026-12-06)
 
 
 ### XGEN-JING
@@ -3407,7 +6095,7 @@ Affiliation 2:
 
 #### XGENlabs/XGEN-JING
 
-- Page: <https://huggingface.co/XGENlabs/XGEN-JING> · revision read: [b7747f6b6f](https://huggingface.co/XGENlabs/XGEN-JING/blob/b7747f6b6fe6336ebf2230bb7412b35c43c47978/README.md)
+- Page: <https://huggingface.co/XGENlabs/XGEN-JING> · revision read: [b7747f6b6f](https://huggingface.co/XGENlabs/XGEN-JING/blob/b7747f6b6fe6336ebf2230bb7412b35c43c47978/README.md) · read 2026-11-11
 - Created 2026-09-16, last change 2026-10-29.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE.apache-2.0, NOTICE, jing_flash_v1/LICENSE, jing_flash_v1/LICENSE.apache-2.0, jing_flash_v1/NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -3415,6 +6103,7 @@ Affiliation 2:
 - Access: open. Downloads counted by Hugging Face on the read date: 3417.
 - Variants named: JING-Flash-v1 (four-step bidirectional); causal model (announced, not released).
 - Links on the page: <https://github.com/XGEN-Labs/XGEN-JING>, <https://arxiv.org/abs/2610.19726>, <https://xgenlabs.ai/research.html>.
+
 
 Memory and hardware:
 
@@ -3457,7 +6146,7 @@ Reading notes:
 
 #### AlayaLab/AnyGameRenderer
 
-- Page: <https://huggingface.co/AlayaLab/AnyGameRenderer> · revision read: [a2590ac764](https://huggingface.co/AlayaLab/AnyGameRenderer/blob/a2590ac7644d8c1ef4c13f8876edfbd15e7faf77/README.md)
+- Page: <https://huggingface.co/AlayaLab/AnyGameRenderer> · revision read: [a2590ac764](https://huggingface.co/AlayaLab/AnyGameRenderer/blob/a2590ac7644d8c1ef4c13f8876edfbd15e7faf77/README.md) · read 2026-11-11
 - Created 2026-10-22, last change 2026-10-25.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -3465,6 +6154,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 647.
 - Variants named: anygamerenderer_lora.safetensors (2.4 GB, rank 128, alpha 128).
 - Links on the page: <https://arxiv.org/pdf/2610.31466>, <https://alaya-lab.github.io/AnyGameRenderer/>, <https://github.com/AlayaLab/AnyGameRenderer>.
+
 
 Memory and hardware:
 
@@ -3497,13 +6187,14 @@ Reading notes:
 
 #### lee238/MVWM-weights
 
-- Page: <https://huggingface.co/lee238/MVWM-weights> · revision read: [a5d729b2f8](https://huggingface.co/lee238/MVWM-weights/blob/a5d729b2f86e45c654f80bac933f3d4aa7c7e13d/README.md)
+- Page: <https://huggingface.co/lee238/MVWM-weights> · revision read: [a5d729b2f8](https://huggingface.co/lee238/MVWM-weights/blob/a5d729b2f86e45c654f80bac933f3d4aa7c7e13d/README.md) · read 2026-11-11
 - Created 2026-10-12, last change 2026-10-12.
 - Licence fields: `license: other`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
 - Weight files: 54, 47.35 GB in total. Largest: `ckpt_gather_s14/step-200.safetensors` 1.52 GB; `ckpt_gather_s14/step-400.safetensors` 1.52 GB; `ckpt_gather_s14/step-600.safetensors` 1.52 GB; `ckpt_cwm_v3c/step-200.safetensors` 1.24 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Variants named: ckpt_gather_s11 (recommended 1200, also 800); ckpt_gather_s12 (1200); ckpt_gather_s14 (400, also 600); ckpt_v1_kf3_cont (1250, also 1812); ckpt_v1_kf3; ckpt_v2_ha and ckpt_v2b_ha (1812 for v2b); ckpt_v3b and ckpt_v3b_shared (750 / 1002); ckpt_cwm_v3c and ckpt_cwm_v3c_eval (300); ckpt_v0 and ckpt_v0_dlc.
+
 
 Relation, built on · MiniMaxAI/MiniMax-H3 (Ref2VA variant):
 
@@ -3519,6 +6210,176 @@ Reading notes:
 - Card has a short Chinese description line and a hf download example for one run.
 
 
+### H3 Seamless Chain
+
+- Not in the starting tree.
+- Status: verified.
+
+#### joeygambino/MiniMax-H3-Multishot-Workflow
+
+- Page: <https://huggingface.co/joeygambino/MiniMax-H3-Multishot-Workflow> · revision read: [0a7c4f2ea1](https://huggingface.co/joeygambino/MiniMax-H3-Multishot-Workflow/blob/0a7c4f2ea1e5354f0ac713543aa7f498c01d4e1c/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-04, last change 2026-08-27.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: nodes/ComfyUI-H3-Multishot/LICENSE, nodes/ComfyUI-H3-Multishot/writer_pack/ComfyUI_JoyAI_Echo_GGUF_Nodes/NOTICE_RIFT_MODIFICATIONS.md, nodes/ComfyUI_JoyAI_Echo_GGUF_Nodes/NOTICE_RIFT_MODIFICATIONS.md.
+- `base_model` field: empty.
+- Weight files: none listed by the API.
+- Access: open. Downloads counted by Hugging Face on the read date: 265.
+- Variants named: ComfyUI-H3-Multishot v2.7.0: node pack; H3_Seamless_Chain_v2.json: full workflow with prompt writer and optional optimization lanes; H3_Seamless_Chain_CORE.json: core workflow without third-party dependencies; H3_Keyframes.json: single-clip keyframe anchors; H3_Extend_Take: continuous speech workflow introduced in v2.6.0; H3_Multishot_AIO and H3_Multishot_MEMORY: retired workflows.
+- Links on the page: <https://github.com/jlucasmcrell/ComfyUI-H3-Multishot>, <https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context>, <https://github.com/ClownsharkBatwing/RES4LYF>, <https://github.com/pythongosssss/ComfyUI-Custom-Scripts>, <https://github.com/city96/ComfyUI-GGUF>.
+
+- Speed, as the page states it: The card reports roughly 2-second full-resolution draft decoding with the 9 MB TAE, versus about one minute per shot with the real VAE. It reports 14–29% time savings for some caches, with visible distortion of people; hardware and full benchmark conditions are not given for these claims.
+- Settings, as the page gives them: ComfyUI >=0.30.0; 736x1280, 192 frames, 24 fps, 14 steps, euler/beta57 (RES4LYF) or stock beta in CORE; BasicGuider CFG 1.0. Full defaults: context_pin, curve-Q5_1 ref2va, chain_gain_control=flatten, master_normalize=luma+contrast, pin_renorm on, memory_frames=0, boosters off. context_pin needs ComfyUI-H3-Motion-Context; GGUF needs ComfyUI-GGUF and the architecture patch. Extend Take is also described as shipping at 1280x736 for 30 seconds.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); audio reference.
+- Examples and workflows: <https://huggingface.co/joeygambino/MiniMax-H3-Multishot-Workflow/resolve/main/workflows/H3_Seamless_Chain_v2.json>, <https://huggingface.co/joeygambino/MiniMax-H3-Multishot-Workflow/resolve/main/workflows/H3_Seamless_Chain_CORE.json>, <https://huggingface.co/joeygambino/MiniMax-H3-Multishot-Workflow/resolve/main/workflows/H3_Keyframes.json>, <https://civitai.com/models/2833322>.
+
+Memory and hardware:
+
+> "These defaults target a 16-24 GB card at the best speed/quality mix." (joeygambino/MiniMax-H3-Multishot-Workflow model card, read 2026-12-06)
+
+Sampling steps:
+
+> "| Steps | 14 |" (joeygambino/MiniMax-H3-Multishot-Workflow model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Apache-2.0 for the node pack and workflows in this repository." (joeygambino/MiniMax-H3-Multishot-Workflow model card, read 2026-12-06)
+
+Release status:
+
+> "Released as **v2.7.0** of the ComfyUI-H3-Multishot pack." (joeygambino/MiniMax-H3-Multishot-Workflow model card, read 2026-12-06)
+
+Relation, needs at runtime · Comfy-Org/MiniMax-H3:
+
+> "| Text encoder, video VAE, audio VAE | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3) |" (joeygambino/MiniMax-H3-Multishot-Workflow model card, read 2026-12-06)
+
+Relation, needs at runtime · joeygambino/MiniMax-H3-GGUF:
+
+> "| MiniMax-H3 checkpoint (`ref2va` shipped, `fl2va` also chains), GGUF quants | [joeygambino/MiniMax-H3-GGUF](https://huggingface.co/joeygambino/MiniMax-H3-GGUF) |" (joeygambino/MiniMax-H3-Multishot-Workflow model card, read 2026-12-06)
+
+Reading notes:
+
+- The card contains a long historical changelog, superseded defaults and old unverified-status statements alongside v2.7.0 fixes. Its introductory workflow counts also disagree with the later inventory.
+- The API reports zero weight files. Timing claims are author observations, explicitly not benchmarks.
+
+
+### H3 Long Videos
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Smite79/MiniMax-H3-Longvideos
+
+- Page: <https://huggingface.co/Smite79/MiniMax-H3-Longvideos> · revision read: [a47491bb3e](https://huggingface.co/Smite79/MiniMax-H3-Longvideos/blob/a47491bb3ec842a6a86302d1b7a0b21d5faa9924/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-14, last change 2026-12-06.
+- Licence fields: `license: gpl-3.0`, `license_name: None`. Licence files in the repository: LICENSE.
+- `base_model` field: empty.
+- Weight files: none listed by the API.
+- Access: open. Downloads counted by Hugging Face on the read date: 595.
+- Variants named: H3 Long Videos: story-to-shot generation node; H3 Shot Length: seconds to 17k+5 frames at 24 fps; H3 Overlay: titles and watermarks.
+- Links on the page: <https://github.com/Smite79/MiniMax-H3-LongVideos>.
+
+- Settings, as the page gives them: Defaults: 1.03 MP, 16:9 (1344x768), longest_shot=8 s, seed 0, 8 steps, CFG 1, euler/simple, 24 fps. Requires ComfyUI native H3 support, H3 diffusion model, Qwen3-VL encoder type minimax and video/audio VAEs. Whisper large-v3-turbo downloads on first use; up to six character pictures and a place reference.
+- Tasks: t2va; i2va (first frame); ref2va (omni-reference).
+
+Sampling steps:
+
+> "| `steps`, `cfg`, `sampler_name`, `scheduler` | 8, 1.0, euler, simple |" (Smite79/MiniMax-H3-Longvideos model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "GPL-3.0. See [LICENSE](LICENSE)." (Smite79/MiniMax-H3-Longvideos model card, read 2026-12-06)
+
+Release status:
+
+> "**This node is a constant work in progress! Please check for updates regularly.**" (Smite79/MiniMax-H3-Longvideos model card, read 2026-12-06)
+
+Reading notes:
+
+- API lists no weights. No hardware capacity or generation time is stated. Whisper download failure disables that check while pitch-based checking remains.
+- Specific FL2VA/Ref2VA partition compatibility is not spelled out despite image references and last-frame continuation.
+
+
+### LynnReal Hand
+
+- Not in the starting tree.
+- Status: verified.
+
+#### shaohao011/LynnReal-Hand-Base-1.0
+
+- Page: <https://huggingface.co/shaohao011/LynnReal-Hand-Base-1.0> · revision read: [a0cedb7323](https://huggingface.co/shaohao011/LynnReal-Hand-Base-1.0/blob/a0cedb7323878353e31bb012bfb97147098e4bc4/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-15, last change 2026-11-29.
+- Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 32, 117.95 GB in total. Largest: `vae/diffusion_pytorch_model-00001-of-00003.safetensors` 5.06 GB; `vae/diffusion_pytorch_model-00002-of-00003.safetensors` 4.96 GB; `text_encoder/model-00001-of-00014.safetensors` 4.93 GB; `text_encoder/model-00004-of-00014.safetensors` 4.88 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1013.
+- Variants named: sampling-specialized transformer: full-sequence hand/camera model; transformer/adaln.safetensors: schedule-specific modulation tables; native H3 VAE and Qwen image/text encoder: included official conditioning components.
+- Links on the page: <https://arxiv.org/pdf/2611.21479>, <https://github.com/LynnReal-AI/LynnReal>, <https://github.com/LynnReal-AI/LynnReal/blob/main/docs/inference.md>, <https://github.com/LynnReal-AI/LynnReal/blob/main/docs/installation.md>, <https://github.com/LynnReal-AI/LynnReal/blob/main/docs/data.md>.
+
+- Settings, as the page gives them: Keep packaged 30 sampling points and shift 3; changing schedule needs new AdaLN export. Default 1344×768; 124,158,243,260 frames with input frame rate preserved; align first image, hand video and camera field of view/time.
+- Tasks: i2va (first frame); other.
+
+Memory and hardware:
+
+> "Base execution requires a CUDA Hopper GPU with FlashAttention-3; the reference setup uses one H200." (shaohao011/LynnReal-Hand-Base-1.0 model card, read 2026-12-06)
+
+Sampling steps:
+
+> "The packaged schedule uses 30 sampling points and shift 3." (shaohao011/LynnReal-Hand-Base-1.0 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "This model is distributed under the [MiniMax H3 Community License Agreement](LICENSE)." (shaohao011/LynnReal-Hand-Base-1.0 model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3:
+
+> "The VAE and Qwen conditioning components are provided from the official MiniMax H3 release." (shaohao011/LynnReal-Hand-Base-1.0 model card, read 2026-12-06)
+
+Reading notes:
+
+- No generation-time or peak-memory figure. HandBench scores are report claims, not independently tested here. Audio generation is not explicitly documented. Different publisher/task from the existing LynnReal-Omni family; no card evidence equating the two lines.
+
+
+### ViewNeXt
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Journey9ni/ViewNeXt
+
+- Page: <https://huggingface.co/Journey9ni/ViewNeXt> · revision read: [69d1526038](https://huggingface.co/Journey9ni/ViewNeXt/blob/69d1526038127d394c117e144a4e578c9c10754f/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-12-03, last change 2026-12-04.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: LICENSE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
+- Weight files: 2, 5.53 GB in total. Largest: `viewnext-6step.safetensors` 3.96 GB; `viewnext.safetensors` 1.57 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: viewnext.safetensors: paper model, 50 steps; also used at 6 steps for fast image mode; viewnext-6step.safetensors: PDMD-distilled adapter for fast video mode.
+- Links on the page: <https://arxiv.org/abs/2612.06207>, <https://phai-lab.github.io/ViewNext/>, <https://github.com/phai-lab/ViewNext>, <https://jzh15.github.io/>, <https://neutrinoliu.github.io/>, <https://nuochen1203.github.io/>, <https://haohww.github.io/>, <https://qurini.github.io/>.
+
+- Settings, as the page gives them: Paper model 50 steps; fast image mode uses original adapter with --steps 6; fast video uses viewnext-6step with --steps 6. Requires separate H3 FL2VA transformer/VAE and Ref2VA text encoder/processor, plus scene.json and caption file.
+- Tasks: image; other.
+- Examples and workflows: <https://huggingface.co/spaces/Journey9ni/ViewNeXt>.
+
+Sampling steps:
+
+> "in image mode use `viewnext.safetensors` with `--steps 6`; in video mode use
+`viewnext-6step.safetensors` with `--steps 6`." (Journey9ni/ViewNeXt model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The adapters are released under the Apache License 2.0." (Journey9ni/ViewNeXt model card, read 2026-12-06)
+
+Relation, needs at runtime · MiniMax-H3:
+
+> "Both are adapters for MiniMax-H3, which is not included and is downloaded separately." (Journey9ni/ViewNeXt model card, read 2026-12-06)
+
+Relation, distilled from · viewnext.safetensors:
+
+> "Distilled from it with PDMD, for fast video mode." (Journey9ni/ViewNeXt model card, read 2026-12-06)
+
+Reading notes:
+
+- Card gives no VRAM or elapsed generation times. Posed-image novel-view synthesis is more specific than generic image-to-video.
+
+
 ## Editing: people, regeneration, propagation
 
 
@@ -3529,7 +6390,7 @@ Reading notes:
 
 #### Viggle/Viggle-Animate
 
-- Page: <https://huggingface.co/Viggle/Viggle-Animate> · revision read: [e3ea3d0119](https://huggingface.co/Viggle/Viggle-Animate/blob/e3ea3d0119caaebb1e7cf2e1911c62079fcb0bb6/README.md)
+- Page: <https://huggingface.co/Viggle/Viggle-Animate> · revision read: [e3ea3d0119](https://huggingface.co/Viggle/Viggle-Animate/blob/e3ea3d0119caaebb1e7cf2e1911c62079fcb0bb6/README.md) · read 2026-11-11
 - Created 2026-08-31, last change 2026-11-05.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE, LICENSE-CODE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -3537,6 +6398,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 8578.
 - Variants named: transformer/ (33.1 B, bf16, full finetune); lora/ (rank 128, 2.5 GB, DMD2-distilled delta).
 - Links on the page: <https://viggle.ai/research/viggle-animate-character-replacement-from-a-repainted-frame>, <https://huggingface.co/spaces/Viggle/viggle-animate>, <https://github.com/Saganaki22/ComfyUI-Viggle-Animate-H3>, <https://viggle.ai/h3>.
+
 
 Memory and hardware:
 
@@ -3581,7 +6443,7 @@ Reading notes:
 
 #### Viggle/Viggle-Remake
 
-- Page: <https://huggingface.co/Viggle/Viggle-Remake> · revision read: [7e5be14370](https://huggingface.co/Viggle/Viggle-Remake/blob/7e5be143702dd53b9154482de673b8519ed2d4d6/README.md)
+- Page: <https://huggingface.co/Viggle/Viggle-Remake> · revision read: [7e5be14370](https://huggingface.co/Viggle/Viggle-Remake/blob/7e5be143702dd53b9154482de673b8519ed2d4d6/README.md) · read 2026-11-11
 - Created 2026-10-22, last change 2026-11-07.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE, LICENSE-CODE, NOTICE, mcp/LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -3589,6 +6451,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 115384.
 - Variants named: lora/swap (rank 256, 2.67 GB); lora/edit (rank 256, 2.67 GB); lora_lowrank/ (rank 128 and 64); comfyui/ LoRAs, int8/ and gguf/ merged transformers.
 - Links on the page: <https://viggle.ai/meme/app/home?ui=v2>.
+
 
 Memory and hardware:
 
@@ -3617,7 +6480,7 @@ Reading notes:
 
 #### Viggle/Meridian
 
-- Page: <https://huggingface.co/Viggle/Meridian> · revision read: [9c57d46fbb](https://huggingface.co/Viggle/Meridian/blob/9c57d46fbb3924cdac553a1005a8597b574b7225/README.md)
+- Page: <https://huggingface.co/Viggle/Meridian> · revision read: [9c57d46fbb](https://huggingface.co/Viggle/Meridian/blob/9c57d46fbb3924cdac553a1005a8597b574b7225/README.md) · read 2026-11-11
 - Created 2026-09-14, last change 2026-09-19.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE, LICENSE-CODE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -3625,6 +6488,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Variants named: teacher_lora/ (re-camera adapter, 2.5 GiB, 50 steps, flow-shift 12); turbo_lora/ (3 forwards, 2.5 GiB, default 4 steps, flow-shift 3); legacy/ (first release, one fused 61.7 GiB transformer, superseded).
 - Links on the page: <https://github.com/facebookresearch/vggt-omega>.
+
 
 Memory and hardware:
 
@@ -3662,6 +6526,77 @@ Reading notes:
 - The Studio is flagged "Early prototype." (a basic demo, no authentication); this applies to the Studio, not to the weights.
 - Meridian is trained on the fl2va partition; card says the ref2va file is the wrong base for ComfyUI.
 
+#### Viggle/Viggle-Image-Swap
+
+- Page: <https://huggingface.co/Viggle/Viggle-Image-Swap> · revision read: [572d4971fd](https://huggingface.co/Viggle/Viggle-Image-Swap/blob/572d4971fd0d11f643232a95c126f9317e13f937/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-10-27, last change 2026-11-03.
+- Licence fields: `license: other`, `license_name: qwen-research`. Licence files in the repository: LICENSE, LICENSE-CODE, NOTICE.
+- `base_model` field: Qwen/Qwen-Image-2.1 (`base_model_relation: adapter`).
+- Weight files: 1, 1.36 GB in total. Largest: `viggle-image-swap-v0.1-lora.safetensors` 1.36 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 10112.
+- Variants named: viggle-image-swap-v0.1-lora.safetensors: the LoRA (rank 256, alpha 256, bf16, diffusers keys); inference/swap.py: command-line inference script with `--turbo` and tone fix.
+
+- Speed, as the page states it: About 2.2 s per image (1344x768 output, one sheet, bf16, B200, models loaded); about 4.1 s with `--turbo`.
+- Settings, as the page gives them: num_inference_steps 6, sigmas [1.0, 0.9375, 0.875, 0.75, 0.5, 0.25], true_cfg_scale 1.0, output 1 MP; shift_terminal=None required; pinned diffusers commit; tone fix on by default.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/Viggle/Viggle-Image-Swap/resolve/main/examples/viggle-image-swap.mp4>.
+
+Memory and hardware:
+
+> "Measured on one B200 with the models loaded, a 1344×768 output and one sheet, bf16: about 2.2 s per image and 46 GB peak;" (Viggle/Viggle-Image-Swap model card, read 2026-12-06)
+
+Sampling steps:
+
+> "It samples in 6 steps without classifier-free guidance, or, with `--turbo`, in 2 steps handed over to" (Viggle/Viggle-Image-Swap model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The adapter is a derivative of Qwen-Image-2.1 and is released under the [Qwen RESEARCH LICENSE AGREEMENT](LICENSE): research and evaluation use only." (Viggle/Viggle-Image-Swap model card, read 2026-12-06)
+
+Relation, built on · Qwen/Qwen-Image-2.1:
+
+> "A LoRA adapter for [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1)." (Viggle/Viggle-Image-Swap model card, read 2026-12-06)
+
+Reading notes:
+
+- The card never mentions MiniMax-H3; the API base_model is Qwen/Qwen-Image-2.1 (adapter). It belongs to the batch only because the publisher already has H3 repositories in the atlas.
+- Output is limited to 1 MP; the card lists known failures (new character keeping the source clothes, pose drift, accessories returning with --turbo).
+- Example source images are third-party footage frames credited on the card.
+
+#### drbaph/Viggle-Animate-ComfyUI
+
+- Page: <https://huggingface.co/drbaph/Viggle-Animate-ComfyUI> · revision read: [cb3907d33a](https://huggingface.co/drbaph/Viggle-Animate-ComfyUI/blob/cb3907d33a0ac57314135f86232fdaf4bdb23105/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-05, last change 2026-09-07.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 6, 139.05 GB in total. Largest: `diffusion_models/minimax_h3_ref2va_viggle_bf16.safetensors` 66.28 GB; `diffusion_models/minimax_h3_ref2va_viggle_int8_convrot.safetensors` 47.03 GB; `diffusion_models/minimax_h3_ref2va_viggle_pruned_int8_convrot.safetensors` 21.03 GB; `loras/viggle_animate_dmd_lora.safetensors` 3.77 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 66297.
+- Variants named: diffusion_models/minimax_h3_ref2va_viggle_pruned_int8_convrot.safetensors: pruned 21 GB checkpoint; diffusion_models/minimax_h3_ref2va_viggle_int8_convrot.safetensors: 47 GB checkpoint; diffusion_models/minimax_h3_ref2va_viggle_bf16.safetensors: 66.3 GB reference; loras/viggle_animate_dmd_lora_r64.safetensors: recommended rank-64 accelerator; loras/viggle_animate_dmd_lora.safetensors: full-rank accelerator; text_cond/fixed_embed_fwd_anyframe.safetensors: frozen conditioning; minimax_h3_video_vae_int8_convrot.safetensors: external low-memory VAE; minimax_h3_video_vae_fp16.safetensors: external FP16 VAE.
+- Links on the page: <https://github.com/Saganaki22/ComfyUI-Viggle-Animate-H3>, <https://github.com/kijai/ComfyUI-KJNodes>, <https://github.com/Saganaki22/ComfyUI-Viggle-Animate-H3/issues>.
+
+- Settings, as the page gives them: ComfyUI-Viggle-Animate-H3 plus KJNodes. Match frame_load_cap to conditioning length (e.g. 124), force_rate 24; tested canvas 0.4–0.98 MP, axes rounded to 32. Card lists euler, er_sde, exp_heun_2_x0, lcm, simple, normal, beta, bong_tangent; 4–8 steps, CFG 1, shift 3.
+- Tasks: video edit.
+- Examples and workflows: <https://huggingface.co/drbaph/Viggle-Animate-ComfyUI/resolve/main/00000_00006.mp4>, <https://huggingface.co/drbaph/Viggle-Animate-ComfyUI/resolve/main/00000_00007.mp4>, <https://huggingface.co/drbaph/Viggle-Animate-ComfyUI/resolve/main/00000_00009.mp4>, <https://huggingface.co/drbaph/Viggle-Animate-ComfyUI/resolve/main/00000_00013.mp4>.
+
+Sampling steps:
+
+> "DMD2-distilled: **4 steps (3 forward passes)**." (drbaph/Viggle-Animate-ComfyUI model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The weights are a Model Derivative of MiniMax H3 — the
+[MiniMax H3 Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3) applies to
+them, including these converted/quantized variants." (drbaph/Viggle-Animate-ComfyUI model card, read 2026-12-06)
+
+Relation, repack of · Viggle/Viggle-Animate:
+
+> "ComfyUI-native conversions of **[Viggle/Viggle-Animate](https://huggingface.co/Viggle/Viggle-Animate)**" (drbaph/Viggle-Animate-ComfyUI model card, read 2026-12-06)
+
+Reading notes:
+
+- Identity may revert toward the driving subject after leaving and re-entering frame, large pose changes or abrupt motion.
+- The card labels pruned weights VRAM-friendly but provides file sizes, not a runtime VRAM capacity or generation time. API base_model is null despite explicit card provenance.
+
 
 ### Alissonerdx LoRAs
 
@@ -3671,54 +6606,45 @@ Reading notes:
 
 #### Alissonerdx/Minimax-H3-ComfyUI
 
-- Page: <https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI> · revision read: [db85bdf94e](https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/blob/db85bdf94ef5ba2467787f1e4704588fce3cabbd/README.md)
-- Created 2026-09-06, last change 2026-11-11.
+- Page: <https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI> · revision read: [5a2770de13](https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/blob/5a2770de134c2f006790dddcb9ecaad3d88836f2/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-09-06, last change 2026-11-16.
 - Licence fields: `license: other`, `license_name: mixed-asset-licenses`. Licence files in the repository: LICENSES.md, LICENSE_CHARACTER_SWAP.md, LICENSE_MINIMAX_H3.txt, LICENSE_MOTION_TRANSFER.md, vae_approx/LICENSE_TAEH3_MIT.txt.
-- `base_model` field: MiniMaxAI/MiniMax-H3.
-- Weight files: 25, 26.05 GB in total. Largest: `loras/solarrenderer/solarrenderer_control_comfy.safetensors` 5.87 GB; `loras/solarrenderer/solarrenderer_4step_comfy.safetensors` 5.87 GB; `loras/solarrenderer/solarrenderer_4step_comfy_fro_dyn99.safetensors` 1.42 GB; `experiments/h3_upscaler_sharpness_2000steps_v0.1_fp32.safetensors` 1.38 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 297842.
-- Variants named: LMS: minimax_h3_lms_v1.0_r64 (sharpness and detail enhancement); Style transfer: minimax_h3_style_transfer_v1.0_r64; VFX edit: minimax_h3_vfx_edit_v1.0_r128 and _r128_ffp (first-frame propagation); Head swap: minimax_h3_head_swap_v1.0_r32; Character swap: preprocessor_map_fro099; v1.1_ref2va_fro (recommended); v1.0_ref2va_r64_gl; Motion transfer: v1.0_ref2va; tara_v1.0_ref2va; ffp_v1.0_ref2va; SolarRenderer converted: control and 4step (fro_dyn99 and full rank); Live wallpaper: v1.0_ref2va_r32 and r64; Latent upscaler: h3_upscaler_lms_v0.1; Workflow: P-H3-Image guide-latent workaround.
-- Links on the page: <https://github.com/alisson-anjos/Henge>, <https://github.com/alisson-anjos/ComfyUI-BFSNodes>, <https://github.com/alisson-anjos/ai-toolkit/tree/tara-h3-v0.1.2/research/tara-h3>, <https://github.com/ostris/ai-toolkit>.
+- `base_model` field: MiniMaxAI/MiniMax-H3, MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 27, 26.29 GB in total. Largest: `loras/solarrenderer/solarrenderer_control_comfy.safetensors` 5.87 GB; `loras/solarrenderer/solarrenderer_4step_comfy.safetensors` 5.87 GB; `loras/solarrenderer/solarrenderer_4step_comfy_fro_dyn99.safetensors` 1.42 GB; `experiments/h3_upscaler_sharpness_2000steps_v0.1_fp32.safetensors` 1.38 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 288624.
+- Variants named: Character Swap v1.1: recommended subject replacement; v1.0: previous rank-64 release; Preprocessor Map: up to three colour-marked subjects from normal maps or DWPose; Image Multiple by Color v0.1: still-image swap; alternative: stronger source lighting retention, weaker swap; Head Swap v1.0: experimental head replacement; Motion Transfer v1.0: aligned guide latents; Motion Transfer TARA v1.0: temporally aligned native reference attention; Motion Transfer FFP v1.0: first-frame edit propagation; SolarRenderer control: ComfyUI-key conversion, full and fro_dyn99 variants; SolarRenderer 4-step: step-distillation conversion, full and fro_dyn99 variants; VFX Edit v1.0: prompt-directed source-video editing; FFP: higher-resolution first-frame propagation; Style Transfer v1.0: picture/text style; LMS / Sharpness v1.0: aligned-source detail restoration; Live Wallpaper R32: facial fidelity; R64: prompt-directed camera; h3_upscaler_lms_v0.1: experimental FP16 latent upscaler; loras/base_loras_ignore/: earlier motion LoRAs without merged training adapter.
+- Links on the page: <https://github.com/alisson-anjos/Henge>, <https://github.com/alisson-anjos/ComfyUI-BFSNodes>, <https://github.com/alisson-anjos/ai-toolkit/tree/tara-h3-v0.1.2/research/tara-h3>, <https://github.com/ostris/ai-toolkit>, <https://github.com/ostris/ComfyUI-AIToolkit-MiniMaxH3>.
+
+- Settings, as the page gives them: Match source aspect ratio; H3 frame count 17n+5. LMS/Style/VFX/Head Swap use MiniMaxH3AddGuide at frame_idx=0. Motion/TARA: turbo plus motion LoRA only, training adapter V2 already merged. TARA node BFSMiniMaxH3NativeTemporal in BFSNodes; default Flash path needs no modified Kitchen extension. P-H3-Image workaround: ref2va + Pika turbo + P-H3-Image + task LoRA, 8 steps, BasicGuider, dimensions multiple of 32, 2048 px long side.
+- Tasks: ref2va (omni-reference); video edit; image.
+- Examples and workflows: <https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/workflows/minimax_h3_character_swap_workflow_v1.1.json>, <https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/workflows/minimax_h3_character_swap_workflow_native_nodes_v1.0.json>, <https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/workflows/minimax_h3_character_swap_workflow_v1.0.json>, <https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/workflows/minimax_h3_character_swap_preprocessor_map_workflow_v1.0.json>, <https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/workflows/minimax_h3_image_character_swap_preprocessor_map_workflow_v1.0.json>, <https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI/resolve/main/workflows/minimax_h3_image_character_swap_multiple_by_color_workflow_v0.1.json>.
 
 Sampling steps:
 
-> "at 8 steps with `BasicGuider`" (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-11-11)
+> "at 8 steps with `BasicGuider`" (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-12-06)
 
 Licence, in the body of the page:
 
-> "Organizations with over US $1,000,000 in annual gross revenue must credit its origin" (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-11-11)
+> "Licenses are specified by asset." (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-12-06)
 
 Release status:
 
-> "These are research models, not finished tools." (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-11-11)
+> "These are research models, not finished tools." (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-12-06)
 
-Relation, built on · MiniMaxAI/MiniMax-H3 (tested mainly on ref2va weights):
+Relation, initialised from · LBH-123-AI/Minimax_h3_latent_Upscaler:
 
-> "ComfyUI and tested mainly with the" (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-11-11)
+> "initialized from the
+[LBH-123-AI/Minimax_h3_latent_Upscaler](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler)" (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-12-06)
 
-Relation, built on · ostris/minimax_h3_training_adapter V2 (frozen during training, merged in motion-transfer files):
+Relation, built on · ostris/minimax_h3_training_adapter:
 
-> "The Motion Transfer LoRAs were trained on top of" (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-11-11)
-
-Relation, initialised from · LBH-123-AI/Minimax_h3_latent_Upscaler (3D checkpoint):
-
-> "sharpness dataset used for the LMS LoRA and initialized from the" (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-11-11)
-
-Relation, repack of · Enderfga/SolarRenderer:
-
-> "control LoRA converted to ComfyUI H3 keys" (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-11-11)
-
-Relation, merged with · VFX Edit FFP (rank 128) and SolarRenderer control:
-
-> "VFX Edit FFP (rank 128) × 1.0 + SolarRenderer control × 0.5, SVD-compressed to 99% of the Frobenius energy (230 MB)" (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-11-11)
+> "The Motion Transfer LoRAs were trained on top of
+[ostris' training adapter V2](https://huggingface.co/ostris/minimax_h3_training_adapter)" (Alissonerdx/Minimax-H3-ComfyUI model card, read 2026-12-06)
 
 Reading notes:
 
-- LoRA families described, by purpose: sharpness/detail (LMS), style transfer, VFX edit (plus first-frame propagation), head swap, character swap (3 releases), motion transfer (guide latents, TARA, FFP), live wallpaper (2), a latent upscaler, and converted SolarRenderer LoRAs. No swap-free 'sharpening' family other than LMS.
-- Mixed licences by asset: "Licenses are specified by asset." Character Swap and Motion Transfer have separate licences; the card says offering the LoRA as a hosted service is not allowed.
-- Publisher is not named in the card; links point to github.com/alisson-anjos.
-- The card says most LoRAs use an aligned source-video guide through MiniMaxH3AddGuide, different from a native reference.
-- TARA technical report is described as "experimental, not peer reviewed".
+- November inventory only lists the repository, with no variant snapshot. Current card marks Image Multiple by Color v0.1 as new; API last_modified 2026-11-16. Cannot date every other addition relative to November 11.
+- Motion adapter merge is explicitly dated 2026-11-02, so it predates the November atlas. TARA report is experimental and not peer reviewed.
 
 #### GitHub · alisson-anjos/Henge
 
@@ -3727,11 +6653,11 @@ Reading notes:
 
 Link to MiniMax H3:
 
-> "An open-source video studio on ComfyUI and MiniMax H3: give it one guide video and a few pictures, and it swaps characters, transfers motion, swaps heads or sharpens the video" (GitHub · alisson-anjos/Henge, read 2026-11-11)
+> "An open-source video studio on ComfyUI and MiniMax H3: give it one guide video and a few pictures, and it swaps characters, transfers motion, swaps heads or sharpens the video" (GitHub · alisson-anjos/Henge, read 2026-12-06)
 
 LoRAs trained by Alisson Anjos:
 
-> "They come from the BFS LoRA collection, all trained by Alisson Anjos ([alissonerdx](https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI))." (GitHub · alisson-anjos/Henge, read 2026-11-11)
+> "They come from the BFS LoRA collection, all trained by Alisson Anjos ([alissonerdx](https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI))." (GitHub · alisson-anjos/Henge, read 2026-12-06)
 
 
 ### akatz-ai Character Swap and Person Remover
@@ -3741,7 +6667,7 @@ LoRAs trained by Alisson Anjos:
 
 #### akatz-ai/MiniMax-H3-Character-Swap-LoRA
 
-- Page: <https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA> · revision read: [96ea3407b2](https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA/blob/96ea3407b230b6f7df71c58c70e31df96bd7e533/README.md)
+- Page: <https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA> · revision read: [96ea3407b2](https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA/blob/96ea3407b230b6f7df71c58c70e31df96bd7e533/README.md) · read 2026-11-11
 - Created 2026-09-25, last change 2026-10-17.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: Comfy-Org/MiniMax-H3 (`base_model_relation: adapter`).
@@ -3749,6 +6675,7 @@ LoRAs trained by Alisson Anjos:
 - Access: open. Downloads counted by Hugging Face on the read date: 144176.
 - Variants named: h3_character_swap_v1.5.safetensors (V1.5, recommended); h3_character_swap_pro4500_1000.safetensors (V1, previous release).
 - Links on the page: <https://github.com/akatz-ai/h3-relay>, <https://huggingface.co/datasets/akatz-ai/H3-Character-Swap-v1>.
+
 
 Sampling steps:
 
@@ -3786,7 +6713,7 @@ Reading notes:
 
 #### akatz-ai/MiniMax-H3-Person-Remover-LoRA
 
-- Page: <https://huggingface.co/akatz-ai/MiniMax-H3-Person-Remover-LoRA> · revision read: [fe136b3dc9](https://huggingface.co/akatz-ai/MiniMax-H3-Person-Remover-LoRA/blob/fe136b3dc93aea993b9f194d48ea9859fdc2de14/README.md)
+- Page: <https://huggingface.co/akatz-ai/MiniMax-H3-Person-Remover-LoRA> · revision read: [fe136b3dc9](https://huggingface.co/akatz-ai/MiniMax-H3-Person-Remover-LoRA/blob/fe136b3dc93aea993b9f194d48ea9859fdc2de14/README.md) · read 2026-11-11
 - Created 2026-10-08, last change 2026-10-17.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE, training/LICENSE-AI-Toolkit.txt.
 - `base_model` field: Comfy-Org/MiniMax-H3 (`base_model_relation: adapter`).
@@ -3794,6 +6721,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 3121.
 - Variants named: H3-Person-Remover-V1.safetensors (V1, 155,110,584 bytes); H3-Person-Removal-Relay-V2.json workflow; Person-Remover-Window-Reroll-V1.json workflow (previous).
 - Links on the page: <https://github.com/akatz-ai/h3-relay>, <https://huggingface.co/datasets/akatz-ai/H3-Person-Remover-v1>.
+
 
 Memory and hardware:
 
@@ -3834,6 +6762,49 @@ Reading notes:
 - Card SHA-256 of the LoRA: b01dc9fe888c2f4e455a8eb3b4878dfd4038ee0e2320a7b186c7935e65c93ba5.
 - Card says the Relay 2.0 workflow was tested on RTX 4090, ComfyUI 0.37.0 minimum schema version.
 
+#### akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA
+
+- Page: <https://huggingface.co/akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA> · revision read: [ddbf0193e2](https://huggingface.co/akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA/blob/ddbf0193e2d7982e7c71ba8a119bfb981ebb4fd5/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-20, last change 2026-11-20.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: Comfy-Org/MiniMax-H3-Image (`base_model_relation: adapter`).
+- Weight files: 1, 0.16 GB in total. Largest: `h3_image_character_swap_v1.safetensors` 0.16 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 41730.
+- Variants named: h3_image_character_swap_v1.safetensors: V1 rank-16 character replacement adapter.
+
+- Settings, as the page gives them: Source Image 1, character sheet Image 2; around 1 MP, source aspect ratio; strength 1, 6 steps, CFG 1, euler/simple, denoise 1, ConditioningZeroOut, prompt enhancer off. H3 Image pruned INT8 ConvRot base, Qwen3-VL NVFP4 AWQ encoder, FP16 image VAE.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA/resolve/main/examples/H3-Image-Character-Swap-V1.json>, <https://github.com/Comfy-Org/workflow_templates/blob/c8e48bdcfc7241d7af588d20d4f924caf9d9d953/templates/image_minimax_h3_image_edit.json>.
+
+Memory and hardware:
+
+> "The workflow uses native nodes and was tested in ComfyUI **0.45.0** on an RTX 4090 with dynamic VRAM." (akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA model card, read 2026-12-06)
+
+Sampling steps:
+
+> "| Steps | 6 |" (akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Use and redistribution are subject to the [MiniMax-H3-Image Community License Agreement](LICENSE), including its territorial restrictions and separate authorization requirements." (akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA model card, read 2026-12-06)
+
+Release status:
+
+> "BF16 and other quantizations are unverified." (akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA model card, read 2026-12-06)
+
+Relation, built on · Comfy-Org/MiniMax-H3-Image:
+
+> "base_model: Comfy-Org/MiniMax-H3-Image
+base_model_relation: adapter" (akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA model card, read 2026-12-06)
+
+Relation, built on · akatz-ai/H3-Character-Swap-v1:
+
+> "The earlier public V1 swap dataset is part of the training history." (akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA model card, read 2026-12-06)
+
+Reading notes:
+
+- Selected still-image examples only; evaluated with INT8 ConvRot. Small/occluded figures, hands, outfit remnants and wrong-person selection are stated limitations. Family shared with existing akatz swap tools; this repository belongs to the image branch.
+
 
 ### Open-H3-Regenerate-2K
 
@@ -3842,7 +6813,7 @@ Reading notes:
 
 #### Efficient-Large-Model/Open-H3-Regenerate-2K
 
-- Page: <https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K> · revision read: [50c09cf1df](https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K/blob/50c09cf1df5f9262b9279868c1c666bd5fe3476b/README.md)
+- Page: <https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K> · revision read: [50c09cf1df](https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K/blob/50c09cf1df5f9262b9279868c1c666bd5fe3476b/README.md) · read 2026-11-11
 - Created 2026-10-26, last change 2026-11-02.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE-Qwen.txt, NOTICE, base_model/LICENSE, latent_upsampler/LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -3850,6 +6821,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 821661.
 - Variants named: lora/open_h3_regenerate_2k_lora.safetensors (merged LoRA, rank 576); lora/sharp_curve_branches.safetensors; latent_upsampler/; vae_fast/fast_h3_vae_noncausal_24l.safetensors; base_model/ (copy of MiniMax-H3 revision 6818f6c); standard_fwd; sol_engine_fwd.
 - Links on the page: <https://nvlabs.github.io/Sana/Open-H3-Regenerate-2K/>, <https://github.com/NVlabs/Sana/tree/sol-engine/models/Open-H3-Regenerate-2K>.
+
 
 Memory and hardware:
 
@@ -3904,7 +6876,7 @@ Reading notes:
 
 #### Efficient-Large-Model/Open-H3-Regenerate-2K-IC
 
-- Page: <https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K-IC> · revision read: [54a7104b20](https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K-IC/blob/54a7104b204fb46486cf85c2f600942118186d57/README.md)
+- Page: <https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K-IC> · revision read: [54a7104b20](https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K-IC/blob/54a7104b204fb46486cf85c2f600942118186d57/README.md) · read 2026-11-11
 - Created 2026-11-09, last change 2026-11-09.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, LICENSE-Qwen.txt, NOTICE, base_model/LICENSE, infer/ref2va_ic/LICENSE-upscaler-node.txt, latent_upsampler/LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -3912,6 +6884,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 11312.
 - Variants named: lora/open_h3_regenerate_2k_ic_lora.safetensors (IC LoRA, rank 384, alpha 384); lora/minimax_h3_hyperflow_8step_v1.0.safetensors; lora/minimax_h3_lms_v1.0_r64.safetensors; latent_upsampler/; vae_fast/ (Fast H3 VAE decoder v2); base_model/ (copy of MiniMax-H3 revision 42ed227); samplers up3 / up4 / hf8.
 - Links on the page: <https://nvlabs.github.io/Sana/Open-H3-Regenerate-2K/#ic>, <https://github.com/NVlabs/Sana/tree/sol-engine/models/Open-H3-Regenerate-2K/IC>.
+
 
 Sampling steps:
 
@@ -3957,7 +6930,7 @@ Reading notes:
 
 #### Efficient-Large-Model/Open-H3-Regenerate-2K-LoRA
 
-- Page: <https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K-LoRA> · revision read: [aa972e8da0](https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K-LoRA/blob/aa972e8da0c94a73918b48df74bb8da5ec1d9e16/README.md)
+- Page: <https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K-LoRA> · revision read: [aa972e8da0](https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K-LoRA/blob/aa972e8da0c94a73918b48df74bb8da5ec1d9e16/README.md) · read 2026-11-11
 - Created 2026-11-02, last change 2026-11-02.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -3965,6 +6938,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 803.
 - Variants named: open_h3_regenerate_2k_refiner_lora.safetensors (rank 384, FP32).
 - Links on the page: <https://nvlabs.github.io/Sana/Open-H3-Regenerate-2K/>, <https://github.com/NVlabs/Sana/tree/sol-engine/models/Open-H3-Regenerate-2K>.
+
 
 Sampling steps:
 
@@ -4000,7 +6974,7 @@ Reading notes:
 
 #### WepeNerd/H3_Ripple
 
-- Page: <https://huggingface.co/WepeNerd/H3_Ripple> · revision read: [101969829e](https://huggingface.co/WepeNerd/H3_Ripple/blob/101969829e55a3510dcd496dfa638bc2de04138a/README.md)
+- Page: <https://huggingface.co/WepeNerd/H3_Ripple> · revision read: [101969829e](https://huggingface.co/WepeNerd/H3_Ripple/blob/101969829e55a3510dcd496dfa638bc2de04138a/README.md) · read 2026-11-11
 - Created 2026-10-30, last change 2026-11-05.
 - Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -4008,6 +6982,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 2801.
 - Variants named: minimax_H3_Ripple-v1.safetensors; H3 Ripple Simple workflow (one anchor, 90 frames); H3 Ripple Local Editor workflow (two anchors, 124 frames).
 - Links on the page: <https://github.com/WepeNerd/ComfyUI-WepeNerd>, <https://wepenerd.github.io/ComfyUI-WepeNerd/>.
+
 
 Sampling steps:
 
@@ -4046,13 +7021,14 @@ Reading notes:
 
 #### NyckM/Background_Replace_Minimax_H3
 
-- Page: <https://huggingface.co/NyckM/Background_Replace_Minimax_H3> · revision read: [48bf4ee1be](https://huggingface.co/NyckM/Background_Replace_Minimax_H3/blob/48bf4ee1bed79c473d04f97a3c018aed86eb47dd/README.md)
+- Page: <https://huggingface.co/NyckM/Background_Replace_Minimax_H3> · revision read: [48bf4ee1be](https://huggingface.co/NyckM/Background_Replace_Minimax_H3/blob/48bf4ee1bed79c473d04f97a3c018aed86eb47dd/README.md) · read 2026-11-11
 - Created 2026-10-21, last change 2026-10-21.
 - Licence fields: `license: other`, `license_name: mixed-source-licenses`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
 - Weight files: 1, 1.91 GB in total. Largest: `Background Replace v3.safetensors` 1.91 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 611.
 - Variants named: Background Replace v3.safetensors.
+
 
 Licence, in the body of the page:
 
@@ -4099,7 +7075,7 @@ Reading notes:
 
 #### Imagineer13/H3-Anti-Burn-LoRA
 
-- Page: <https://huggingface.co/Imagineer13/H3-Anti-Burn-LoRA> · revision read: [b98eb1d3f5](https://huggingface.co/Imagineer13/H3-Anti-Burn-LoRA/blob/b98eb1d3f5574d1b8f57d6b0e720d2f047cfadb3/README.md)
+- Page: <https://huggingface.co/Imagineer13/H3-Anti-Burn-LoRA> · revision read: [b98eb1d3f5](https://huggingface.co/Imagineer13/H3-Anti-Burn-LoRA/blob/b98eb1d3f5574d1b8f57d6b0e720d2f047cfadb3/README.md) · read 2026-11-11
 - Created 2026-10-14, last change 2026-10-14.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -4107,6 +7083,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 9934.
 - Variants named: h3_antiburn_universal_v1.safetensors.
 - Links on the page: <https://github.com/TryingSomeStuff13/ai-toolkit/tree/h3-antiburn/extensions_built_in/diffusion_models/minimax_h3/antiburn>.
+
 
 Memory and hardware:
 
@@ -4139,6 +7116,309 @@ Reading notes:
 - Card says merging it into an 8-bit checkpoint weakens it
 
 
+### MTVEdit-H3
+
+- Not in the starting tree.
+- Status: verified.
+
+#### lovartai/MTVEdit-H3
+
+- Page: <https://huggingface.co/lovartai/MTVEdit-H3> · revision read: [3fc2b92dd8](https://huggingface.co/lovartai/MTVEdit-H3/blob/3fc2b92dd8b659a5bd5de6fa414caa9e049698ca/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-20, last change 2026-11-24.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
+- Weight files: 1, 0.45 GB in total. Largest: `mtvedit_h3_ref2va_v1.0.safetensors` 0.45 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 623.
+- Variants named: mtvedit_h3_ref2va_v1.0.safetensors: default multi-round editing adapter..
+- Links on the page: <https://huggingface.co/lovartai/MTVEdit-H3>.
+
+- Settings, as the page gives them: Diffusers with MiniMax-H3 LoRA support; Ref2VA BF16, adapter strength 1.0. Evaluation uses 20-step Euler and direct latent transfer, no few-step adapter. Optional Pika-H3-Flex six-step adapter at 1.0 alongside MTVEdit 1.0, using Pika scheduler/settings.
+- Tasks: ref2va (omni-reference); video edit.
+- Examples and workflows: <https://huggingface.co/lovartai/MTVEdit-H3/resolve/main/assets/promo/demo.mp4>, <https://huggingface.co/lovartai/MTVEdit-H3/resolve/main/assets/sample000002_source.mp4>, <https://huggingface.co/lovartai/MTVEdit-H3/resolve/main/assets/sample000002_h3_round01.mp4>, <https://huggingface.co/lovartai/MTVEdit-H3/resolve/main/assets/sample000002_h3_round02.mp4>, <https://huggingface.co/lovartai/MTVEdit-H3/resolve/main/assets/sample000002_h3_round03.mp4>, <https://huggingface.co/lovartai/MTVEdit-H3/resolve/main/assets/sample000002_h3_round04.mp4>.
+
+Sampling steps:
+
+> "20-step Euler sampling" (lovartai/MTVEdit-H3 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "These adapters are Model Derivatives of MiniMax H3 and are distributed under the [**MiniMax H3 Community License Agreement**](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/LICENSE)." (lovartai/MTVEdit-H3 model card, read 2026-12-06)
+
+Release status:
+
+> "currently validated only for instruction-based editing." (lovartai/MTVEdit-H3 model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3:
+
+> "MTVEdit-H3 provides a **LoRA adapter for multi-round video editing with MiniMax-H3**." (lovartai/MTVEdit-H3 model card, read 2026-12-06)
+
+Relation, other · lovartai/H3-VAE-MT:
+
+> "We recommend pairing MTVEdit-H3 with [H3-MT-VAE](https://huggingface.co/lovartai/H3-VAE-MT) to mitigate this additional loss." (lovartai/MTVEdit-H3 model card, read 2026-12-06)
+
+Reading notes:
+
+- No hardware, memory requirement or generation-time benchmark. Paper link is marked Coming Soon and points back to the model page. Reference-based editing has not been systematically evaluated.
+
+
+### People and Vehicle Removal
+
+- Not in the starting tree.
+- Status: verified.
+
+#### jialidddh/MiniMax-H3-People-Vehicle-Removal-LoRA
+
+- Page: <https://huggingface.co/jialidddh/MiniMax-H3-People-Vehicle-Removal-LoRA> · revision read: [f3dca50d12](https://huggingface.co/jialidddh/MiniMax-H3-People-Vehicle-Removal-LoRA/blob/f3dca50d1228e593dab6d81c4d584c25c3ed8ece/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-15, last change 2026-11-15.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
+- Weight files: 1, 0.13 GB in total. Largest: `MiniMax-H3-People-Vehicle-Removal-Ref2VA-v1-step1000.safetensors` 0.13 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 389.
+- Variants named: MiniMax-H3-People-Vehicle-Removal-Ref2VA-v1-step1000.safetensors: v1, BF16, rank 32, 125 MiB..
+- Links on the page: <https://github.com/modelscope/DiffSynth-Studio/tree/main/examples/minimax_h3>, <https://github.com/VariantConst/PanoWan>.
+
+- Settings, as the page gives them: DiffSynth-Studio, BF16 Ref2VA, strength 1.0, CFG 1, 50 steps, 107 frames at 24 fps; video/audio shift 12/3, conditioning noise 0.999/1.0, audio off. Panorama 960×480/reference short edge 960; perspective 832×480/reference short edge 768. References sent to Qwen and VAE in temporal order: 0/35/106 panorama, 0/53/106 perspective.
+- Tasks: ref2va (omni-reference); video edit.
+- Examples and workflows: <https://huggingface.co/jialidddh/MiniMax-H3-People-Vehicle-Removal-LoRA/resolve/main/media/pv_street_03_seed123.mp4>, <https://huggingface.co/jialidddh/MiniMax-H3-People-Vehicle-Removal-LoRA/resolve/main/media/pano_street_05_seed42.mp4>.
+
+Sampling steps:
+
+> "| Inference CFG / sampling steps | **1.0 / 50** |" (jialidddh/MiniMax-H3-People-Vehicle-Removal-LoRA model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The weights are distributed under the [MiniMax H3 Community License](LICENSE); attribution and modification notices are provided in [NOTICE](NOTICE)." (jialidddh/MiniMax-H3-People-Vehicle-Removal-LoRA model card, read 2026-12-06)
+
+Relation, built on · MiniMax-H3 Ref2VA:
+
+> "A **MiniMax-H3 Ref2VA LoRA for removing people and vehicles from perspective and 360° panoramic scenes**." (jialidddh/MiniMax-H3-People-Vehicle-Removal-LoRA model card, read 2026-12-06)
+
+Reading notes:
+
+- No hardware, VRAM or timing measurements. Results cover five panorama and five perspective scenes with two seeds; inputs are three sparse images, not the full source video.
+- Front matter includes access-request fields while API gated is false.
+
+
+### UntMods FaceSwap
+
+- Not in the starting tree.
+- Status: verified.
+
+#### UntMods/FaceSwap_MiniMaxH3_REF2VA
+
+- Page: <https://huggingface.co/UntMods/FaceSwap_MiniMaxH3_REF2VA> · revision read: [b2a5823ca6](https://huggingface.co/UntMods/FaceSwap_MiniMaxH3_REF2VA/blob/b2a5823ca64bc78d91725fbfcc576095bfceb764/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-15, last change 2026-09-20.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 1, 0.07 GB in total. Largest: `SS_FaceSwap_MiniMax_H3_REF2VA.safetensors` 0.07 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+
+- Settings, as the page gives them: Trigger Faceswap, strength 1; input video must respect the MH3 format. Shared CRT-Nodes workflow mentioned but no URL supplied; no sampling steps or resolution.
+- Tasks: ref2va (omni-reference); video edit.
+- Examples and workflows: <https://huggingface.co/UntMods/FaceSwap_MiniMaxH3_REF2VA/resolve/main/videos/Faceswap_00120.mp4>, <https://huggingface.co/UntMods/FaceSwap_MiniMaxH3_REF2VA/resolve/main/videos/Faceswap_00114.mp4>, <https://huggingface.co/UntMods/FaceSwap_MiniMaxH3_REF2VA/resolve/main/videos/Faceswap_00058.mp4>, <https://huggingface.co/UntMods/FaceSwap_MiniMaxH3_REF2VA/resolve/main/videos/Faceswap_00109.mp4>, <https://huggingface.co/UntMods/FaceSwap_MiniMaxH3_REF2VA/resolve/main/videos/Faceswap_00107.mp4>, <https://huggingface.co/UntMods/FaceSwap_MiniMaxH3_REF2VA/resolve/main/videos/Faceswap_00039.mp4>.
+
+Sampling steps:
+
+> "Uses at strenght 1" (UntMods/FaceSwap_MiniMaxH3_REF2VA model card, read 2026-12-06)
+
+Relation, built on · MiniMaxh3 ref2va:
+
+> "This LoRA applies on MiniMaxh3 ref2va model" (UntMods/FaceSwap_MiniMaxH3_REF2VA model card, read 2026-12-06)
+
+Reading notes:
+
+- API lists SS_FaceSwap_MiniMax_H3_REF2VA.safetensors, a filename not supplied by the card. No memory, speed or detailed pruning threshold. API base_model and pipeline_tag are null despite the explicit card description.
+
+
+### Aptech H3 Character Swap
+
+- Not in the starting tree.
+- Status: verified.
+
+#### aptech0081/h3_ref_char_replace_v1
+
+- Page: <https://huggingface.co/aptech0081/h3_ref_char_replace_v1> · revision read: [b634099fc3](https://huggingface.co/aptech0081/h3_ref_char_replace_v1/blob/b634099fc38da626e6e168659c9aaadaccf4c46e/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-30, last change 2026-12-02.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 3, 0.48 GB in total. Largest: `h3_ref_char_replace_v1.1.safetensors` 0.3 GB; `h3_ref_char_replace_v1.1_fro99.safetensors` 0.1 GB; `archive/h3_ref_char_replace_v1.safetensors` 0.08 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 475.
+- Variants named: h3_ref_char_replace_v1.1.safetensors: full 298 MB adapter used by workflow; h3_ref_char_replace_v1.1_fro99.safetensors: 102 MB Frobenius 0.99 rank reduction; archive/: first v1 LoRA and workflow.
+- Links on the page: <https://github.com/Jalen-Brunson/ComfyUI-H3-Character-Swap-Prompt>, <https://github.com/alisson-anjos/TARA-H3>, <https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite>.
+
+- Settings, as the page gives them: euler/simple, 8 steps, shift 12/3, no CFG; swap LoRA and MiniMax-H3-Ref2VA-Acc-8Step_comfy both strength 1.0. Default 736x416, 5 s, seed 42, 24 fps; 1–9 character pictures, source with stereo audio. Full non-pruned Ref2VA INT8 model. H3 Character Swap Prompt, TARA-H3 v0.5.1 redistribute with 50% token drop, sageattention/triton, VideoHelperSuite; tested ComfyUI v0.43. Trigger ero_swap.
+- Tasks: ref2va (omni-reference); video edit; audio reference.
+- Examples and workflows: <https://huggingface.co/aptech0081/h3_ref_char_replace_v1/resolve/main/H3%20Character%20Swap%20LoRA%20v1.1%20-%20Simple.json?download=true>, <https://huggingface.co/aptech0081/h3_ref_char_replace_v1/resolve/main/samples/pizza_swap.mp4>, <https://huggingface.co/aptech0081/h3_ref_char_replace_v1/resolve/main/samples/two_person_swap.mp4>.
+
+Sampling steps:
+
+> "`euler` + `simple` + **8 steps**, shift **12 / 3**, no CFG." (aptech0081/h3_ref_char_replace_v1 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "This LoRA follows the base model's license: the [MiniMax H3 community license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)." (aptech0081/h3_ref_char_replace_v1 model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3 (ref2va):
+
+> "A LoRA for **MiniMax H3 (ref2va)** that replaces a person in a short video with the character from your reference pictures." (aptech0081/h3_ref_char_replace_v1 model card, read 2026-12-06)
+
+Relation, needs at runtime · MiniMax-H3-Ref2VA-Acc-8Step_comfy.safetensors:
+
+> "[`MiniMax-H3-Ref2VA-Acc-8Step_comfy.safetensors`](https://huggingface.co/Kijai/MiniMax-H3-experimental/tree/main/loras) (8-step LoRA)" (aptech0081/h3_ref_char_replace_v1 model card, read 2026-12-06)
+
+Reading notes:
+
+- No memory or elapsed generation time is given. Clip durations are output lengths. API pipeline_tag is text-to-video, while the card describes video character replacement.
+- Output audio is regenerated from the source, not the original soundtrack. Larger/longer inputs can retain the original person for early frames. The trigger alone is not evidence of an NSFW designation.
+
+
+### H3 Re-Time
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Alex240z/H3-Re-Time-v1
+
+- Page: <https://huggingface.co/Alex240z/H3-Re-Time-v1> · revision read: [77464d26f8](https://huggingface.co/Alex240z/H3-Re-Time-v1/blob/77464d26f87907d5368cf014f01b8dbd0e3fa656/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-26, last change 2026-11-26.
+- Licence fields: `license: other`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 1, 0.3 GB in total. Largest: `H3-Re-Time-v1.safetensors` 0.3 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 427.
+- Variants named: H3-Re-Time-v1.safetensors: per-frame restoration LoRA.
+- Links on the page: <https://github.com/Alex240z/ComfyUI-H3-ReTime>.
+
+- Settings, as the page gives them: ComfyUI-H3-ReTime required; LoRA strength 1.0; minimax_h3_image_vae_fp16.safetensors; frame_spacing=1.0, commit_frames=4, context_before=2, context_after=2, buffer_before=0, buffer_after=0. Optional Context Studio; ProRes MOV or PNG for inspection. No sampling step count given.
+- Tasks: video edit.
+- Examples and workflows: <https://github.com/Alex240z/ComfyUI-H3-ReTime/blob/main/H3-Re-Time-WF.json>.
+
+Relation, built on · MiniMax H3 FL2VA:
+
+> "**Architecture:** Rank-16 LoRA on MiniMax H3 (`fl2va`), targeting DiT attention, AdaLN, and MLP blocks." (Alex240z/H3-Re-Time-v1 model card, read 2026-12-06)
+
+Relation, needs at runtime · ComfyUI-H3-ReTime:
+
+> "built to pair with the **[ComfyUI-H3-ReTime](https://github.com/Alex240z/ComfyUI-H3-ReTime)** custom node pack." (Alex240z/H3-Re-Time-v1 model card, read 2026-12-06)
+
+Reading notes:
+
+- No timing or memory claims. The card describes restoration and per-frame handling, not a numerical frame-rate conversion benchmark.
+
+
+### ReFrameVideo
+
+- Not in the starting tree.
+- Status: verified.
+
+#### VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA
+
+- Page: <https://huggingface.co/VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA> · revision read: [e768f4f28e](https://huggingface.co/VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA/blob/e768f4f28eec488e4ce5264020bb7a67019410fd/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-18, last change 2026-11-26.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 1, 0.6 GB in total. Largest: `ReFrameVideo-H3-LoRA-v1.safetensors` 0.6 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1273.
+- Variants named: ReFrameVideo-H3-LoRA-v1.safetensors: v1 video-inpainting LoRA.
+- Links on the page: <https://github.com/VoidEclipseAI/ReFrameVideo>, <https://github.com/VoidEclipseAI/ReFrameVideo/blob/main/docs/安装.md>, <https://github.com/VoidEclipseAI/ReFrameVideo#readme>, <https://github.com/Comfy-Org/ComfyUI>, <https://github.com/facebookresearch/sam3>, <https://github.com/QwenLM/Qwen-Image>, <https://github.com/QwenLM/Qwen3-VL>, <https://github.com/pq-yang/MatAnyone2>.
+
+- Speed, as the page states it: Roughly 4-5 minutes for a ~5 s clip on RTX 4090 at 768p, 6 steps with the recommended Pika speed-up LoRA.
+- Settings, as the page gives them: MiniMax H3 Ref2VA INT8 ConvRot; ReFrameVideo v1 strength 1.0 and pika_h3_flex_ref2va_v1_bf16 strength 1.0; 6 steps; short side 768. RGB 128 rough-cut holes, lossless pixel mask through ReframeH3InpaintMask (ComfyUI-Reframe), rough cut as noised video and 768px-wide <Video 1> reference; optional <Picture N>; Ref2VA six-section prompt.
+- Tasks: video edit; ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/VoidEclipseAI/ReFrameVideo-LoRA/resolve/main/assets/reframevideo_promo.mp4>, <https://huggingface.co/VoidEclipseAI/ReFrameVideo-LoRA/resolve/main/assets/widen_compare.mp4>, <https://huggingface.co/VoidEclipseAI/ReFrameVideo-LoRA/resolve/main/assets/group4_compare.mp4>, <https://huggingface.co/VoidEclipseAI/ReFrameVideo-LoRA/resolve/main/assets/reframe_compare.mp4>, <https://huggingface.co/VoidEclipseAI/ReFrameVideo-LoRA/resolve/main/assets/why_the_lora.mp4>, <https://huggingface.co/VoidEclipseAI/ReFrameVideo-LoRA/resolve/main/assets/reframevideo_workflow.mp4>.
+
+Memory and hardware:
+
+> "On an RTX 4090 a ~5 s clip takes roughly 4–5 minutes with these settings." (VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA model card, read 2026-12-06)
+
+Sampling steps:
+
+> "| Steps | **6** (with the speed-up LoRA) |" (VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "This LoRA is a **Model Derivative of MiniMax H3** and is distributed under the **[MiniMax H3 Community License Agreement](LICENSE)**, the same terms as the base model." (VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA model card, read 2026-12-06)
+
+Release status:
+
+> "This is v1 of a personal project and still experimental." (VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3 (Ref2VA):
+
+> "A LoRA for **MiniMax H3 (Ref2VA)** that turns a roughly edited video into a finished clip." (VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA model card, read 2026-12-06)
+
+Relation, needs at runtime · Pika-Labs/Pika-H3-Flex:
+
+> "[Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) (Pika): the speed-up LoRA behind 6-step generation." (VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA model card, read 2026-12-06)
+
+Reading notes:
+
+- The Pika dependency applies to the recommended six-step configuration.
+- Trained only on live-action footage. Strong camera movement, occlusion, large human-shaped holes and fine details can fail; pixels outside the mask can also change.
+- Card calls the project ReFrameVideo and links a differently named ReFrameVideo-LoRA repository for examples.
+
+
+### MATLOW Variable Clock
+
+- Not in the starting tree.
+- Status: verified.
+
+#### MATLOWAI/MiniMax-H3-Variable-Clock
+
+- Page: <https://huggingface.co/MATLOWAI/MiniMax-H3-Variable-Clock> · revision read: [9165f4a676](https://huggingface.co/MATLOWAI/MiniMax-H3-Variable-Clock/blob/9165f4a6763de1f9d4e7abfe6fe8c39b2c7f8fe2/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-26, last change 2026-11-30.
+- Licence fields: `license: mit`, `license_name: None`. Licence files in the repository: LICENSE, LICENSE-MiniMax-H3.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
+- Weight files: 7, 1.98 GB in total. Largest: `minimax_h3_variable_clock_runf_step2000_r16.safetensors` 0.3 GB; `minimax_h3_variable_clock_k3_hisigma_flow_step1000_r16.safetensors` 0.3 GB; `minimax_h3_variable_clock_k3_repeat_step1000_r16.safetensors` 0.3 GB; `minimax_h3_variable_clock_k3_flow_step400_r16.safetensors` 0.3 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 978.
+- Variants named: minimax_h3_variable_clock_k3_flow_step400_r16.safetensors: K=3 full-sigma smooth-flow, step 400; minimax_h3_variable_clock_k3_hisigma_flow_step1000_lateattn_r16.safetensors: K=3 high-sigma flow, late-attention trim, recommended all-around; minimax_h3_variable_clock_k3_hisigma_flow_step1000_r16.safetensors: K=3 high-sigma flow, all blocks, sharpness; minimax_h3_variable_clock_k3_repeat_step1000_r16.safetensors: K=3 repeated-frame training, horizon stability; minimax_h3_variable_clock_runf_step2000_r16.safetensors: legacy K=2 run f, all 50 blocks; minimax_h3_variable_clock_runf_step2000_r16_lateattn.safetensors: legacy K=2 late-attention trim; minimax_h3_variable_clock_runf_step2000_r16_noblock49.safetensors: legacy K=2 without block 49.
+- Links on the page: <https://github.com/Alex240z/ComfyUI-SelfRefiningSamplerPlus>, <https://github.com/matlowai/ComfyUI-MAINodes/tree/exp-stage2-rys>.
+
+- Speed, as the page states it: Legacy Pika Stage-2 workflow: 90 s on an unspecified test machine; source frames 20–92, inject 0.45, last three Pika knots. This is not a K=3 timing.
+- Settings, as the page gives them: K=3: keep_fine_bands=3, handoff_sigma=0.65, Euler; clock and LoRA strength 1.0 on pass 1 only, stock model with DisableNoise on pass 2. RYS alpha 0.20, blocks 20-36 without SelfRefinePlus or 16-32 with it; SelfRefinePlus scale 1.0 and identity-locked [0,2,1] substeps. Comparisons: 864×480, Pika six-step knots. Requires ComfyUI-MAINodes exp-stage2-rys. Legacy K=2: 20-step examples or Pika six-knot LCM partial denoise, clock/LoRA disabled on last step; lengths 17k+5.
+- Tasks: t2va; video edit.
+- Examples and workflows: <https://huggingface.co/MATLOWAI/MiniMax-H3-Variable-Clock/resolve/main/assets/k3_stage2/pier_CHAMPIONS_6up.mp4>, <https://huggingface.co/MATLOWAI/MiniMax-H3-Variable-Clock/resolve/main/assets/k3_stage2/bamboo_CHAMPIONS_6up.mp4>, <https://huggingface.co/MATLOWAI/MiniMax-H3-Variable-Clock/resolve/main/assets/k3_stage2/panrun_CHAMPIONS_6up.mp4>, <https://huggingface.co/MATLOWAI/MiniMax-H3-Variable-Clock/resolve/main/assets/k3_stage2/rooftop_CHAMPIONS_6up.mp4>, <https://huggingface.co/MATLOWAI/MiniMax-H3-Variable-Clock/resolve/main/assets/punching_long_kept.mp4>, <https://huggingface.co/MATLOWAI/MiniMax-H3-Variable-Clock/resolve/main/assets/punching_long_all_frames.mp4>.
+
+Memory and hardware:
+
+> "About 78 GPU-hours on one RTX PRO 6000" (MATLOWAI/MiniMax-H3-Variable-Clock model card, read 2026-12-06)
+
+Sampling steps:
+
+> "New `K=3` LoRA Files (Pass 1 Only, Strength `1.0`)" (MATLOWAI/MiniMax-H3-Variable-Clock model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "See `LICENSE-MiniMax-H3` for the base model's terms." (MATLOWAI/MiniMax-H3-Variable-Clock model card, read 2026-12-06)
+
+Release status:
+
+> "This is research output, released as is." (MATLOWAI/MiniMax-H3-Variable-Clock model card, read 2026-12-06)
+
+Relation, built on · MiniMax-H3 (FL2VA, pruned):
+
+> "Base model: MiniMax-H3 (FL2VA, pruned)." (MATLOWAI/MiniMax-H3-Variable-Clock model card, read 2026-12-06)
+
+Reading notes:
+
+- Benchmarks use one seed per scene across 4–6 scenes. Legacy held-frame copies are not identical; the card says compute savings have not been achieved.
+
+
+### H3Remover
+
+- Not in the starting tree.
+- Status: partly verified.
+
+#### chenkangjie1123/H3Remover
+
+- Page: <https://huggingface.co/chenkangjie1123/H3Remover> · revision read: [956fe927e0](https://huggingface.co/chenkangjie1123/H3Remover/blob/956fe927e0bf546621b4de6d9dc031c1db4017ef/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-18, last change 2026-11-28.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
+- Weight files: 2, 0.32 GB in total. Largest: `h3remover.safetensors` 0.16 GB; `road/h3remover.safetensors` 0.16 GB.
+- Access: gated. Downloads counted by Hugging Face on the read date: 110.
+- Model card: not read.
+
+
 ## Style, camera and motion LoRAs
 
 
@@ -4150,7 +7430,7 @@ Reading notes:
 
 #### fal/MiniMax-H3-Realism-People-LoRA
 
-- Page: <https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA> · revision read: [039cc8579d](https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA/blob/039cc8579d7aa357a882d7f4111b25da4f72dccc/README.md)
+- Page: <https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA> · revision read: [039cc8579d](https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA/blob/039cc8579d7aa357a882d7f4111b25da4f72dccc/README.md) · read 2026-11-11
 - Created 2026-08-10, last change 2026-08-12.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
@@ -4158,6 +7438,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 115686.
 - Variants named: h3-realism-people-t2v-i2v-r2v.safetensors (rank 32, 1500 steps, high resolution bucket).
 - Links on the page: <https://github.com/lovisdotio>.
+
 
 Licence, in the body of the page:
 
@@ -4189,13 +7470,14 @@ Reading notes:
 
 #### DiffSynth-Studio/MiniMax-H3-LoRA-LineartAnime
 
-- Page: <https://huggingface.co/DiffSynth-Studio/MiniMax-H3-LoRA-LineartAnime> · revision read: [6277f8b672](https://huggingface.co/DiffSynth-Studio/MiniMax-H3-LoRA-LineartAnime/blob/6277f8b672da18581fc73e28cbb77cd34800e1f3/README.md)
+- Page: <https://huggingface.co/DiffSynth-Studio/MiniMax-H3-LoRA-LineartAnime> · revision read: [6277f8b672](https://huggingface.co/DiffSynth-Studio/MiniMax-H3-LoRA-LineartAnime/blob/6277f8b672da18581fc73e28cbb77cd34800e1f3/README.md) · read 2026-11-11
 - Created 2026-08-14, last change 2026-08-14.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: empty.
 - Weight files: 1, 1.26 GB in total. Largest: `model.safetensors` 1.26 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Links on the page: <https://github.com/modelscope/DiffSynth-Studio>, <https://modelscope.cn/models/MiniMax/MiniMax-H3>.
+
 
 Sampling steps:
 
@@ -4220,7 +7502,7 @@ Reading notes:
 
 ModelScope API: base model:
 
-> ""BaseModel":["MiniMax/MiniMax-H3"],"BaseModelRelation":"adapter"" (ModelScope API · DiffSynth-Studio/MiniMax-H3-LoRA-LineartAnime, read 2026-11-11)
+> ""BaseModel":["MiniMax/MiniMax-H3"],"BaseModelRelation":"adapter"" (ModelScope API · DiffSynth-Studio/MiniMax-H3-LoRA-LineartAnime, read 2026-12-06)
 
 
 ### Looping Sketch Anime
@@ -4230,12 +7512,13 @@ ModelScope API: base model:
 
 #### Inner-Reflections/MiniMax-H3-Looping-Sketch-Anime
 
-- Page: <https://huggingface.co/Inner-Reflections/MiniMax-H3-Looping-Sketch-Anime> · revision read: [9c88fbc800](https://huggingface.co/Inner-Reflections/MiniMax-H3-Looping-Sketch-Anime/blob/9c88fbc800ea87d745137f1b637c08aa1a5e3bd6/README.md)
+- Page: <https://huggingface.co/Inner-Reflections/MiniMax-H3-Looping-Sketch-Anime> · revision read: [9c88fbc800](https://huggingface.co/Inner-Reflections/MiniMax-H3-Looping-Sketch-Anime/blob/9c88fbc800ea87d745137f1b637c08aa1a5e3bd6/README.md) · read 2026-11-11
 - Created 2026-08-11, last change 2026-08-11.
 - Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3, Comfy-Org/MiniMax-H3.
 - Weight files: 1, 0.6 GB in total. Largest: `minimax_h3_looping_sketch_anime_v1.safetensors` 0.6 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
+
 
 Reading notes:
 
@@ -4253,13 +7536,14 @@ Reading notes:
 
 #### Jojocodex/minimax-h3-spatial-physics-lora
 
-- Page: <https://huggingface.co/Jojocodex/minimax-h3-spatial-physics-lora> · revision read: [476b24df28](https://huggingface.co/Jojocodex/minimax-h3-spatial-physics-lora/blob/476b24df28b9b7cc5481b750469698f5cc4b0558/README.md)
+- Page: <https://huggingface.co/Jojocodex/minimax-h3-spatial-physics-lora> · revision read: [476b24df28](https://huggingface.co/Jojocodex/minimax-h3-spatial-physics-lora/blob/476b24df28b9b7cc5481b750469698f5cc4b0558/README.md) · read 2026-11-11
 - Created 2026-08-16, last change 2026-08-19.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: Comfy-Org/MiniMax-H3.
 - Weight files: 2, 0.31 GB in total. Largest: `wushu_spatial_physics_clean_3000_pruned.safetensors` 0.16 GB; `wushu_spatial_physics_v2_1000_pruned.safetensors` 0.16 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 20816.
 - Variants named: wushu_spatial_physics_clean_3000_pruned.safetensors (latest retrained); wushu_spatial_physics_v2_3000.safetensors.
+
 
 Release status:
 
@@ -4282,13 +7566,14 @@ Reading notes:
 
 #### Jojocodex/minimax-h3-Camera-Motion-lora
 
-- Page: <https://huggingface.co/Jojocodex/minimax-h3-Camera-Motion-lora> · revision read: [fac88d6196](https://huggingface.co/Jojocodex/minimax-h3-Camera-Motion-lora/blob/fac88d6196ca84f3cee014ec79c71dc73572ab0a/README.md)
+- Page: <https://huggingface.co/Jojocodex/minimax-h3-Camera-Motion-lora> · revision read: [fac88d6196](https://huggingface.co/Jojocodex/minimax-h3-Camera-Motion-lora/blob/fac88d6196ca84f3cee014ec79c71dc73572ab0a/README.md) · read 2026-11-11
 - Created 2026-08-16, last change 2026-08-25.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: Comfy-Org/MiniMax-H3.
 - Weight files: 2, 0.31 GB in total. Largest: `camera_motion_h3_lora_v1_3000_pruned.safetensors` 0.16 GB; `camera_motion_h3_lora_v1_1000_pruned.safetensors` 0.16 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 19218.
 - Variants named: camera_motion_h3_lora_v1_1000_pruned.safetensors (1000 steps); camera_motion_h3_lora_v1_3000_pruned.safetensors (3000 steps).
+
 
 Reading notes:
 
@@ -4301,6 +7586,63 @@ Reading notes:
 - Card refers to a prompt library file camera_motion_提示词库.md with 55 prompts; one table cell is garbled ('slow puamic').
 - Card states no VRAM figure and no sampling steps.
 
+#### Jojocodex/minimax-h3-wushu-action-lora
+
+- Page: <https://huggingface.co/Jojocodex/minimax-h3-wushu-action-lora> · revision read: [2fcd16cf77](https://huggingface.co/Jojocodex/minimax-h3-wushu-action-lora/blob/2fcd16cf77d1af1db41ea4e8b782a493a6ea87c8/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-16, last change 2026-08-30.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: Comfy-Org/MiniMax-H3.
+- Weight files: 3, 0.47 GB in total. Largest: `old/KungFu_MiniMaxH3_LoRA_step4500_fl2va_no-adaln.safetensors` 0.16 GB; `old/wushu_action_h3_lora_v5_3000_fl2va_no-adaln.safetensors` 0.16 GB; `old/wushu_action_h3_lora_v4_2000_fl2va_no-adaln.safetensors` 0.16 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 2891.
+- Variants named: wushu_action_h3_lora_v5: 3,000-training-step Wushu Action update; KungFu_MiniMaxH3_LoRA_step4500.safetensors: separately trained combat adapter.
+
+- Settings, as the page gives them: Wushu strength 0.5 with spatial-physics-lora strength 0.3; put wushu_action first in prompt. KungFu trigger kungfu combat, preferably first, optional (kungfu combat:1.2). Card reports occasional blur with 4/8-step accelerator LoRAs, not a recommended sampling count.
+- Tasks: t2va.
+- Examples and workflows: <https://cdn-uploads.huggingface.co/production/uploads/6a6748afef317ed5adb30050/3i3_sJ_BULn85mn6UlTIN.mp4>, <https://cdn-uploads.huggingface.co/production/uploads/6a6748afef317ed5adb30050/JRyBD2AZXWIgXE0zDA7Uu.mp4>.
+
+Sampling steps:
+
+> "Wushu-Action-LoRA 0.5的强度搭配0.3强度spatial-physics-lora" (Jojocodex/minimax-h3-wushu-action-lora model card, read 2026-12-06)
+
+Relation, built on · Comfy-Org/MiniMax-H3:
+
+> "基于 **MiniMax-H3**（Comfy-Org/MiniMax-H3）训练" (Jojocodex/minimax-h3-wushu-action-lora model card, read 2026-12-06)
+
+Reading notes:
+
+- The 2,000/3,000/4,500 numbers refer to training checkpoints, not inference. API files are under old/ with _fl2va_no-adaln suffixes; the body names do not exactly match the saved inventory.
+
+#### Jojocodex/wushu-action-v7-minimax-h3-fl2va-ref2va-lora
+
+- Page: <https://huggingface.co/Jojocodex/wushu-action-v7-minimax-h3-fl2va-ref2va-lora> · revision read: [4808de9b30](https://huggingface.co/Jojocodex/wushu-action-v7-minimax-h3-fl2va-ref2va-lora/blob/4808de9b30812e00c027a05befba283250015d96/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-30, last change 2026-10-05.
+- Licence fields: `license: other`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 5, 2.7 GB in total. Largest: `wushu_h3_v8_5000step.safetensors` 0.6 GB; `wushu_action_v7_fl2va_aitoolkit_adaln_full-int8convrot_bf16te_1000step.safetensors` 0.6 GB; `wushu_action_v7_fl2va_aitoolkit_adaln_full-int8convrot_bf16te_2000step.safetensors` 0.6 GB; `wushu_h3_v8_2000step.safetensors` 0.6 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 16243.
+- Variants named: wushu_action_v7_fl2va_aitoolkit_adaln_full-int8convrot_bf16te_1000step.safetensors: E3 main model with AdaLN calibration; wushu_h3_v8: FL2VA motion LoRA trained on human-model animations; Minimax h3多参考双采打斗工作流.json: multi-reference dual-sampling combat workflow; 招式TAGS完整清单.md: training action vocabulary.
+
+- Settings, as the page gives them: Euler/simple, 25 steps (turbo base 4-8), CFG 1, denoise 1, 832×480 or 480×832, dimensions multiple of 32; 124 frames at 24 fps, 17n+5 frame grid. Prefix wushu_action. E3 strength 0.8-1.0, reduce 0.6-0.8 for broken characters/weapons or raise 1.1 for stronger action. V8: 0.6-0.8 normal scenes, 0.9-1.0 three-view references, 0.5-0.6 if white-model/black-background bias. Qwen3-VL BF16 or NVFP4 AWQ, H3 video/audio VAEs.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame).
+
+Sampling steps:
+
+> "| steps | **25** | turbo 底模 4–8 |" (Jojocodex/wushu-action-v7-minimax-h3-fl2va-ref2va-lora model card, read 2026-12-06)
+
+Release status:
+
+> "已知问题：低步数采样出片偏模糊，请提高步数或配合修复类插件。" (Jojocodex/wushu-action-v7-minimax-h3-fl2va-ref2va-lora model card, read 2026-12-06)
+
+Relation, needs at runtime · minimax_h3_fl2va_int8_convrot.safetensors:
+
+> "底模：`minimax_h3_fl2va_int8_convrot.safetensors`（34GB，Comfy-Org 未剪枝 int8 版）" (Jojocodex/wushu-action-v7-minimax-h3-fl2va-ref2va-lora model card, read 2026-12-06)
+
+Reading notes:
+
+- Chinese introduction and named E3 file say 1000 training steps; English introduction says 2000. API contains both v7 training steps, an r2v v7 file, and v8 2000/5000 files, not all described individually in the card.
+- The repository name mentions Ref2VA but body instructions focus on FL2VA. The 34 GB base-model figure is file size, not VRAM.
+- V8 training clips are 1.3-3 seconds and single-person; two-person fights are described as less stable extrapolation.
+
 
 ### H3-VBVR
 
@@ -4309,30 +7651,35 @@ Reading notes:
 
 #### LiconStudio/Minimax-H3-VBVR
 
-- Page: <https://huggingface.co/LiconStudio/Minimax-H3-VBVR> · revision read: [775c83a426](https://huggingface.co/LiconStudio/Minimax-H3-VBVR/blob/775c83a4263c7e8ee3152d350959f9547a9b5dd5/README.md)
-- Created 2026-10-23, last change 2026-10-28.
+- Page: <https://huggingface.co/LiconStudio/Minimax-H3-VBVR> · revision read: [a66990d2ed](https://huggingface.co/LiconStudio/Minimax-H3-VBVR/blob/a66990d2edd1dbb5861b0ef7be1ba7ab9d2529cb/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-10-23, last change 2026-11-20.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
-- Weight files: 1, 0.15 GB in total. Largest: `H3-Licon-VBVR-I2V.safetensors` 0.15 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 12780.
-- Variants named: H3-VBVR-I2V.safetensors.
-- Links on the page: <https://huggingface.co/datasets/Video-Reason/VBVR-Pro-SFT-Video>.
+- Weight files: 2, 0.3 GB in total. Largest: `H3-Licon-VBVR-I2V.safetensors` 0.15 GB; `H3-Licon-VBVR-I2V-V2.safetensors` 0.15 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 16525.
+- Variants named: VBVR V1: earlier image-to-video LoRA; VBVR V2: release described as more stable.
+- Links on the page: <https://github.com/liconstudio/ComfyUI-Licon-H3-INT8-Backend>.
+
+- Settings, as the page gives them: For INT8 inference, use ComfyUI-Licon-H3-INT8-Backend; place Licon H3 INT8 Backend after model/LoRA loaders and select Legacy INT8 (Kitchen 0.2.35). No steps, strength or sampler stated.
+- Tasks: i2va (first frame).
+- Examples and workflows: <https://huggingface.co/LiconStudio/Minimax-H3-VBVR/resolve/main/Validation-V2/01/original.mp4>, <https://huggingface.co/LiconStudio/Minimax-H3-VBVR/resolve/main/Validation-V2/01/VBVR-V1.mp4>, <https://huggingface.co/LiconStudio/Minimax-H3-VBVR/resolve/main/Validation-V2/01/VBVR-V2.mp4>, <https://huggingface.co/LiconStudio/Minimax-H3-VBVR/resolve/main/Validation-V2/04/original.mp4>, <https://huggingface.co/LiconStudio/Minimax-H3-VBVR/resolve/main/Validation-V2/04/VBVR-V1.mp4>, <https://huggingface.co/LiconStudio/Minimax-H3-VBVR/resolve/main/Validation-V2/04/VBVR-V2.mp4>.
+
+Release status:
+
+> "**V2 is now available**, offering more stable results compared with V1." (LiconStudio/Minimax-H3-VBVR model card, read 2026-12-06)
 
 Relation, built on · MiniMaxAI/MiniMax-H3:
 
-> "image-to-video LoRA for **MiniMax-H3**" (LiconStudio/Minimax-H3-VBVR model card, read 2026-11-11)
+> "**Licon VBVR** is an image-to-video LoRA for **MiniMax-H3**" (LiconStudio/Minimax-H3-VBVR model card, read 2026-12-06)
 
-Relation, built on · Video-Reason/VBVR-Pro-SFT-Video (dataset):
+Relation, other · Video-Reason/VBVR-Pro-SFT-Video:
 
-> "The training data is derived from **[VBVR-Pro-SFT-Video]" (LiconStudio/Minimax-H3-VBVR model card, read 2026-11-11)
+> "The training data is derived from **[VBVR-Pro-SFT-Video](https://huggingface.co/datasets/Video-Reason/VBVR-Pro-SFT-Video)**." (LiconStudio/Minimax-H3-VBVR model card, read 2026-12-06)
 
 Reading notes:
 
-- Header says license: apache-2.0 with base model MiniMaxAI/MiniMax-H3; the card body has no licence text.
-- Card compares 'Original MiniMax-H3-FL2VA' against 'MiniMax-H3 + VBVR' in its video examples.
-- Card says to load it in a compatible MiniMax-H3 image-to-video workflow; in ComfyUI, models/loras.
-- Card states no VRAM figure and no sampling steps.
-- The second relation names a dataset, not a model; the card says the data was rebuilt around H3's characteristics.
+- Current card announces V2 and API lists H3-Licon-VBVR-I2V-V2.safetensors alongside H3-Licon-VBVR-I2V.safetensors; API last_modified 2026-11-20. November family has no version inventory, so the exact delta cannot be verified.
+- API auto-tag says finetune; body identifies a LoRA. No memory or generation-time measurements.
 
 
 ### Orbit and cross-view camera LoRAs
@@ -4342,13 +7689,14 @@ Reading notes:
 
 #### pablodawson/MiniMax-H3-360-Orbit-LoRA
 
-- Page: <https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA> · revision read: [5ddbc2dbbe](https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA/blob/5ddbc2dbbe95edbbdaf5017c3e934b1d01791697/README.md)
+- Page: <https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA> · revision read: [5ddbc2dbbe](https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA/blob/5ddbc2dbbe95edbbdaf5017c3e934b1d01791697/README.md) · read 2026-11-11
 - Created 2026-09-27, last change 2026-09-27.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
 - Weight files: 1, 0.16 GB in total. Largest: `minimax_h3_flf2v_lora_v1.safetensors` 0.16 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 38372.
 - Links on the page: <https://github.com/ostris/ai-toolkit>, <https://huggingface.co/ostris/minimax_h3_training_adapter>.
+
 
 Memory and hardware:
 
@@ -4378,7 +7726,7 @@ Reading notes:
 
 #### Cseti/MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1
 
-- Page: <https://huggingface.co/Cseti/MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1> · revision read: [94dc2a07c5](https://huggingface.co/Cseti/MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1/blob/94dc2a07c5a3f7e10b7c1d053cc700762d15c35d/README.md)
+- Page: <https://huggingface.co/Cseti/MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1> · revision read: [94dc2a07c5](https://huggingface.co/Cseti/MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1/blob/94dc2a07c5a3f7e10b7c1d053cc700762d15c35d/README.md) · read 2026-11-11
 - Created 2026-09-20, last change 2026-09-20.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -4386,6 +7734,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 6051.
 - Variants named: MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1_3500.safetensors (step 3,500 of 6,000).
 - Links on the page: <https://github.com/cseti007/ComfyUI-CrossViewWarp>, <https://huggingface.co/Cseti/LTX2.3-22B_IC-LoRA-CrossView-Warp_v2>, <https://github.com/AkaneTendo25/musubi-tuner>.
+
 
 Memory and hardware:
 
@@ -4425,13 +7774,14 @@ Reading notes:
 
 #### prithivMLmods/MiniMax-H3-Facial-Realism-CloseUp
 
-- Page: <https://huggingface.co/prithivMLmods/MiniMax-H3-Facial-Realism-CloseUp> · revision read: [c89656bd0c](https://huggingface.co/prithivMLmods/MiniMax-H3-Facial-Realism-CloseUp/blob/c89656bd0cb71873133dd2c7a925f306a21c633c/README.md)
+- Page: <https://huggingface.co/prithivMLmods/MiniMax-H3-Facial-Realism-CloseUp> · revision read: [c89656bd0c](https://huggingface.co/prithivMLmods/MiniMax-H3-Facial-Realism-CloseUp/blob/c89656bd0cb71873133dd2c7a925f306a21c633c/README.md) · read 2026-11-11
 - Created 2026-08-31, last change 2026-08-31.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
 - Weight files: 1, 0.07 GB in total. Largest: `minimax-h3-facial-realism-closeup-cp2000.safetensors` 0.07 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 23687.
 - Variants named: checkpoint 1800; checkpoint 2000.
+
 
 Sampling steps:
 
@@ -4457,13 +7807,14 @@ Reading notes:
 
 #### KennethFal/vh5tape-vhs-lora-minimax-h3
 
-- Page: <https://huggingface.co/KennethFal/vh5tape-vhs-lora-minimax-h3> · revision read: [d25a4ab75a](https://huggingface.co/KennethFal/vh5tape-vhs-lora-minimax-h3/blob/d25a4ab75aba899aa508220321525c8465ac11af/README.md)
+- Page: <https://huggingface.co/KennethFal/vh5tape-vhs-lora-minimax-h3> · revision read: [d25a4ab75a](https://huggingface.co/KennethFal/vh5tape-vhs-lora-minimax-h3/blob/d25a4ab75aba899aa508220321525c8465ac11af/README.md) · read 2026-11-11
 - Created 2026-08-31, last change 2026-09-04.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
 - Weight files: 2, 0.26 GB in total. Largest: `vh5tape-comfyui.safetensors` 0.13 GB; `vh5tape.safetensors` 0.13 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 1714.
 - Variants named: vh5tape.safetensors; vh5tape-comfyui.safetensors.
+
 
 Sampling steps:
 
@@ -4490,12 +7841,13 @@ Reading notes:
 
 #### neph1/1980s_horror_movies_lora_minimax_h3_v2
 
-- Page: <https://huggingface.co/neph1/1980s_horror_movies_lora_minimax_h3_v2> · revision read: [3ee36e13d3](https://huggingface.co/neph1/1980s_horror_movies_lora_minimax_h3_v2/blob/3ee36e13d316b397aea6c7b77a2a61269c725cd0/README.md)
+- Page: <https://huggingface.co/neph1/1980s_horror_movies_lora_minimax_h3_v2> · revision read: [3ee36e13d3](https://huggingface.co/neph1/1980s_horror_movies_lora_minimax_h3_v2/blob/3ee36e13d316b397aea6c7b77a2a61269c725cd0/README.md) · read 2026-11-11
 - Created 2026-10-16, last change 2026-10-16.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
 - Weight files: 1, 0.31 GB in total. Largest: `1980s_horror_2_h3_185.safetensors` 0.31 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 1487.
+
 
 Reading notes:
 
@@ -4511,31 +7863,38 @@ Reading notes:
 
 #### JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA
 
-- Page: <https://huggingface.co/JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA> · revision read: [587a2f0944](https://huggingface.co/JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA/blob/587a2f0944f6a79794113741d244d0a148e94f11/README.md)
-- Created 2026-10-07, last change 2026-10-25.
+- Page: <https://huggingface.co/JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA> · revision read: [da31fb85e3](https://huggingface.co/JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA/blob/da31fb85e3142c6ae0974002e6f880df6e6095c7/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-10-07, last change 2026-11-12.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
-- Weight files: 1, 0.16 GB in total. Largest: `H3_Fight_Flow_V1.safetensors` 0.16 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 11091.
-- Variants named: Unarmed combat interaction; Melee weapon interaction; Gun-fu interaction.
+- Weight files: 2, 0.31 GB in total. Largest: `H3_Fight_Flow_V1.safetensors` 0.16 GB; `H3_Fight_Flow_V2.safetensors` 0.16 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 32357.
+- Variants named: Fight Flow V1: D-OPSD-trained continuous fight interaction; Fight Flow V2: update reducing weapon distortion and character blur.
+
+- Settings, as the page gives them: Tested LoRA weights 0.65 first pass / 0.25 second pass. Triggers: Unarmed combat interaction; Melee weapon interaction; Gun-fu interaction. Can combine with Combat, Weapon and Motion Repair LoRAs. No inference step count or sampler specified.
+- Tasks: other.
+- Examples and workflows: <https://huggingface.co/JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA/resolve/main/assets/demo.mp4>.
 
 Memory and hardware:
 
-> "This V1 was trained entirely on RTX 6000D, with VRAM peaks around 60GB and roughly 2–3× my usual LoRA training time." (JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA model card, read 2026-11-11)
+> "This V1 was trained entirely on RTX 6000D, with VRAM peaks around 60GB and roughly 2–3× my usual LoRA training time." (JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA model card, read 2026-12-06)
+
+Sampling steps:
+
+> "Current tested weight: 0.65 in the first pass / 0.25 in the second pass." (JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA model card, read 2026-12-06)
 
 Release status:
 
-> "Experimental Continuous Fight Interaction LoRA" (JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA model card, read 2026-11-11)
+> "Experimental Continuous Fight Interaction LoRA" (JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA model card, read 2026-12-06)
 
 Reading notes:
 
-- Card is bilingual English and Chinese
-- Card gives tested weights: 0.65 in the first pass, 0.25 in the second pass
-- Base model from metadata only (MiniMaxAI/MiniMax-H3); body does not state a parent
+- The card explicitly says this is not a speed LoRA. The 2–3x time statement concerns training, not generation.
+- Compared with the November family inventory, the card now contains a V2 update and the API lists V1 and V2 files with last_modified 2026-11-12. The supplied inventory has no earlier file list, so the exact addition date cannot be proved.
 
 #### MATLOWAI/H3-Dials
 
-- Page: <https://huggingface.co/MATLOWAI/H3-Dials> · revision read: [5ec30ba57a](https://huggingface.co/MATLOWAI/H3-Dials/blob/5ec30ba57a5b2964b07228683096bcdfea35835e/README.md)
+- Page: <https://huggingface.co/MATLOWAI/H3-Dials> · revision read: [5ec30ba57a](https://huggingface.co/MATLOWAI/H3-Dials/blob/5ec30ba57a5b2964b07228683096bcdfea35835e/README.md) · read 2026-11-11
 - Created 2026-10-30, last change 2026-11-10.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE-MiniMax-H3-Community.txt, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -4543,6 +7902,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 3417.
 - Variants named: h3_motion (hook) and h3_motion_lora; villainy pack (eight evil dials); five bake-off dials: dramatic light, psychedelic, space warp, arcane sigils, storm; four anime dials: impact frame, aura, ink wash, colour drain; experimental lab dials (ten); h3_blur_moving_edges_hook.
 - Links on the page: <https://github.com/matlowai/ComfyUI-MAINodes>, <https://github.com/matlowai/ComfyUI-Dials>, <https://matlowai.github.io/ComfyUI-Dials/>.
+
 
 Memory and hardware:
 
@@ -4579,6 +7939,689 @@ Reading notes:
 - Most examples run on Pika H3 Flex (6 steps), a separate model
 - Experimental lab dials are described by the card as experiments, not polished tools
 
+#### JOKER141/MiniMax-H3-Combat-Base-V2
+
+- Page: <https://huggingface.co/JOKER141/MiniMax-H3-Combat-Base-V2> · revision read: [5ebb6e5bbb](https://huggingface.co/JOKER141/MiniMax-H3-Combat-Base-V2/blob/5ebb6e5bbb870a46961898eea9cebe346cd9df10/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-01, last change 2026-12-04.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: Comfy-Org/MiniMax-H3.
+- Weight files: 2, 0.31 GB in total. Largest: `H3_COMBAT_V3.safetensors` 0.16 GB; `H3_Combat_V2.safetensors` 0.16 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 43381.
+- Variants named: Combat Base V2: described motion LoRA.; General and 1vMany combat-director workflows: named but no file names or links supplied..
+
+- Settings, as the page gives them: res_multistep/simple or Euler/beta. Prompt action before dialogue; no trigger for anatomical accuracy, prfight2 for intensity, prfight2 plus prfin1 for heavy stunt impact. No step count, CFG or strength given.
+- Tasks: other.
+
+Sampling steps:
+
+> "Sampler: res_multistep
+
+Scheduler:simple" (JOKER141/MiniMax-H3-Combat-Base-V2 model card, read 2026-12-06)
+
+Relation, built on · Comfy-Org/MiniMax-H3:
+
+> "base_model:
+- Comfy-Org/MiniMax-H3" (JOKER141/MiniMax-H3-Combat-Base-V2 model card, read 2026-12-06)
+
+Reading notes:
+
+- API lists H3_COMBAT_V3.safetensors and H3_Combat_V2.safetensors, whereas the card only explains V2. No V3 features can be established.
+- No explicit H3 conditioning task, hardware, memory or generation speed. Dialogue motion/audio/sharpness figures are quality claims, not speed benchmarks. Same publisher and combat line as the existing JOKER141 action family entry.
+
+#### JOKER141/MiniMax-H3-General-Motion-Continuity-Repair
+
+- Page: <https://huggingface.co/JOKER141/MiniMax-H3-General-Motion-Continuity-Repair> · revision read: [1676b352bb](https://huggingface.co/JOKER141/MiniMax-H3-General-Motion-Continuity-Repair/blob/1676b352bb9f62407f76aee2ad55db2f36d04471/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-01, last change 2026-10-25.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 2, 0.31 GB in total. Largest: `Motion_Repair.safetensors` 0.16 GB; `Motion_Repair_V2.safetensors` 0.16 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: Motion_Repair.safetensors: file name matching V1 (per API listing); Motion_Repair_V2.safetensors: V2, expanded rotational and inversion training.
+
+- Settings, as the page gives them: Standalone about 0.9; with a Combat LoRA Stage 1 about 0.5 to 0.7; Stage 2 about 0.2 to 0.3. Optional trigger word bunny_crisp_motion. Very high weights are experimental.
+- Tasks: other (motion continuity repair for dynamic scenes; the card does not list H3 tasks).
+
+Release status:
+
+> "Very high weights are experimental" (JOKER141/MiniMax-H3-General-Motion-Continuity-Repair model card, read 2026-12-06)
+
+Relation, other · Combat LoRA:
+
+> "Although it is a general-purpose LoRA, it works especially well together with a Combat LoRA." (JOKER141/MiniMax-H3-General-Motion-Continuity-Repair model card, read 2026-12-06)
+
+Reading notes:
+
+- The card gives no VRAM, step count or speed. Weights are given as LoRA strengths per sampling stage (Stage 1 and Stage 2 suggest a two-pass workflow).
+- Dataset: the card says 100 clips were retained after manual frame-by-frame review and an AI second pass, with a project-specific captioning strategy.
+- Licence appears only in the front matter (minimax-h3-community-license, link to the H3 repository LICENSE); API base_model is MiniMaxAI/MiniMax-H3.
+
+#### JOKER141/H3-Dance-LoRA_Beat-Sync-Concept-Slider
+
+- Page: <https://huggingface.co/JOKER141/H3-Dance-LoRA_Beat-Sync-Concept-Slider> · revision read: [b16583c0ca](https://huggingface.co/JOKER141/H3-Dance-LoRA_Beat-Sync-Concept-Slider/blob/b16583c0cac42993210d7a4465513aa55919ffc9/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-17, last change 2026-11-17.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: MiniMax/MiniMax-H3.
+- Weight files: 2, 0.19 GB in total. Largest: `DANCE-minimax-h3.safetensors` 0.16 GB; `Dance Beat-Sync Slider.safetensors` 0.04 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1354.
+- Variants named: Dance Choreography & Groove LoRA v1.0: dance motion; Dance Beat-Sync Concept Slider v1.0: rhythmic accents.
+
+- Settings, as the page gives them: Dance alone 0.7–1.0 (group 0.7–0.85, solo 0.85–1.0); slider +0.5 to +1.5 sharp, -0.5 to -1.5 smooth; combined dance 0.7–0.9 plus slider +0.7 to +1.2. No sampler or step count stated.
+- Tasks: other.
+- Examples and workflows: <https://www.youtube.com/watch?v=OWBvzryLJL8>, <https://www.bilibili.com/video/BV1SNs66tE5a/?vd_source=2d0a739aedd09f146ff21d3534492251>.
+
+Sampling steps:
+
+> "`+0.5` to `+1.5` for snappy beat hits; `-0.5` to `-1.5` for smooth flow" (JOKER141/H3-Dance-LoRA_Beat-Sync-Concept-Slider model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3:
+
+> "This repository provides two standalone, stackable models for **MiniMax H3**" (JOKER141/H3-Dance-LoRA_Beat-Sync-Concept-Slider model card, read 2026-12-06)
+
+Reading notes:
+
+- Five input modes are mentioned only for the companion prompt skill; the card does not enumerate model task support. Complex choreography still requires repeated generations.
+- API base_model is MiniMax/MiniMax-H3, while the batch upstream is MiniMaxAI/MiniMax-H3.
+
+
+### Ashmotv Style Transfer
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Ashmotv/H3-Style-Transfer-LoRA
+
+- Page: <https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA> · revision read: [ce76883a22](https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA/blob/ce76883a227db9626f316947a2d1ff64b3c37756/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-25, last change 2026-12-05.
+- Licence fields: `license: other`, `license_name: minimax-community-license`. Licence files in the repository: LICENSE.
+- `base_model` field: minimax-h3.
+- Weight files: 6, 0.89 GB in total. Largest: `experimental/Style_transfer_merge_latetame2.safetensors` 0.19 GB; `experimental/Style_transfer_merge_balanced.safetensors` 0.19 GB; `Style_transfer_DS_step1080.safetensors` 0.16 GB; `experimental/tests/Style_transfer_v3_t1_2000.safetensors` 0.16 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 10286.
+- Variants named: Style_transfer_DS_step1080.safetensors: DiffSynth-Studio rank 16, strength 1.0.; Style_transfer_v1.1_AIToolkit_step1600.safetensors: AI-Toolkit rank 4, standalone strength 1.25 to 1.6.; experimental/Style_transfer_merge_balanced.safetensors: rank 20, equal per-layer energy, strength 1.0.; experimental/Style_transfer_merge_latetame2.safetensors: rank 20, block-dependent mixture, strength 1.0.; experimental/tests/Style_transfer_v3_t1_2000.safetensors: rank 16, continued DS-1080, original prompt format.; experimental/tests/Style_transfer_v3_t2_3500.safetensors: rank 16, trained from scratch, different prefix..
+
+- Settings, as the page gives them: MiniMaxH3ReferenceToVideo, style as Picture 1; LoraLoaderModelOnly; 28 steps, res_multistep/beta, 672×384, 73 frames, ref_image_size match. Stack DS at 1.0 plus v1.1 at 0.75; standalone strengths above. Trigger Styl3_transf3r with the stated shot-format prompt; v3_t2 uses a different prefix. Disconnect unused video/audio references.
+- Tasks: ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA/resolve/main/examples/example_01.mp4>, <https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA/resolve/main/examples/example_03.mp4>, <https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA/resolve/main/examples/example_06.mp4>, <https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA/resolve/main/examples/example_07.mp4>, <https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA/resolve/main/examples/example_08.mp4>, <https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA/resolve/main/examples/example_09.mp4>.
+
+Memory and hardware:
+
+> "about 10 s/step on an H100" (Ashmotv/H3-Style-Transfer-LoRA model card, read 2026-12-06)
+
+Sampling steps:
+
+> "| Steps | 28 |" (Ashmotv/H3-Style-Transfer-LoRA model card, read 2026-12-06)
+
+Release status:
+
+> "Both have only been evaluated on a small internal test set. Treat them as experiments." (Ashmotv/H3-Style-Transfer-LoRA model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3 Ref2VA:
+
+> "A style-transfer LoRA for **MiniMax H3 Ref2VA**." (Ashmotv/H3-Style-Transfer-LoRA model card, read 2026-12-06)
+
+Reading notes:
+
+- The 10 s/step figure is training time, not generation speed. Evaluated on a small set, mostly one seed. Physical materials and pale line art are underrepresented; reference shapes may be copied.
+
+
+### STUDIO 1939
+
+- Not in the starting tree.
+- Status: verified.
+
+#### lovis93/studio-1939-old-animation-lora-minimax-h3
+
+- Page: <https://huggingface.co/lovis93/studio-1939-old-animation-lora-minimax-h3> · revision read: [19214d4c39](https://huggingface.co/lovis93/studio-1939-old-animation-lora-minimax-h3/blob/19214d4c3989de6caca673d534d0d4b16b73b0f7/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-25, last change 2026-08-25.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
+- Weight files: 2, 0.33 GB in total. Largest: `studio1939-strong.safetensors` 0.26 GB; `studio1939-light.safetensors` 0.07 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 2430.
+- Variants named: studio1939-light.safetensors: rank 16, softer painterly/storybook look.; studio1939-strong.safetensors: rank 64, flat-shaded cel animation look..
+- Links on the page: <https://fal.ai>.
+
+- Speed, as the page states it: Card reports 261 shots generated in 28 minutes and 108 shots in 21 minutes, plus an approximately 20-seconds-per-shot accelerated endpoint workflow. Hardware, resolution, clip duration and sampling steps are not specified.
+- Settings, as the page gives them: Trigger gulliv3r, at prompt start; prompt expansion disabled; scale 1.0 or 0.4 to 0.8 for blending; 21:9, 16:9, 4:3. Standard fal minimax/h3/text-to-video/lora endpoint. No sampling step count.
+- Tasks: t2va.
+
+Release status:
+
+> "Both versions are **available now**" (lovis93/studio-1939-old-animation-lora-minimax-h3 model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3:
+
+> "STUDIO 1939 is a style LoRA **for MiniMax H3**" (lovis93/studio-1939-old-animation-lora-minimax-h3 model card, read 2026-12-06)
+
+Reading notes:
+
+- Accelerated endpoints are announced for this Wednesday without an absolute date. The API last_modified is 2026-08-25, so this wording does not establish present availability. No VRAM requirement.
+
+
+### EllaPriest45 Civitai archive
+
+- Not in the starting tree.
+- Status: verified.
+
+#### EllaPriest45/MinimaxH3_Actions
+
+- Page: <https://huggingface.co/EllaPriest45/MinimaxH3_Actions> · revision read: [b2ffa56f9e](https://huggingface.co/EllaPriest45/MinimaxH3_Actions/blob/b2ffa56f9e396d913fb283f024aaa29b019998ae/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-06, last change 2026-11-27.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 467, 126.9 GB in total. Largest: `Groping_me - MinimaxH3 - tou_ch.safetensors` 2.48 GB; `PK Parasyte Turbo (clean up the models visuals and audio) - MinimaxH3 - 3.5-5str,6-8steps,8-3 shift,euler+simple.safetensors` 2.12 GB; `General NSFW REF2VA - MinimaxH3 - 10steps,0.8str.safetensors` 1.99 GB; `Better NSFW motion Sulphur 3-10Eros - MinimaxH3 - use with 10eros v1.0.safetensors` 1.24 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: Whispering - MinimaxH3 - 0.7str,she whisper XYZ.mp4: naming example only, not a documented weight variant..
+
+- Settings, as the page gives them: Filename convention supplies LoRA strength and trigger; omitted strength means 1.0, omitted version means 1.0. No universal sampling settings.
+
+Sampling steps:
+
+> "If I dont put any STR, its because its 1.0." (EllaPriest45/MinimaxH3_Actions model card, read 2026-12-06)
+
+Reading notes:
+
+- API reports 467 weight files and 126.9 GB; the saved all_weight_files list is only a subset. Individual provenance and compatibility are undocumented.
+- API filenames include NSFW material, but the card and tags do not explicitly label the repository NSFW/uncensored; uncensored remains false under the requested card/tag rule. No memory or speed information.
+
+
+### Alvdansen keyframe animation
+
+- Not in the starting tree.
+- Status: partly verified.
+
+#### alvdansen/h3-keyframe-animation
+
+- Page: <https://huggingface.co/alvdansen/h3-keyframe-animation> · revision read: [89b890e83f](https://huggingface.co/alvdansen/h3-keyframe-animation/blob/89b890e83ff6cae4b38fc5e18c2487710916e906/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-14, last change 2026-09-27.
+- Licence fields: `license: other`, `license_name: h3-keyframe-animation-adapter-license-1.0.0`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
+- Weight files: 3, 5.64 GB in total. Largest: `adapters/h3_hero_step12000.safetensors` 1.88 GB; `adapters/h3_seq_step12000.safetensors` 1.88 GB; `adapters/h3_tween_step12000.safetensors` 1.88 GB.
+- Access: gated. Downloads counted by Hugging Face on the read date: 0.
+- Model card: not read.
+
+
+### SexGod1979 fine-tunes and LoRAs
+
+- Not in the starting tree.
+- Status: verified.
+
+#### SexGod1979/PinkCherry-NSFW_MiniMax-H3
+
+- Page: <https://huggingface.co/SexGod1979/PinkCherry-NSFW_MiniMax-H3> · revision read: [08ac92dbd5](https://huggingface.co/SexGod1979/PinkCherry-NSFW_MiniMax-H3/blob/08ac92dbd56a8523beea55aafaaba1a1d72c45cb/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-05, last change 2026-10-08.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 20, 699.28 GB in total. Largest: `beta-0.6-fl2va/PinkCherry_fl2va_MiniMax_H3_bf16_beta-0.6.safetensors` 66.29 GB; `v1-final-fl2va/PinkCherry_v1_bf16_fla2va_H3.safetensors` 66.25 GB; `v1-final-fl2va/PinkCherry_v1_fp16_fla2va_H3.safetensors` 66.25 GB; `v1.5-fl2va/pinkcherry_v1.5_MiniMaxH3_fl2va_bf16_pruned.safetensors` 40.47 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 916.
+- Variants named: 1.8-hybrid: PinkCherry_hybrid_v1.8 pruned, int8 and bf16 (API listing); alpha-0.1 to alpha-0.5 fl2va: int8 ConvRot files (API listing); beta-0.6 fl2va and ref2va-beta-06: bf16, int8 ConvRot and pruned variants (API listing); v1-final-fl2va: bf16 and fp16 (API listing); v1.5-fl2va: pinkcherry_v1.5_MiniMaxH3_fl2va bf16 and int8 pruned, plus minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors (API listing).
+- Links on the page: <https://huggingface.co/lightx2v/Minimax-h3-Turbo/blob/main/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors>.
+
+- Settings, as the page gives them: Euler / simple with the ComfyUI standard FL2VA template (v1.5), with the LightX2V FL2V turbo 8-step LoRA.
+- Tasks: fl2va (first and last frame).
+- The page presents the release as uncensored or adult.
+
+Sampling steps:
+
+> "Use euler/simple comfyUI standard template workflow for fl2va for v1.5" (SexGod1979/PinkCherry-NSFW_MiniMax-H3 model card, read 2026-12-06)
+
+Relation, needs at runtime · lightx2v/Minimax-h3-Turbo:
+
+> "Lightx2v turbo I used thats compatible with v1.5 model:" (SexGod1979/PinkCherry-NSFW_MiniMax-H3 model card, read 2026-12-06)
+
+Reading notes:
+
+- The card is two lines; versions, sizes and tasks beyond v1.5 FL2VA come from the API file listing only (about 699 GB in total).
+- Tags: nsfw, nfaa, not-for-all-audiences. No VRAM, speed, base model field or licence text beyond the front matter (apache-2.0).
+- Created 2026-08-05, last modified 2026-10-08.
+
+#### SexGod1979/AfterMidnight-MiniMax-H3-NSFW
+
+- Page: <https://huggingface.co/SexGod1979/AfterMidnight-MiniMax-H3-NSFW> · revision read: [4b325f6022](https://huggingface.co/SexGod1979/AfterMidnight-MiniMax-H3-NSFW/blob/4b325f60229c136b97501f5830bb277aace738b6/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-18, last change 2026-08-19.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 4, 4.77 GB in total. Largest: `AfterMidnight_ref2va_h3_sexytime_rank64-v1.2.safetensors` 1.19 GB; `AfterMidnight_ref2va_h3_sexytime_rank64_v1.1.safetensors` 1.19 GB; `AfterMidnight_ref2va_h3_sexytime_rank64_v1.safetensors` 1.19 GB; `AfterMidnight_ref2va_h3_softer_rank64_v1.safetensors` 1.19 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 468.
+- Variants named: sexytime: motion-focused variant; softer version: detail/surreal-style variant.
+
+- Settings, as the page gives them: Euler sampler and beta scheduler to avoid audio problems. sexytime strength 1.0; softer strength 0.8-1.0. Use only one variant at a time. No sampling step count.
+- Tasks: ref2va (omni-reference).
+- The page presents the release as uncensored or adult.
+
+Sampling steps:
+
+> "you need to use euler sampler and beta scheduler, or you will get weird audio problems" (SexGod1979/AfterMidnight-MiniMax-H3-NSFW model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3 Ref2VA:
+
+> "minimax h3 lora for things that happen after midnight.  This lora is for the reference to video (ref2va model)" (SexGod1979/AfterMidnight-MiniMax-H3-NSFW model card, read 2026-12-06)
+
+Reading notes:
+
+- API lists sexytime v1, v1.1 and v1.2 files and softer v1; the body does not distinguish the sexytime revisions. API not-for-all-audiences tag sets uncensored=true. No memory or speed claims.
+
+#### SexGod1979/PinkFluffyBunny-MiniMax-H3
+
+- Page: <https://huggingface.co/SexGod1979/PinkFluffyBunny-MiniMax-H3> · revision read: [c943580f34](https://huggingface.co/SexGod1979/PinkFluffyBunny-MiniMax-H3/blob/c943580f34193de759e1192473980905cb9d71e2/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-05, last change 2026-08-17.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 4, 10.33 GB in total. Largest: `PinkFluffyBunny-unpruned-fl2va-v2-rank512.safetensors` 4.48 GB; `PinkFluffyBunny-pruned-fl2va-v1-rank128.safetensors` 2.48 GB; `PinkFluffyBunny-unpruned-fl2va-v2-rank256.safetensors` 2.24 GB; `PinkFluffyBunny-unpruned-fl2va-v2-rank128.safetensors` 1.12 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 50.
+- Variants named: PinkFluffyBunny: alpha LoRA; no individual variant names described in the body.
+
+- Settings, as the page gives them: Strength 0.5 on h3_fl2va_pruned_int8_convrot.safetensors. No step count, sampler or scheduler.
+- Tasks: fl2va (first and last frame).
+
+Sampling steps:
+
+> "Maximum pink achieved at 0.5 str on pruned int8 model." (SexGod1979/PinkFluffyBunny-MiniMax-H3 model card, read 2026-12-06)
+
+Release status:
+
+> "alpha quality so temper expectations" (SexGod1979/PinkFluffyBunny-MiniMax-H3 model card, read 2026-12-06)
+
+Relation, needs at runtime · h3_fl2va_pruned_int8_convrot.safetensors:
+
+> "Use the h3_fl2va_pruned_int8_convrot.safetensors model." (SexGod1979/PinkFluffyBunny-MiniMax-H3 model card, read 2026-12-06)
+
+Reading notes:
+
+- The API has pruned v1 rank128 and unpruned v2 rank128/rank256/rank512 files, but the card recommends only the pruned base and does not describe those variants.
+- No explicit NSFW, not-for-all-audiences, uncensored or abliterated label appears in this card or its tags; uncensored remains false under the specified rule. No VRAM or timing.
+
+#### SexGod1979/NaughtyTimes-MiniMax-H3
+
+- Page: <https://huggingface.co/SexGod1979/NaughtyTimes-MiniMax-H3> · revision read: [cc027ae9e3](https://huggingface.co/SexGod1979/NaughtyTimes-MiniMax-H3/blob/cc027ae9e393578cf646f228d37c29b81bbf6cce/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-07, last change 2026-09-07.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 2, 1.83 GB in total. Largest: `SexGod_NaughtyTimes_v3_rank64_unpruned.safetensors` 1.23 GB; `SexGod_NaughtyTimes_v3_rank64_pruned_NOADALN.safetensors` 0.6 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 161.
+- Variants named: unpruned LoRA: preferred on INT8/BF16 unpruned base; pruned LoRA: author expects poorer results without trained AdaLN projections.
+
+- Settings, as the page gives them: Prefer unpruned INT8/BF16 base; explicit adult-language prompting suggested. No strength or step count stated.
+- Tasks: t2va; i2va (first frame).
+- The page presents the release as uncensored or adult.
+
+Relation, built on · minimax h3 fl2va base model:
+
+> "naughty times is rank64 nsfw lora for minimax h3 fl2va base model." (SexGod1979/NaughtyTimes-MiniMax-H3 model card, read 2026-12-06)
+
+Reading notes:
+
+- Short card; no named weight files in its body. API lists SexGod_NaughtyTimes_v3_rank64_unpruned.safetensors and SexGod_NaughtyTimes_v3_rank64_pruned_NOADALN.safetensors.
+
+
+### malcolmrey per-subject LoRAs
+
+- Not in the starting tree.
+- Status: partly verified.
+
+#### malcolmrey/minimaxh3
+
+- Page: <https://huggingface.co/malcolmrey/minimaxh3> · revision read: [10f31036a8](https://huggingface.co/malcolmrey/minimaxh3/blob/10f31036a851b78add2619ea7d17d87d76a9ec70/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-05, last change 2026-10-18.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 2456, 146.09 GB in total. Largest: `minimaxh3_mileycyrus_v2_fizgig_reflora.safetensors` 0.16 GB; `minimaxh3_mileycyrus_v1_reflora.safetensors` 0.16 GB; `minimaxh3_cbg_v1_reflora.safetensors` 0.15 GB; `minimaxh3_feliciaday_v2_moviesimages_reflora.safetensors` 0.15 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Model card: not read.
+
+
+### SOLRICKS 3D animation style
+
+- Not in the starting tree.
+- Status: partly verified.
+
+#### SOLRICKS/3D-Animation-Style-MiniMax-H3
+
+- Page: <https://huggingface.co/SOLRICKS/3D-Animation-Style-MiniMax-H3> · revision read: [6b383fda3f](https://huggingface.co/SOLRICKS/3D-Animation-Style-MiniMax-H3/blob/6b383fda3f9edfe42deb17c3156d3f2d4a4ec11d/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-27, last change 2026-11-28.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 1, 0.3 GB in total. Largest: `3dsrx_minimax_h3_rank16-step00001250.safetensors` 0.3 GB.
+- Access: gated. Downloads counted by Hugging Face on the read date: 181.
+- Model card: not read.
+
+
+### T8star Sulphur MLP LoRAs
+
+- Not in the starting tree.
+- Status: verified.
+
+#### t8star/Minimax-H3-Sulphur3-MLP-Loars-Comfy
+
+- Page: <https://huggingface.co/t8star/Minimax-H3-Sulphur3-MLP-Loars-Comfy> · revision read: [1958ebc316](https://huggingface.co/t8star/Minimax-H3-Sulphur3-MLP-Loars-Comfy/blob/1958ebc316f837d9d4f8b65ceb897615118c9763/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-12-03, last change 2026-12-04.
+- Licence fields: `license: other`, `license_name: per-file-upstream-terms`. Licence files in the repository: LICENSE-Apache-2.0.txt, LICENSE-MiniMax-H3.txt, LICENSES.md, NOTICE.
+- `base_model` field: SulphurAI/Sulphur-3 (`base_model_relation: adapter`).
+- Weight files: 9, 0.42 GB in total. Largest: `H3电影感V2_S3_MLP.safetensors` 0.09 GB; `H3_COMBAT_V3_S3_MLP.safetensors` 0.09 GB; `H3_Combat_V2_S3_MLP_R8.safetensors` 0.04 GB; `H3_COMBAT_V3_S3_MLP_R8.safetensors` 0.04 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 391.
+- Variants named: H3-Licon-VBVR-I2V-V2_S3_MLP_R8.safetensors: MLP-only conversion; _R8 adaptive SVD rank 4–8, otherwise original rank; H3_COMBAT_V3_S3_MLP.safetensors: MLP-only conversion; _R8 adaptive SVD rank 4–8, otherwise original rank; H3_COMBAT_V3_S3_MLP_R8.safetensors: MLP-only conversion; _R8 adaptive SVD rank 4–8, otherwise original rank; H3_Combat_V2_S3_MLP_R8.safetensors: MLP-only conversion; _R8 adaptive SVD rank 4–8, otherwise original rank; H3电影感V2_S3_MLP.safetensors: MLP-only conversion; _R8 adaptive SVD rank 4–8, otherwise original rank; H3电影感V2_S3_MLP_R8.safetensors: MLP-only conversion; _R8 adaptive SVD rank 4–8, otherwise original rank; MMH3-MPOV_S3_MLP_R8.safetensors: MLP-only conversion; _R8 adaptive SVD rank 4–8, otherwise original rank; Motion_Repair_V2_S3_MLP_R8.safetensors: MLP-only conversion; _R8 adaptive SVD rank 4–8, otherwise original rank; minimax_h3_lms_v1.0_r64_r2-82c3fc759001_S3_MLP_R8.safetensors: MLP-only conversion; _R8 adaptive SVD rank 4–8, otherwise original rank.
+
+- Settings, as the page gives them: Use one compatible H3 LoRA loader on S3 MODEL path, not Corrector. Cinematic V2 test: S3 BF16, 448×256, 72 frames, 24 fps, 20 steps Euler/simple, CFG 1, strength 0.8, no accelerator or Corrector. Start low; compare off/original-rank/R8 with fixed settings; do not stack both versions.
+- Tasks: i2va (first frame).
+
+Sampling steps:
+
+> "448×256、24 fps、72 帧、20 步 Euler/simple、CFG 1、LoRA 强度 0.8" (t8star/Minimax-H3-Sulphur3-MLP-Loars-Comfy model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "权重按文件保留原始上游条款，不以合集许可替换原作者许可。" (t8star/Minimax-H3-Sulphur3-MLP-Loars-Comfy model card, read 2026-12-06)
+
+Release status:
+
+> "Only Cinematic V2 was validated with matched Sulphur‑3 video renders; the other files were checked at the tensor and loader level." (t8star/Minimax-H3-Sulphur3-MLP-Loars-Comfy model card, read 2026-12-06)
+
+Relation, needs at runtime · SulphurAI/Sulphur-3:
+
+> "面向 [Sulphur‑3](https://huggingface.co/SulphurAI/Sulphur-3) 的 **MLP-only LoRA**。" (t8star/Minimax-H3-Sulphur3-MLP-Loars-Comfy model card, read 2026-12-06)
+
+Reading notes:
+
+- Only Cinematic V2 had matched rendered comparisons; Combat V3 had structural checks only, not a separate loader/render test. The English summary is less precise about this exception.
+- LMS R2 is derived from a local user-supplied R2 adapter, not the current upstream standard LMS file. No base model, corrector, accelerator or workflow included. Energy retention is not a quality or speed score.
+
+
+### Playtime-AI LoRAs
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Playtime-AI/Minimax_H3-Megan_Fox
+
+- Page: <https://huggingface.co/Playtime-AI/Minimax_H3-Megan_Fox> · revision read: [317037634b](https://huggingface.co/Playtime-AI/Minimax_H3-Megan_Fox/blob/317037634b88ddabfb2fc96ac192903e3a203301/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-29, last change 2026-08-29.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 1, 0.16 GB in total. Largest: `MM-H3 - Megan Fox v1.1.safetensors` 0.16 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Model card: not read.
+
+#### Playtime-AI/Minimax_H3-Sydney_Sweeney
+
+- Page: <https://huggingface.co/Playtime-AI/Minimax_H3-Sydney_Sweeney> · revision read: [943e621f3e](https://huggingface.co/Playtime-AI/Minimax_H3-Sydney_Sweeney/blob/943e621f3ecb565e28cd75a804af1014d0e81150/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-24, last change 2026-08-24.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 1, 0.16 GB in total. Largest: `MM-H3 - Sydney Sweeney.safetensors` 0.16 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Model card: not read.
+
+#### Playtime-AI/Minimax_H3-Age_Slider
+
+- Page: <https://huggingface.co/Playtime-AI/Minimax_H3-Age_Slider> · revision read: [862f1efe3e](https://huggingface.co/Playtime-AI/Minimax_H3-Age_Slider/blob/862f1efe3ea8b7db068ff35f794627de360ef1e2/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-10, last change 2026-10-06.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 3, 0.39 GB in total. Largest: `MM-H3 - Ref2VA - Age Slider - EXPERIMENTAL.safetensors` 0.16 GB; `MM-H3 - Ref2VA - Age Slider v2 - EXPERIMENTAL.safetensors` 0.16 GB; `MM-H3 - Age Slider v4.safetensors` 0.08 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: Ref2VA version: untested and experimental; filename unspecified.
+
+- Tasks: ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/Playtime-AI/Minimax_H3-Age_Slider/resolve/main/MMH3_Age_Slider_Example.mp4>.
+
+Release status:
+
+> "It is untested and experimental." (Playtime-AI/Minimax_H3-Age_Slider model card, read 2026-12-06)
+
+Reading notes:
+
+- Card contains only a video and a dated update, 10-4-26. API lists Age Slider v4 and two experimental Ref2VA files, but card does not describe them individually. Type other reflects missing explicit architecture information.
+
+
+### H3 AnimateDiff motion
+
+- Not in the starting tree.
+- Status: verified.
+
+#### kentskooking/MiniMax-H3-AnimateDiff-LoRAs
+
+- Page: <https://huggingface.co/kentskooking/MiniMax-H3-AnimateDiff-LoRAs> · revision read: [1e7485abc3](https://huggingface.co/kentskooking/MiniMax-H3-AnimateDiff-LoRAs/blob/1e7485abc382171e1ca16b96408d4dac51489b85/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-22, last change 2026-11-23.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 2, 0.62 GB in total. Largest: `H3_i2v_Single_AnimateDiff_Loop_768.safetensors` 0.31 GB; `H3_i2v_General_AnimateDiff_FLF_768.safetensors` 0.31 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 548.
+- Variants named: H3_i2v_General_AnimateDiff_FLF_768.safetensors: first/last-frame motion, optional animatediff trigger; H3_i2v_Single_AnimateDiff_Loop_768.safetensors: one-image loop, pinkmorph trigger may turn the scene pink.
+- Links on the page: <https://github.com/ostris/ai-toolkit>.
+
+- Settings, as the page gives them: H3 FL2VA; General FLF strength starts at 1.0 and can rise to 2.0. Single Loop: empty prompt recommended to preserve colours. Turbo optional; no inference step count specified.
+- Tasks: i2va (first frame); fl2va (first and last frame).
+
+Relation, built on · MiniMax H3 FL2VA:
+
+> "Both LoRAs were trained with [Ostris AI Toolkit](https://github.com/ostris/ai-toolkit) on MiniMax H3 FL2VA." (kentskooking/MiniMax-H3-AnimateDiff-LoRAs model card, read 2026-12-06)
+
+Reading notes:
+
+- 2500 and 2000 steps are optimizer training steps, not inference settings. No hardware or measured generation time is stated.
+
+
+### Better human motion
+
+- Not in the starting tree.
+- Status: verified.
+
+#### vpakarinen/better-human-motion-h3-lora
+
+- Page: <https://huggingface.co/vpakarinen/better-human-motion-h3-lora> · revision read: [daff6ff171](https://huggingface.co/vpakarinen/better-human-motion-h3-lora/blob/daff6ff171a9f422c4570a538e5587ae6e77976a/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-02, last change 2026-11-05.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 1, 0.31 GB in total. Largest: `better_motion_h3_lora_v1_500.safetensors` 0.31 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 145.
+
+- Settings, as the page gives them: Resolution 720x1280; strength 0.4–0.8; 20–30 steps; card calls 1280 at 30 steps optimal.
+- Tasks: t2va; i2va (first frame).
+- Examples and workflows: <https://huggingface.co/vpakarinen/better-human-motion-h3-lora/resolve/main/demo_video_7.mp4>.
+
+Sampling steps:
+
+> "**Steps:** 20-30" (vpakarinen/better-human-motion-h3-lora model card, read 2026-12-06)
+
+Reading notes:
+
+- No training details, sampler, hardware or timing given. API names better_motion_h3_lora_v1_500.safetensors; the body does not name its file.
+
+
+### Hearmeman anatomy and motion LoRAs
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Hearmeman/minimax-h3-loras
+
+- Page: <https://huggingface.co/Hearmeman/minimax-h3-loras> · revision read: [cf725bf47c](https://huggingface.co/Hearmeman/minimax-h3-loras/blob/cf725bf47ca0b6558ccbd24f52a4c42cd3b25f67/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-18, last change 2026-11-24.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 15, 4.45 GB in total. Largest: `HMCumshot_V2.safetensors` 0.63 GB; `hmpussy_v6_epoch30.safetensors` 0.63 GB; `HMNSFW-Extreme-Realism.safetensors` 0.62 GB; `HMBreasts_085e0750_e40.safetensors` 0.31 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 85533.
+- Variants named: HMCumshot_V1.0.safetensors: HMCumshot v1.0, recent upload; hmmasturbation_v2.safetensors: HMMasturbation v2.0, recent upload; HMNSFW-Extreme-Realism.safetensors: HMNSFW V3 motion adapter; HMNSFW-AIO-V2.5.safetensors: previous HMNSFW motion adapter; HMNSFW_AIO_V2.safetensors: earlier HMNSFW motion adapter; HMCumshot_V2.safetensors: named HMCumshot V0.5 in the card; HMSquirtV0.1.safetensors: experimental action adapter; HMPussyV2.safetensors: current anatomy adapter; Vagina_minimax-h3_epoch20.safetensors: HMPussy V1, stills; vagassist_e40.safetensors + hmpussy_v6_epoch30.safetensors: HMPussy v0.5 still/video pair; HMInnie_v1_e50.safetensors: anatomy shape adapter; HMBreastsV2.safetensors: current chest anatomy adapter; HMBreasts_085e0750_e40.safetensors: previous chest anatomy adapter; HMPenis_v2_e35.safetensors: HMPenis v1.0 anatomy adapter; HMMisDog v1.0: linked on CivitAI, explicitly not mirrored.
+- Links on the page: <https://github.com/Hearmeman24/ComfyUI-MiniMaxRefPack>.
+
+- Settings, as the page gives them: Stock LoraLoaderModelOnly. HMNSFW V3: FL2VA INT8 ConvRot, Euler/Beta, 18 steps, strength 0.6-1.0, no trigger, without Turbo (also said to work). V2.5 strength 0.5-0.9; V2 <=0.5, dpmpp_2m/Beta, 20 steps. HMCumshot V0.5 strength 0.9, T2V/I2V Turbo 8-step at 0.20 Euler/ddim_uniform, R2V Turbo 4-step at 0.85 Euler/beta; optional ExtendIntermediateSteps 2 steps from sigma 0.85. HMSquirt: Euler/Simple, 12 steps, shift 6, Turbo strength 0.5, HMPussy 0.4. HMPussy V1 1.0, v0.5 pair 1.0/0.35. HMBreasts V2 seeds2/ddim_uniform with 8-step Turbo; V1 1.0. Unspecified strengths: start 1.0 and reduce. Choose one version per adapter line.
+- Tasks: t2va; i2va (first frame); ref2va (omni-reference); image.
+- Examples and workflows: <https://civitai.com/models/2834417?modelVersionId=3446189>, <https://civitai.com/models/2846342?modelVersionId=3436891>, <https://civitai.com/models/2857340?modelVersionId=3329529>, <https://civitai.com/models/2893742?modelVersionId=3310312>, <https://civitai.com/models/2848799?modelVersionId=3268969>, <https://hearmemanai.com/>.
+- The page presents the release as uncensored or adult.
+
+Sampling steps:
+
+> "**Euler**, scheduler **Beta**, **18 steps**, without Turbo LoRA." (Hearmeman/minimax-h3-loras model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Use of the MiniMax-H3 base model is governed by the
+[MiniMax-H3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3)." (Hearmeman/minimax-h3-loras model card, read 2026-12-06)
+
+Release status:
+
+> "Experimental, trained on a small dataset, and it does work." (Hearmeman/minimax-h3-loras model card, read 2026-12-06)
+
+Relation, built on · MiniMax-H3 fl2va bf16:
+
+> "LoKr adapters on the MiniMax-H3 fl2va
+bf16 base." (Hearmeman/minimax-h3-loras model card, read 2026-12-06)
+
+Reading notes:
+
+- No VRAM requirement or generation timing. Training durations are not inference timings. Recent HMCumshot and HMMasturbation uploads do not inherit the older release-specific settings.
+- API lists the 15 mirrored weights. The checksum matches are assertions in the card, not independently tested here.
+
+
+### Cinematic Multishot Coverage
+
+- Not in the starting tree.
+- Status: verified.
+
+#### ethanfel/H3_Cinematic_Multishot_Coverage
+
+- Page: <https://huggingface.co/ethanfel/H3_Cinematic_Multishot_Coverage> · revision read: [7d4866c1dd](https://huggingface.co/ethanfel/H3_Cinematic_Multishot_Coverage/blob/7d4866c1dd99be30ced39855be3c06e4da0524e2/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-24, last change 2026-08-24.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: none listed by the API.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: H3_Cinematic_Multishot_Coverage.json: eight-view workflow.
+
+- Settings, as the page gives them: Core ComfyUI nodes only: MiniMaxH3ReferenceToVideo, MiniMaxH3SigmaShift, standard loaders/samplers, ImageFromBatch, BatchImagesNode, ImageStitch. 124 frames at 24 fps; extract frames 2,15,31,46,62,77,92,108. Suggested Ref2VA pruned INT8 ConvRot, Qwen3-VL NVFP4 AWQ, FP16 video VAE and FP32 audio VAE. Keep timing and fixed prompts initially; specify one persistent coverage target. No sampling step count.
+- Tasks: ref2va (omni-reference); image.
+- Examples and workflows: <https://huggingface.co/ethanfel/H3_Cinematic_Multishot_Coverage/blob/main/H3_Cinematic_Multishot_Coverage.json>, <https://huggingface.co/ethanfel/H3_Cinematic_Multishot_Coverage/blob/main/examples/generated-multishot-coverage.png>.
+
+Licence, in the body of the page:
+
+> "MiniMax H3 weights and generated outputs are governed by the [MiniMax H3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)." (ethanfel/H3_Cinematic_Multishot_Coverage model card, read 2026-12-06)
+
+Release status:
+
+> "Hard cuts are deliberately more experimental than a continuous orbit." (ethanfel/H3_Cinematic_Multishot_Coverage model card, read 2026-12-06)
+
+Relation, needs at runtime · Comfy-Org/MiniMax-H3:
+
+> "MiniMax H3 support in ComfyUI comes from [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)." (ethanfel/H3_Cinematic_Multishot_Coverage model card, read 2026-12-06)
+
+Relation, other · PoopMan333/H3_Character_Sheet_Generator:
+
+> "This experiment is directly inspired by **C_Nugget’s H3 Character Sheet Generator**, published under the Hugging Face account **PoopMan333**:" (ethanfel/H3_Cinematic_Multishot_Coverage model card, read 2026-12-06)
+
+Reading notes:
+
+- API lists no weights. This is a workflow, not a trained LoRA.
+- Example prototype shows six views while the downloadable workflow requests eight. Hidden geometry is inferred; semantic reference is not an exact first-frame lock. No VRAM or timing measurements.
+
+
+### Rzgar motion enhancer
+
+- Not in the starting tree.
+- Status: verified.
+
+#### rzgar/minimax-h3_fl2v_8Step_motion_enhancer
+
+- Page: <https://huggingface.co/rzgar/minimax-h3_fl2v_8Step_motion_enhancer> · revision read: [5a31cd3eae](https://huggingface.co/rzgar/minimax-h3_fl2v_8Step_motion_enhancer/blob/5a31cd3eaebd098fed6c1361c4b9195b92e09cd4/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-04, last change 2026-10-07.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 2, 3.33 GB in total. Largest: `minimax-h3_fl2v_8Step_motion_enhancer.safetensors` 1.96 GB; `minimax-h3_fl2v_4Step_motion_enhancer.safetensors` 1.38 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 5842.
+- Variants named: minimax-h3_fl2v_8Step_motion_enhancer.safetensors: eight-step motion/anatomy LoRA; minimax-h3_fl2v_4Step_motion_enhancer.safetensors: linked four-step variant, otherwise undescribed.
+
+- Settings, as the page gives them: Eight steps for the described version; a four-step file is also listed. No sampler, scheduler, CFG, LoRA strength or resolution stated.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame).
+- Examples and workflows: <https://huggingface.co/rzgar/minimax-h3_fl2v_8Step_motion_enhancer/resolve/main/workflow/MiniMax_H3_00063_.mp4>.
+- The page presents the release as uncensored or adult.
+
+Sampling steps:
+
+> "An 8-step LoRA for the **MiniMax-H3 FL2VS** video model" (rzgar/minimax-h3_fl2v_8Step_motion_enhancer model card, read 2026-12-06)
+
+Relation, built on · lightx2v/Minimax-h3-Turbo:
+
+> "built on top of the vanilla [LightX2V 8-step LoRA](https://huggingface.co/lightx2v/Minimax-h3-Turbo/blob/main/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors)." (rzgar/minimax-h3_fl2v_8Step_motion_enhancer model card, read 2026-12-06)
+
+Reading notes:
+
+- The body calls the base FL2VS; the title and filenames say FL2V. Broad metadata tags include reference/video/audio inputs, but the body does not establish those modes for this adapter. No measured memory or speed.
+- This is a task-specialized derivative of LightX2V, not described as an unchanged repack.
+
+
+### MATLOWAI ORB360 and CardSpin
+
+- Not in the starting tree.
+- Status: verified.
+
+#### MATLOWAI/MiniMax-H3-ORB360-CardSpin
+
+- Page: <https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin> · revision read: [de8aa4db6f](https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin/blob/de8aa4db6f9a0d949855f3dc62948ffc691aa6ce/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-28, last change 2026-09-30.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: adapter`).
+- Weight files: 3, 1.79 GB in total. Largest: `minimax_h3_orb360_step1500.safetensors` 0.6 GB; `minimax_h3_orb360_cardspin_v2_step50.safetensors` 0.6 GB; `minimax_h3_orb360_cardspin_step50.safetensors` 0.6 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 3691.
+- Variants named: minimax_h3_orb360_step1500.safetensors: high-resolution orbit LoRA; minimax_h3_orb360_cardspin_v2_step50.safetensors: step 1500 plus 50 card-spin training steps; minimax_h3_orb360_cardspin_step50.safetensors: original 750-step orbit plus 50 card-spin steps.
+- Links on the page: <https://github.com/kohya-ss/musubi-tuner>.
+
+- Settings, as the page gives them: Ref2VA, standard Load LoRA model-only strength 1.0; musubi-tuner >=0.3.5 alternative. Example: 20 steps, 1024x768, 124 frames, 24 fps, seed 20260926. Keep 124 frames for timestamped prompts. Tested sizes: 800x800, 1024x768, 1152x768, 672x832, 832x1024. Set audio sections to N/A for silence.
+- Tasks: ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin/resolve/main/assets/whitecat_cardspin_v2_step50.mp4>, <https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin/resolve/main/assets/whitecat_orbit_step1500.mp4>, <https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin/resolve/main/assets/whitecat_cardspin_step50.mp4>, <https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin/resolve/main/assets/whitecat_orbit_step50.mp4>, <https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin/resolve/main/assets/herschel_origin_glitch_orbit750.mp4>.
+
+Memory and hardware:
+
+> "one NVIDIA RTX PRO 6000 (96 GB)" (MATLOWAI/MiniMax-H3-ORB360-CardSpin model card, read 2026-12-06)
+
+Sampling steps:
+
+> "--video_size 768 1024 --video_length 124 --infer_steps 20" (MATLOWAI/MiniMax-H3-ORB360-CardSpin model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "[MiniMax H3 Community License Agreement](LICENSE)" (MATLOWAI/MiniMax-H3-ORB360-CardSpin model card, read 2026-12-06)
+
+Release status:
+
+> "**Camera-height (angle offset) prompts do not hold on real photos yet.**" (MATLOWAI/MiniMax-H3-ORB360-CardSpin model card, read 2026-12-06)
+
+Relation, built on · MiniMax-H3 Ref2VA:
+
+> "Rank-32 LoRAs for MiniMax-H3 **Ref2VA**." (MATLOWAI/MiniMax-H3-ORB360-CardSpin model card, read 2026-12-06)
+
+Reading notes:
+
+- Training time (about 62 s/step, 26 hours) is not inference speed. Height changes fail on real photos and large vertical changes fail in tests. CardSpin was learned from one generated clip.
+
+
+### Waryusya style
+
+- Not in the starting tree.
+- Status: verified.
+
+#### waryusya/waryusya_MiniMaxH3
+
+- Page: <https://huggingface.co/waryusya/waryusya_MiniMaxH3> · revision read: [dd54d48c43](https://huggingface.co/waryusya/waryusya_MiniMaxH3/blob/dd54d48c43b68d43d68d94bf06716bdddbdbdd7c/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-19, last change 2026-11-24.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image, Comfy-Org/MiniMax-H3, MiniMaxAI/MiniMax-H3.
+- Weight files: 30, 9.31 GB in total. Largest: `vid_waryusya-minimax-h3-vid-minimax-h3-base-epoch-04.safetensors` 0.31 GB; `vid_waryusya-minimax-h3-vid-minimax-h3-base-epoch-05.safetensors` 0.31 GB; `vid_waryusya-minimax-h3-vid-minimax-h3-base-epoch-06.safetensors` 0.31 GB; `vid_waryusya-minimax-h3-vid-minimax-h3-base-epoch-07.safetensors` 0.31 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 2546.
+- Variants named: img_: image/T2I style variants; vid_: video/T2V/I2V variants; no-audio-data_: stripped audio-weight variants, as named in card; epochs 07–10: recommended.
+
+- Settings, as the page gives them: Trigger waryusya; strength 0.7–1.0; recommended epochs 07–10.
+- Tasks: image; t2va; i2va (first frame).
+- Examples and workflows: <https://huggingface.co/waryusya/waryusya_MiniMaxH3/resolve/main/MiniMax_H3_00195_.mp4>, <https://huggingface.co/waryusya/waryusya_MiniMaxH3/resolve/main/MiniMax_H3_00164_.mp4>, <https://huggingface.co/waryusya/waryusya_MiniMaxH3/resolve/main/MiniMax_H3_00166_.mp4>, <https://huggingface.co/waryusya/waryusya_MiniMaxH3/resolve/main/MiniMax_H3_00167_.mp4>, <https://huggingface.co/waryusya/waryusya_MiniMaxH3/resolve/main/MiniMax_H3_00169_.mp4>, <https://huggingface.co/waryusya/waryusya_MiniMaxH3/resolve/main/MiniMax_H3_00175_.mp4>.
+
+Sampling steps:
+
+> "**Recommended LoRA strength**: `0.7` – `1.0`" (waryusya/waryusya_MiniMaxH3 model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3:
+
+> "Original 2D anime / illustration style LoRA for **MiniMax H3**" (waryusya/waryusya_MiniMaxH3 model card, read 2026-12-06)
+
+Reading notes:
+
+- API uses no_audio_vid_ filename prefix, whereas card describes no-audio-data_. API lists ten epochs for each of three sets.
+
 
 ## Still-image branch
 
@@ -4590,41 +8633,329 @@ Reading notes:
 
 #### MiniMaxAI/MiniMax-H3-Image
 
-- Page: <https://huggingface.co/MiniMaxAI/MiniMax-H3-Image> · revision read: [fbde899fff](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/fbde899fffb5c5225ee8dd7027680113746af42e/README.md)
-- Created 2026-11-03, last change 2026-11-11.
+- Page: <https://huggingface.co/MiniMaxAI/MiniMax-H3-Image> · revision read: [8ced600686](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/8ced60068623def5b74b4d10558117cb61d6482d/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-11-03, last change 2026-11-16.
 - Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
 - Weight files: 41, 203.97 GB in total. Largest: `transformer_diffusers/diffusion_pytorch_model-00002-of-00012.safetensors` 5.84 GB; `transformer_diffusers/diffusion_pytorch_model-00005-of-00012.safetensors` 5.84 GB; `transformer_diffusers/diffusion_pytorch_model-00008-of-00012.safetensors` 5.84 GB; `transformer_diffusers/diffusion_pytorch_model-00011-of-00012.safetensors` 5.84 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 667.
-- Variants named: MiniMax-H3-Image (BF16 DiT, 68.65 GB); MiniMax-H3-Image-PE (optional prompt expander, NVFP4, 17.9 GB).
-- Links on the page: <https://github.com/MiniMax-AI/MiniMax-H3>, <https://docs.sglang.io/cookbook/diffusion/MiniMax/MiniMax-H3-image>, <https://recipes.vllm.ai/MiniMaxAI/MiniMax-H3-Image>, <https://huggingface.co/docs/diffusers/main/en/api/pipelines/minimax_h3_image>.
+- Access: open. Downloads counted by Hugging Face on the read date: 1325661.
+- Variants named: transformer/: BF16 DiT with FP32 embedding, timestep and output layers; pdd_fused_heads.safetensors and pdd_config.json: per-step heads and schedule; vae/: FP32 image VAE; MiniMax-H3-Image-PE: optional NVFP4 prompt expander in a separate repository.
+- Links on the page: <https://github.com/MiniMax-AI/MiniMax-H3-Image>, <https://github.com/vllm-project/vllm-omni>, <https://github.com/huggingface/diffusers>, <https://github.com/ModelTC/LightX2V>, <https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_image>, <https://github.com/modelscope/DiffSynth-Studio>, <https://github.com/Comfy-Org/ComfyUI>.
+
+- Settings, as the page gives them: 6 sampling steps, guidance_scale=1, no negative prompt; 4–20 MP working range, around 16 MP recommended (4096×4096 to 6272×2688). Detailed English prompts; up to 16 reference images. API example rejects other step/CFG values.
+- Tasks: image.
+- Examples and workflows: <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_minimax_h3_image_t2i.json>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_minimax_h3_image_edit.json>.
 
 Memory and hardware:
 
-> "supported, including NVIDIA H200, RTX PRO 6000 Blackwell, AMD Instinct MI350X and more" (MiniMaxAI/MiniMax-H3-Image model card, read 2026-11-11)
+> "supported, including NVIDIA H200, RTX PRO 6000 Blackwell, AMD Instinct MI350X and more." (MiniMaxAI/MiniMax-H3-Image model card, read 2026-12-06)
 
 Sampling steps:
 
-> "distilled to 6 sampling steps (6 NFEs) with no classifier-free guidance" (MiniMaxAI/MiniMax-H3-Image model card, read 2026-11-11)
+> "distilled to 6 sampling steps (6 NFEs) with no classifier-free guidance." (MiniMaxAI/MiniMax-H3-Image model card, read 2026-12-06)
 
 Licence, in the body of the page:
 
-> "MiniMax-H3-Image is released under the [MiniMax-H3-Image Community License Agreement]" (MiniMaxAI/MiniMax-H3-Image model card, read 2026-11-11)
+> "MiniMax-H3-Image is released under the [MiniMax-H3-Image Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE)." (MiniMaxAI/MiniMax-H3-Image model card, read 2026-12-06)
 
-Relation, needs at runtime · MiniMaxAI/MiniMax-H3 (text_encoder/ folder):
+Relation, built on · MiniMax H3:
 
-> "Text encoder | Not in this repository." (MiniMaxAI/MiniMax-H3-Image model card, read 2026-11-11)
+> "MiniMax-H3-Image follows the H3-Base design with the audio branch removed." (MiniMaxAI/MiniMax-H3-Image model card, read 2026-12-06)
 
-Relation, needs at runtime · MiniMaxAI/MiniMax-H3 (Qwen3-VL text encoder):
+Relation, needs at runtime · MiniMax-H3 text encoder:
 
-> "the full Qwen3-VL text encoder of MiniMax-H3, unchanged" (MiniMaxAI/MiniMax-H3-Image model card, read 2026-11-11)
+> "MiniMax-H3 text encoder unchanged." (MiniMaxAI/MiniMax-H3-Image model card, read 2026-12-06)
 
 Reading notes:
 
-- The card does not say how the image DiT was initialised or trained; it only says it follows the H3-Base design with the audio branch removed.
-- Licence is a separate agreement from the video model (metadata: minimax-h3-image-community-license-agreement); card also says separate written authorization is requested through an application form: "The separate written authorization described in Section IV of the license".
-- The text encoder (66.7 GB) is not in this repository and is fetched from MiniMaxAI/MiniMax-H3.
-- The card contains empty template links: "use [T2I template]() / [Edit template]()".
+- API inventory lists text_encoder/ weights although the card says the text encoder is not in this repository. It also lists transformer_diffusers/ and vae_diffusers/ in addition to the native layout.
+- Changed repository: API last_modified is 2026-11-16; the November family list contains only identity and membership, so exact card additions cannot be established.
+
+#### kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF
+
+- Page: <https://huggingface.co/kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF> · revision read: [8b062d63e7](https://huggingface.co/kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF/blob/8b062d63e74db4ec9d6bef1c4bfdf2632fcfa9bb/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-16, last change 2026-11-18.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: Comfy-Org/MiniMax-H3-Image.
+- Weight files: 3, 21.42 GB in total. Largest: `Kenzan-Qwen3VL-32B-L50-MiniMaxH3-PinGrid-Q2_K-M6-16G.gguf` 11.23 GB; `Kenzan-MiniMax-H3-Image-20B-PinGrid-Q3_K-M6-16G.gguf` 9.02 GB; `minimax_h3_image_vae_fp16.safetensors` 1.17 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 2211.
+- Variants named: Kenzan-MiniMax-H3-Image-20B-PinGrid-Q3_K-M6-16G.gguf: 20.11B DiT, mixed Q3_K/Q4_0/Q5_K/Q2_K, 8.40 GiB.; Kenzan-Qwen3VL-32B-L50-MiniMaxH3-PinGrid-Q2_K-M6-16G.gguf: 50-layer encoder, mixed low-bit weights and Q8_0 visual branch, 10.46 GiB.; minimax_h3_image_vae_fp16.safetensors: original FP16 image VAE, 1.09 GiB.; recipes/convert_dit_to_gguf.py and recipes/convert_te_to_gguf.py: conversion recipes..
+- Links on the page: <https://github.com/leejet/stable-diffusion.cpp>, <https://github.com/city96/ComfyUI-GGUF>.
+
+- Speed, as the page states it: Card benchmark on Mac mini M6 16 GB, 1024×1024, 6 steps Euler/simple: ComfyUI MPS 13.27 s/step and 5.36 s VAE decode; Metal 4 stable-diffusion.cpp 7.20 to 8.24 s/step and 2.43 to 2.59 s decode. Claimed 1.8× DiT and 2.1× VAE speed-up.
+- Settings, as the page gives them: 1024×1024, 6 steps, Euler/simple, CFG 1, --offload-to-cpu, --flash-attn on. Patched/specialized Metal 4 runtime or ComfyUI with ComfyUI-GGUF.
+- Tasks: image.
+
+Memory and hardware:
+
+> "Apple Mac mini M6, 16 GB Unified Memory" (kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF model card, read 2026-12-06)
+
+Sampling steps:
+
+> "6 steps `euler/simple`" (kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF model card, read 2026-12-06)
+
+Relation, repack of · Comfy-Org/MiniMax-H3-Image:
+
+> "base_model: Comfy-Org/MiniMax-H3-Image" (kabcnd/Kenzan-MiniMax-H3-Image-20B-PinGrid-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- Hardware name and benchmarks are recorded as stated, not independently tested. Card sizes are GiB; API uses GB, so the numerical size difference is not a contradiction.
+- Grouped with the existing image base family because this is a quantization of its weights, not a separately described trained derivative.
+
+#### Hearthscale/MiniMax-H3-Image-GGUF
+
+- Page: <https://huggingface.co/Hearthscale/MiniMax-H3-Image-GGUF> · revision read: [2cd99b1e73](https://huggingface.co/Hearthscale/MiniMax-H3-Image-GGUF/blob/2cd99b1e7307385b61def10c5caf0cbbef3aaaa2/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-11-10, last change 2026-11-10.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image (`base_model_relation: quantized`).
+- Weight files: 4, 55.58 GB in total. Largest: `minimax_h3_image_pruned-Q8_0.gguf` 21.45 GB; `minimax_h3_image_pruned-Q5_K_M.gguf` 13.93 GB; `minimax_h3_image_pruned-Q4_K_M.gguf` 11.43 GB; `minimax_h3_image_pruned-Q3_K_M.gguf` 8.77 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1055500.
+- Variants named: minimax_h3_image_pruned-Q8_0.gguf: highest-fidelity listed quant; minimax_h3_image_pruned-Q5_K_M.gguf: near-Q8 option; minimax_h3_image_pruned-Q4_K_M.gguf: recommended; minimax_h3_image_pruned-Q3_K_M.gguf: smallest listed quant preserving lettering.
+- Links on the page: <https://github.com/leejet/stable-diffusion.cpp>, <https://hearthscale.com>, <https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/minimax_h3_image.md>.
+
+- Speed, as the page states it: RTX 3080 10 GB, 32 GB RAM, Vulkan, Q2_K_M encoder, auto-fit on/max-vram 6, 1024², 6 steps: total/sampling Q8_0 285/265 s, Q5_K_M 98/76 s, Q4_K_M 61/38 s, Q3_K_M 52/31 s. Q4_K_M at 2048² takes 77 s; 1024² editing takes 76 s.
+- Settings, as the page gives them: stable-diffusion.cpp >=master-1088 or Hearthscale 0.3.2; 6 steps, cfg-scale 1, euler, sigmas minimax-h3-image, auto-fit on. Requires H3-Image FP16 VAE and Qwen3-VL GGUF encoder; up to 16 -r reference images.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/Hearthscale/MiniMax-H3-Image-GGUF/resolve/main/assets/menu.png>, <https://huggingface.co/Hearthscale/MiniMax-H3-Image-GGUF/resolve/main/assets/portrait.png>, <https://huggingface.co/Hearthscale/MiniMax-H3-Image-GGUF/resolve/main/assets/edit.png>, <https://huggingface.co/Hearthscale/MiniMax-H3-Image-GGUF/resolve/main/assets/bookshop.jpg>, <https://huggingface.co/Hearthscale/MiniMax-H3-Image-GGUF/resolve/main/assets/city.png>, <https://huggingface.co/Hearthscale/MiniMax-H3-Image-GGUF/resolve/main/assets/poster.png>.
+
+Memory and hardware:
+
+> "Every file runs on a 10 GB graphics card with 32 GB of system memory, at the times below." (Hearthscale/MiniMax-H3-Image-GGUF model card, read 2026-12-06)
+
+Sampling steps:
+
+> "Each picture takes 6 steps, on the schedule the model was distilled for." (Hearthscale/MiniMax-H3-Image-GGUF model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The files follow the licence of the original model, the [MiniMax-H3-Image Community License Agreement](LICENSE)." (Hearthscale/MiniMax-H3-Image-GGUF model card, read 2026-12-06)
+
+Relation, repack of · Comfy-Org/MiniMax-H3-Image:
+
+> "The files are converted from `minimax_h3_image_pruned_bf16.safetensors` in [Comfy-Org/MiniMax-H3-Image](https://huggingface.co/Comfy-Org/MiniMax-H3-Image)" (Hearthscale/MiniMax-H3-Image-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- Grouped with the H3-Image family as a repack of the image model rather than video-base GGUF. No Q2 diffusion file is published because the card reports damaged lettering/detail.
+
+#### vantagewithai/MiniMax-H3-Image-ComfyUI-GGUF
+
+- Page: <https://huggingface.co/vantagewithai/MiniMax-H3-Image-ComfyUI-GGUF> · revision read: [d15c3ac1f2](https://huggingface.co/vantagewithai/MiniMax-H3-Image-ComfyUI-GGUF/blob/d15c3ac1f22bf531201b52d12cb7fb6ecc7d875d/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-12.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 4, 55.54 GB in total. Largest: `minimax_h3_image_pruned-Q6_K.gguf` 17.65 GB; `minimax_h3_image_pruned-Q5_K_M.gguf` 15.09 GB; `minimax_h3_image_pruned-Q4_K_M.gguf` 12.68 GB; `minimax_h3_image_pruned-Q3_K_M.gguf` 10.12 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 8355.
+- Variants named: minimax_h3_image_pruned_int8_convrot.safetensors: diffusion model named in the folder example; qwen3.5_9b_w4a8_gptq.safetensors: optional prompt enhancer; qwen3vl_32b_minimax_h3_int8_convrot.safetensors: text encoder option; qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors: text encoder option; minimax_h3_image_vae_fp16.safetensors: image VAE.
+
+- Settings, as the page gives them: Prompt enhancement with qwen3.5_9b_w4a8_gptq and Generate Text node. No steps, CFG, sampler or resolution specified.
+- Tasks: image.
+
+Licence, in the body of the page:
+
+> "Note [MiniMax H3 Image license agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE) is different from the original MiniMax H3 license:" (vantagewithai/MiniMax-H3-Image-ComfyUI-GGUF model card, read 2026-12-06)
+
+Relation, repack of · MiniMaxAI/MiniMax-H3-Image:
+
+> "**GGUF Quants of Minimax H3 Image for ComfyUI.**" (vantagewithai/MiniMax-H3-Image-ComfyUI-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- Folder example lists a safetensors INT8 model, whereas API inventories Q3_K_M, Q4_K_M, Q5_K_M and Q6_K GGUF files. The card does not describe those four variants individually.
+
+#### MiniMaxAI/MiniMax-H3-Image-PE
+
+- Page: <https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE> · revision read: [35603d4b63](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE/blob/35603d4b63949afa12cb098227fffefedf081afa/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-11-08, last change 2026-11-10.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: Qwen/Qwen3.8-27B.
+- Weight files: 4, 17.92 GB in total. Largest: `model-00003-of-00004.safetensors` 5.0 GB; `model-00002-of-00004.safetensors` 4.99 GB; `model-00001-of-00004.safetensors` 4.98 GB; `model-00004-of-00004.safetensors` 2.95 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 7349.
+- Variants named: MiniMax-H3-Image-PE: FP4 text-to-image prompt-expansion weights; prompt/t2i/: task/system prompts and request parameters; prompt/edit/task_prompt.txt: image-editing prompt for a vision-language model.
+- Links on the page: <https://github.com/MiniMax-AI/MiniMax-H3>.
+
+- Settings, as the page gives them: SGLang >=0.5.23 and xgrammar >=0.2.7. temperature=1.0, top_p=0.95, top_k=20, min_p=0, presence_penalty=0, repetition_penalty=1, max_tokens=4096, reasoning_effort=xhigh, thinking/preserve_thinking=true; constrained JSON.
+- Tasks: other.
+
+Memory and hardware:
+
+> "The FP4 weights stay in 4-bit and use about 19 GiB of GPU memory." (MiniMaxAI/MiniMax-H3-Image-PE model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "MiniMax-H3-Image-PE is part of MiniMax-H3-Image and is released under the [MiniMax-H3-Image Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE)." (MiniMaxAI/MiniMax-H3-Image-PE model card, read 2026-12-06)
+
+Release status:
+
+> "Image editing PE is still under development; this release provides its prompt only." (MiniMaxAI/MiniMax-H3-Image-PE model card, read 2026-12-06)
+
+Relation, built on · Qwen/Qwen3.8-27B:
+
+> "fine-tuned from [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B), FP4" (MiniMaxAI/MiniMax-H3-Image-PE model card, read 2026-12-06)
+
+Reading notes:
+
+- The prompt-only editing introduction and later editing-capable Modular Diffusers example are not fully reconciled. This is a text component, not an image generator.
+
+#### Comfy-Org/MiniMax-H3-Image
+
+- Page: <https://huggingface.co/Comfy-Org/MiniMax-H3-Image> · revision read: [a70325ac34](https://huggingface.co/Comfy-Org/MiniMax-H3-Image/blob/a70325ac34ca5c0c83df578bb5e02237460c1d8d/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-11-08, last change 2026-11-23.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 8, 142.39 GB in total. Largest: `diffusion_models/minimax_h3_image_pruned_bf16.safetensors` 40.23 GB; `text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors` 27.14 GB; `diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors` 20.98 GB; `text_encoders/qwen3.8_27b_minimax_h3_image_pe_w4a8_gptq.safetensors` 17.29 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 6338952.
+- Variants named: minimax_h3_image_pruned_int8_convrot.safetensors: diffusion model; qwen3.5_9b_w4a8_gptq.safetensors: text-generation component; qwen3.8_27b_minimax_h3_image_pe_w4a8_gptq.safetensors: recommended prompt enhancer; qwen3vl_32b_minimax_h3_int8_convrot.safetensors: text encoder; qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors: text encoder; minimax_h3_image_vae_fp16.safetensors: image VAE.
+
+- Settings, as the page gives them: Use Generate Text with qwen3.8_27b_minimax_h3_image_pe_w4a8_gptq and official T2I system prompts; place diffusion models, text encoders and VAE in their ComfyUI model folders. No step count stated.
+- Tasks: image.
+- Examples and workflows: <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_minimax_h3_image_edit.json>, <https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_minimax_h3_image_edit-1.webp>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_minimax_h3_image_t2i.json>, <https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_minimax_h3_image_t2i-1.webp>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_minimax_h3_image_character_swap.json>, <https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_minimax_h3_image_character_swap-2.webp>.
+
+Licence, in the body of the page:
+
+> "Note [MiniMax H3 Image license agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE) is different from the original MiniMax H3 license:" (Comfy-Org/MiniMax-H3-Image model card, read 2026-12-06)
+
+Relation, repack of · MiniMaxAI/MiniMax-H3-Image:
+
+> "Original model repository:
+
+- https://huggingface.co/MiniMaxAI/MiniMax-H3-Image" (Comfy-Org/MiniMax-H3-Image model card, read 2026-12-06)
+
+Reading notes:
+
+- API additionally lists BF16 and W4A8 diffusion files not described in the card folder tree.
+
+#### nihui-szyl/h3-image-ncnn
+
+- Page: <https://huggingface.co/nihui-szyl/h3-image-ncnn> · revision read: [442cf18968](https://huggingface.co/nihui-szyl/h3-image-ncnn/blob/442cf189686d1d78e7d3fa912ea09a17dadd7f24/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-13, last change 2026-11-16.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: LICENSE.
+- `base_model` field: empty.
+- Weight files: 10, 119.56 GB in total. Largest: `h3image/text_encoder/text_encoder.ncnn.bin` 48.76 GB; `h3image/transformer/transformer-core.ncnn.bin` 40.14 GB; `h3image/transformer/fixed-build/modulations.ncnn.bin` 26.11 GB; `h3image/text_encoder/embedding.bin` 1.56 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 153.
+- Variants named: transformer-core.ncnn.bin + .param: shared 40.14 GB DiT core; fixed-modulations-bf16.bin: default six-step bank; fixed-modulations-bf16-steps4.bin: experimental four-step bank; fixed-modulations-bf16-steps5.bin: experimental five-step bank; fixed-build/modulations.ncnn.bin + .param: optional 26.11 GB online conditioning producer.
+
+- Settings, as the page gives them: Updated h3image runtime with unified split DiT, H3-fixed-model-v2 identities and H3FIXED v3/v4. Default six steps; experimental four/five-step banks. --fixed-modulations 1 uses banks or falls back to online producer; 0 forces online conditioning.
+- Tasks: image.
+
+Memory and hardware:
+
+> "the native runtime streams weights when necessary" (nihui-szyl/h3-image-ncnn model card, read 2026-12-06)
+
+Release status:
+
+> "Four and five steps change the released six-step schedule and remain experimental." (nihui-szyl/h3-image-ncnn model card, read 2026-12-06)
+
+Relation, repack of · MiniMax-H3-Image:
+
+> "BF16 ncnn weights for MiniMax-H3-Image text-to-image and reference-image editing." (nihui-szyl/h3-image-ncnn model card, read 2026-12-06)
+
+Reading notes:
+
+- Prepared deployment size of 93.46 GB is download size, not a RAM minimum. The card states the redundant full transformer was removed; API inventory contains the split core/producer/banks. No elapsed speed measurement.
+
+#### AbrahamPJ/minimax-h3-image-q4_0-gguf
+
+- Page: <https://huggingface.co/AbrahamPJ/minimax-h3-image-q4_0-gguf> · revision read: [8b5630d129](https://huggingface.co/AbrahamPJ/minimax-h3-image-q4_0-gguf/blob/8b5630d129c795f4a52a3750ca01d2a97c21ee82/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-18, last change 2026-11-19.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 1, 11.57 GB in total. Largest: `minimax_h3_image_q4_0.gguf` 11.57 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 3008.
+- Variants named: Q4_0 GGUF diffusion transformer: 528 tensors, 11,573,102,144 bytes; output filename not specified in card.
+- Links on the page: <https://github.com/AbrahamPaulJ/nightmare-mobile>.
+
+- Settings, as the page gives them: 6 steps, Euler, CFG 1; H3-Image VAE and H3 text encoder required.
+- Tasks: image.
+
+Sampling steps:
+
+> "6 steps, Euler, CFG 1." (AbrahamPJ/minimax-h3-image-q4_0-gguf model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "a Model Derivative under that licence and carries the same terms." (AbrahamPJ/minimax-h3-image-q4_0-gguf model card, read 2026-12-06)
+
+Relation, repack of · Comfy-Org/MiniMax-H3-Image:
+
+> "made from Comfy-Org's
+`diffusion_models/minimax_h3_image_pruned_bf16.safetensors`" (AbrahamPJ/minimax-h3-image-q4_0-gguf model card, read 2026-12-06)
+
+Reading notes:
+
+- API names output minimax_h3_image_q4_0.gguf; no measured mobile speed or memory claim.
+
+#### BennyDaBall/MiniMax-H3-Image-ComfyUI-NVFP4
+
+- Page: <https://huggingface.co/BennyDaBall/MiniMax-H3-Image-ComfyUI-NVFP4> · revision read: [23997bae42](https://huggingface.co/BennyDaBall/MiniMax-H3-Image-ComfyUI-NVFP4/blob/23997bae42157a0712291d210feb155d688d0d5f/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-13, last change 2026-11-16.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: NOTICE.txt.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image, Comfy-Org/MiniMax-H3-Image (`base_model_relation: quantized`).
+- Weight files: 1, 12.54 GB in total. Largest: `diffusion_models/MiniMax-H3-Image-ComfyUI-NVFP4.safetensors` 12.54 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 25239.
+- Variants named: diffusion_models/MiniMax-H3-Image-ComfyUI-NVFP4.safetensors: 12.54 GB W4A4 transformer.
+- Links on the page: <https://arxiv.org/abs/2210.17323>, <https://arxiv.org/abs/2609.36654>, <https://arxiv.org/abs/2512.02010>.
+
+- Speed, as the page states it: RTX 5090, stock ComfyUI 0.45.0, Euler/simple/6 steps/CFG 1, warm median of 5 including sampling, decode and PNG save: 3.07 s at 2048x2048 and 12.93 s at 4096x4096; official W4A8 3.68/14.52 s, BF16 8.24/27.40 s.
+- Settings, as the page gives them: Stock loaders, no custom nodes, weight_dtype default; Euler/simple, 6 steps, CFG 1, 4–16 MP. Stock H3 Image encoder and VAE required. Prompt expander disabled in supplied workflows.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/BennyDaBall/MiniMax-H3-Image-ComfyUI-NVFP4/tree/main/assets/hero>, <https://huggingface.co/BennyDaBall/MiniMax-H3-Image-ComfyUI-NVFP4/tree/main/assets/edits>, <https://huggingface.co/BennyDaBall/MiniMax-H3-Image-ComfyUI-NVFP4/tree/main/comparisons>, <https://huggingface.co/BennyDaBall/MiniMax-H3-Image-ComfyUI-NVFP4/resolve/main/workflows/MiniMax-H3-Image-NVFP4_Text_to_Image.json>, <https://huggingface.co/BennyDaBall/MiniMax-H3-Image-ComfyUI-NVFP4/resolve/main/workflows/MiniMax-H3-Image-NVFP4_Image_Edit.json>.
+
+Memory and hardware:
+
+> "the FP4 speed-up needs an NVIDIA Blackwell GPU (RTX 50 series, RTX PRO Blackwell, DGX Spark)." (BennyDaBall/MiniMax-H3-Image-ComfyUI-NVFP4 model card, read 2026-12-06)
+
+Sampling steps:
+
+> "**Settings:** euler, simple, 6 steps, CFG 1." (BennyDaBall/MiniMax-H3-Image-ComfyUI-NVFP4 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "[MiniMax H3 Image Community License Agreement]" (BennyDaBall/MiniMax-H3-Image-ComfyUI-NVFP4 model card, read 2026-12-06)
+
+Relation, repack of · Comfy-Org/MiniMax-H3-Image:
+
+> "This repository is a quantized derivative, built from the [Comfy-Org](https://huggingface.co/Comfy-Org/MiniMax-H3-Image) repackaged BF16 file" (BennyDaBall/MiniMax-H3-Image-ComfyUI-NVFP4 model card, read 2026-12-06)
+
+Reading notes:
+
+- 29.40 GB denotes combined file sizes, not measured VRAM. Benchmarks used INT8 ConvRot encoder although distributed workflow selects the NVFP4 encoder.
+
+#### Abiray/MiniMax-H3-Image-GGUF
+
+- Page: <https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF> · revision read: [fec7ec774d](https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF/blob/fec7ec774db49d0c785bdc2174a488576b7396dd/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-11-10, last change 2026-11-11.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 5, 53.01 GB in total. Largest: `MiniMax-H3-Image-Pruned-Q5_K_M.gguf` 14.08 GB; `MiniMax-H3-Image-Pruned-Q4_K_M.gguf` 11.57 GB; `MiniMax-H3-Image-Pruned-Q4_K_S.gguf` 11.57 GB; `MiniMax-H3-Image-Pruned-Q3_K_M.gguf` 8.91 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 372962.
+- Variants named: MiniMax-H3-Image-Pruned-Q2_K.gguf: smallest variant; MiniMax-H3-Image-Pruned-Q3_K_M.gguf: 3-bit variant; MiniMax-H3-Image-Pruned-Q4_K_S.gguf: 4-bit small variant; MiniMax-H3-Image-Pruned-Q4_K_M.gguf: recommended 4-bit variant; MiniMax-H3-Image-Pruned-Q5_K_M.gguf: 5-bit variant; minimax_h3_image_gguf_fix.py: optional fallback for older loaders.
+- Links on the page: <https://github.com/city96/ComfyUI-GGUF>.
+
+- Settings, as the page gives them: ComfyUI >=0.45.0 and ComfyUI-GGUF Unet Loader; Euler, simple or sgm_uniform, exactly 6 steps, CFG 1, denoise 1; 1024x1024 to 4096x4096. Dedicated 24-channel image VAE and Qwen3-VL-32B encoder required.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF/blob/main/image_minimax_h3_image_t2i_gguf.json>.
+
+Memory and hardware:
+
+> "8 GB – 10 GB VRAM" (Abiray/MiniMax-H3-Image-GGUF model card, read 2026-12-06)
+
+Sampling steps:
+
+> "**Sampling Steps:** `6` (the fused PDD heads are calibrated for exactly 6 steps)" (Abiray/MiniMax-H3-Image-GGUF model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "This model is subject to the **[MiniMax-H3-Image Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE)**." (Abiray/MiniMax-H3-Image-GGUF model card, read 2026-12-06)
+
+Relation, repack of · Comfy-Org/MiniMax-H3-Image:
+
+> "converted directly from the structurally pruned BF16 master checkpoint provided by **[Comfy-Org](https://huggingface.co/Comfy-Org/MiniMax-H3-Image)**" (Abiray/MiniMax-H3-Image-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- Quality equivalence claims are not accompanied by a benchmark table. API rounds Q4 files to 11.57 GB and Q5 to 14.08 GB, while the card uses 11.60 and 14.10 GB.
 
 
 ### Fizgig training adapter
@@ -4634,31 +8965,34 @@ Reading notes:
 
 #### ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter
 
-- Page: <https://huggingface.co/ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter> · revision read: [a5c858a444](https://huggingface.co/ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter/blob/a5c858a444aa5a701fb746360a7cfe4d40b9655d/README.md)
-- Created 2026-11-10, last change 2026-11-10.
+- Page: <https://huggingface.co/ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter> · revision read: [f1a4547596](https://huggingface.co/ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter/blob/f1a4547596faeb98bae568dd28da296c49fbe0a1/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-11-10, last change 2026-11-11.
 - Licence fields: `license: other`, `license_name: minimax-h3-image-community-license`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3-Image.
 - Weight files: 1, 0.15 GB in total. Largest: `fizgig_minimax_h3_image_training_adapter.safetensors` 0.15 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: Standard kohya-key rank-16 LoRA covering attention and MLP in all 50 blocks; filename not given in card.
 - Links on the page: <https://github.com/shootthesound/Fizgig>.
+
+- Settings, as the page gives them: Training only: freeze at strength 1.0; disable at inference. Adapter training used about 1 MP, six distilled noise levels, AdamW 1e-4, EMA 0.998, 4000 training steps; these are not inference settings.
+- Tasks: image.
 
 Licence, in the body of the page:
 
-> "this adapter is a Model Derivative of MiniMax-H3-Image and is distributed under the" (ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter model card, read 2026-11-11)
+> "[MiniMax-H3-Image Community License Agreement](https://huggingface.co/ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter/blob/main/LICENSE)" (ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter model card, read 2026-12-06)
 
 Use restricted to training:
 
-> "Keep it on, frozen at strength 1.0, while you train a LoRA on MiniMax-H3-Image, and leave it off when you use the LoRA." (ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter model card, read 2026-11-11)
+> "Keep it on, frozen at strength 1.0, while you train a LoRA on MiniMax-H3-Image, and leave it off when you use the LoRA." (ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter model card, read 2026-12-06)
 
-Relation, needs at runtime · MiniMaxAI/MiniMax-H3-Image:
+Relation, built on · MiniMaxAI/MiniMax-H3-Image:
 
-> "A training adapter for [MiniMax-H3-Image]" (ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter model card, read 2026-11-11)
+> "A training adapter for [MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)" (ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter model card, read 2026-12-06)
 
 Reading notes:
 
-- Training recipe stated: "real photos plus MiniMax-H3-Image's own renders, about 1 MP", AdamW 1e-4, EMA 0.998, 4,000 steps; training images not published.
-- Card says it is a standard LoRA file (kohya keys) that ComfyUI also loads.
-- Licence tied to the MiniMax-H3-Image Community License (Section V and Exhibit A).
+- November inventory already lists this repository but contains no older card or file snapshot. API last_modified 2026-11-11; no specific post-atlas change can be established.
+- API lists fizgig_minimax_h3_image_training_adapter.safetensors. Training images are not published.
 
 
 ### P-H3-Image
@@ -4668,82 +9002,155 @@ Reading notes:
 
 #### PrunaAI/P-H3-Image
 
-- Page: <https://huggingface.co/PrunaAI/P-H3-Image> · revision read: [7f98acef50](https://huggingface.co/PrunaAI/P-H3-Image/blob/7f98acef503cf2bcfba821a78cb1cf1a9928b2df/README.md)
-- Created 2026-10-27, last change 2026-11-03.
+- Page: <https://huggingface.co/PrunaAI/P-H3-Image> · revision read: [e603084702](https://huggingface.co/PrunaAI/P-H3-Image/blob/e6030847022639fea1ca0a52cf7f945ba5ae8d07/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-10-27, last change 2026-11-19.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE-APACHE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: finetune`).
 - Weight files: 15, 99.8 GB in total. Largest: `transformer/diffusion_pytorch_model-00003-of-00007.safetensors` 9.87 GB; `transformer/diffusion_pytorch_model-00005-of-00007.safetensors` 9.87 GB; `transformer/diffusion_pytorch_model-00001-of-00007.safetensors` 9.72 GB; `transformer/diffusion_pytorch_model-00004-of-00007.safetensors` 9.5 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 1180.
-- Variants named: 33.1B transformer, 4B text encoder, VAE and prompt upsampler (100 GB bf16).
-- Links on the page: <https://pruna.ai/blog/oss-p-h3-image-launch>, <https://github.com/PrunaAI/pruna>, <https://huggingface.co/spaces/PrunaAI/P-H3-Image>.
+- Access: open. Downloads counted by Hugging Face on the read date: 3516.
+- Variants named: P-Image-OSS: Diffusers pipeline with 33.1B transformer, 4B text encoder, VAE and Qwen3.5-9B prompt upsampler.; P-Image-OSS-Comfy: separately linked INT8 and 4-bit ComfyUI release..
+- Links on the page: <https://github.com/PrunaAI/pruna>, <https://github.com/huggingface/diffusers>, <https://pruna.ai/blog/p-image-oss-launch>.
+
+- Speed, as the page states it: One B200, BF16, batch 1, 8 MP, 8 steps, without compilation/offload: about 9 s for text-to-image with the prompt as written, plus 6 to 11 s for prompt upsampling.
+- Settings, as the page gives them: 8 steps on checkpoint sampling grid; no CFG, guider or negative prompt. Default 2912×2912; recommend 8 MP for generation and 4/8 MP for edits; sides rounded to multiples of 32. Up to 8 images; first image is edited and others are references.
+- Tasks: image.
 
 Memory and hardware:
 
-> "At 8 MP in bf16 it needs a GPU with about 101 GB of memory," (PrunaAI/P-H3-Image model card, read 2026-11-11)
+> "About 101 GB with the prompt upsampler, 83 GB without" (PrunaAI/P-H3-Image model card, read 2026-12-06)
 
 Sampling steps:
 
-> "8 steps, no CFG or negative prompt" (PrunaAI/P-H3-Image model card, read 2026-11-11)
+> "8 steps, no CFG or negative prompt" (PrunaAI/P-H3-Image model card, read 2026-12-06)
 
 Licence, in the body of the page:
 
-> "it excludes the European Union, the United Kingdom, the Republic of Korea and the United States" (PrunaAI/P-H3-Image model card, read 2026-11-11)
+> "P-Image-OSS is based on MiniMax-H3 and released under the [MiniMax H3 Community License](LICENSE)." (PrunaAI/P-H3-Image model card, read 2026-12-06)
 
 Relation, built on · MiniMaxAI/MiniMax-H3:
 
-> "is an image model for text-to-image generation and image editing, based on" (PrunaAI/P-H3-Image model card, read 2026-11-11)
-
-Relation, needs at runtime · Qwen3.5-9B (prompt upsampler):
-
-> "therefore runs a prompt upsampler, based on Qwen3.5-9B, on every request." (PrunaAI/P-H3-Image model card, read 2026-11-11)
-
-Relation, needs at runtime · Qwen3-VL-4B (text encoder parts):
-
-> "encoder's Qwen3-VL-4B parts and the prompt upsampler, based on Qwen3.5-9B, are under the" (PrunaAI/P-H3-Image model card, read 2026-11-11)
+> "**P-Image-OSS** is an image model for text-to-image generation and image editing, based on
+[MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)." (PrunaAI/P-H3-Image model card, read 2026-12-06)
 
 Reading notes:
 
-- The card lists a 4B text encoder, whereas the MiniMax-H3 base card describes a Qwen3-VL-32B text encoder; the card does not explain the swap.
-- Mixed licensing: MiniMax H3 Community License, plus Apache 2.0 for the Qwen3-VL-4B parts and the Qwen3.5-9B upsampler; products must show "Powered by MiniMax H3".
-- Single images only: "P-H3-Image does not generate video or audio."
+- Changed repository: the November family record names P-H3-Image and P-H3-Image-Comfy; this card uses P-Image-OSS and P-Image-OSS-Comfy. API last_modified is 2026-11-19 and lists prompt_upsampler weights. The family inventory has no old card or file dates, so the exact timing of feature additions cannot be established.
+- Still images only; the card explicitly excludes video and audio.
 
 #### PrunaAI/P-H3-Image-Comfy
 
-- Page: <https://huggingface.co/PrunaAI/P-H3-Image-Comfy> · revision read: [44a0fb73f2](https://huggingface.co/PrunaAI/P-H3-Image-Comfy/blob/44a0fb73f299da1bb715bdb5ff59ce3fd3c6f543/README.md)
-- Created 2026-10-28, last change 2026-11-03.
+- Page: <https://huggingface.co/PrunaAI/P-H3-Image-Comfy> · revision read: [177745a635](https://huggingface.co/PrunaAI/P-H3-Image-Comfy/blob/177745a635feb2f0adf3db3693297cb63fea3dda/README.md) · read 2026-12-06 · changed since 2026-11-11
+- Created 2026-10-28, last change 2026-11-20.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE-APACHE, NOTICE.
-- `base_model` field: PrunaAI/p-h3-image (`base_model_relation: quantized`).
-- Weight files: 12, 139.32 GB in total. Largest: `diffusion_models/p-h3-image_bf16.safetensors` 40.47 GB; `diffusion_models/p-h3-image_int8_convrot.safetensors` 21.21 GB; `text_encoders/p-h3-image_prompt_upsampler_bf16.safetensors` 19.31 GB; `diffusion_models/p-h3-image_w4a8.safetensors` 13.36 GB.
-- Access: open. Downloads counted by Hugging Face on the read date: 782946.
-- Variants named: diffusion model: bf16 40.5 GB, int8_convrot 21.2 GB, w4a8 13.4 GB; text encoder: 9.1 / 5.1 / 3.6 GB; prompt upsampler: 19.3 / 9.7 / 6.7 GB; VAE: bf16 5.6 GB, int8_convrot 3.1 GB; LoRA for MiniMax-H3: p-h3-image_lora_bf16 (2.0 GB).
-- Links on the page: <https://pruna.ai/blog/oss-p-h3-image-launch>, <https://github.com/PrunaAI/pruna>, <https://huggingface.co/spaces/PrunaAI/P-H3-Image>.
+- `base_model` field: PrunaAI/P-Image-OSS (`base_model_relation: quantized`).
+- Weight files: 24, 278.64 GB in total. Largest: `diffusion_models/p-h3-image_bf16.safetensors` 40.47 GB; `diffusion_models/p-image-oss_bf16.safetensors` 40.47 GB; `diffusion_models/p-h3-image_int8_convrot.safetensors` 21.21 GB; `diffusion_models/p-image-oss_int8_convrot.safetensors` 21.21 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1344329.
+- Variants named: Diffusion model p-h3-image: bf16 40.5 GB, int8_convrot 21.2 GB, w4a8 13.4 GB; Text encoder p-h3-image_text_encoder: bf16 9.1 GB, int8_convrot 5.1 GB, w4a8 3.6 GB; Prompt upsampler p-h3-image_prompt_upsampler: bf16 19.3 GB, int8_convrot 9.7 GB, w4a8 6.7 GB; VAE p-h3-image_vae: bf16 5.6 GB, int8_convrot 3.1 GB; loras/p-h3-image_lora_bf16.safetensors: 2 GB LoRA for existing FL2VA; p-image-oss_text_to_image.json, p-image-oss_edit.json: native workflows; p-image-oss_lora_text_to_image.json, p-image-oss_lora_edit.json: LoRA workflows.
+- Links on the page: <https://github.com/PrunaAI/pruna>, <https://pruna.ai/blog/p-image-oss-launch>.
+
+- Speed, as the page states it: On a 48 GB L40S, 2048×2048 takes 6.3 s with W4A8 versus 19 s with BF16 offloading; the model uses 8 steps. Prompt upsampling on L40S takes about 7/13/11 s for BF16/INT8/W4A8, cached between unchanged requests.
+- Settings, as the page gives them: Latest ComfyUI master, native nodes only. 8-step ManualSigmas grid, Euler, Basic Guider, Sampler Custom Advanced, ModelSamplingMiniMaxH3 shifts 1.0/1.0, no CFG/negative prompt. LoRA strength 1.0 with Load LoRA (Bypass, Model Only). 8 MP text-to-image; 4 or 8 MP edits, dimensions multiple of 32. Generate Text prompt upsampler, greedy decoding, thinking enabled for T2I; image_1 plus up to 7 references.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/spaces/PrunaAI/P-Image-OSS>.
 
 Memory and hardware:
 
-> "The smallest set, a 20 GB download plus the prompt upsampler, peaks at about 21 GB of VRAM:" (PrunaAI/P-H3-Image-Comfy model card, read 2026-11-11)
+> "The smallest set is a 20 GB download that peaks at 21 GB of VRAM at 8 MP" (PrunaAI/P-H3-Image-Comfy model card, read 2026-12-06)
 
 Sampling steps:
 
-> "sampling on ManualSigmas with the 8-step grid" (PrunaAI/P-H3-Image-Comfy model card, read 2026-11-11)
+> "The
+   workflows render at 8 MP in 8 steps through the prompt upsampler." (PrunaAI/P-H3-Image-Comfy model card, read 2026-12-06)
 
 Licence, in the body of the page:
 
-> "excludes the European Union, the United Kingdom, the Republic of Korea and" (PrunaAI/P-H3-Image-Comfy model card, read 2026-11-11)
+> "The P-Image-OSS weights are based on MiniMax-H3 and released under the [MiniMax H3 Community License](LICENSE)." (PrunaAI/P-H3-Image-Comfy model card, read 2026-12-06)
 
-Relation, repack of · PrunaAI/P-H3-Image:
+Relation, repack of · PrunaAI/P-Image-OSS:
 
-> "This repository holds the ComfyUI files for **P-H3-Image**" (PrunaAI/P-H3-Image-Comfy model card, read 2026-11-11)
+> "This repository holds the ComfyUI files for **P-Image-OSS**" (PrunaAI/P-H3-Image-Comfy model card, read 2026-12-06)
 
-Relation, needs at runtime · MiniMaxAI/MiniMax-H3 (FL2VA transformer via Comfy-Org/MiniMax-H3):
+Relation, built on · MiniMaxAI/MiniMax-H3:
 
-> "If you run MiniMax-H3 in ComfyUI, the 2 GB LoRA `loras/p-h3-image_lora_bf16.safetensors` runs P-H3-Image on its FL2VA" (PrunaAI/P-H3-Image-Comfy model card, read 2026-11-11)
+> "editing based on [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)." (PrunaAI/P-H3-Image-Comfy model card, read 2026-12-06)
 
 Reading notes:
 
-- Needs a recent ComfyUI: "P-H3-Image support is on ComfyUI's master branch and ships with the next release." (nightly until then).
-- Quantization is lossy: "Quantized files are not identical to bf16." int8 stays close; w4a8 changes more details.
-- Quantized files need ComfyUI INT8 kernels for NVIDIA Ampere or newer and AMD RDNA3/4.
-- The Hugging Face metadata names base_model PrunaAI/p-h3-image (relation quantized).
+- The current body is named P-Image-OSS although the repository and November family are named P-H3-Image. API contains both p-h3-image and p-image-oss file prefixes. The old family record cannot establish the date of the naming change.
+- November family registry lists this repository but contains no old card text or file inventory; exact changes since 11 November cannot be established. Current API last_modified: 2026-11-20.
+
+#### PrunaAI/P-Image-OSS
+
+- Page: <https://huggingface.co/PrunaAI/P-Image-OSS> · revision read: [e603084702](https://huggingface.co/PrunaAI/P-Image-OSS/blob/e6030847022639fea1ca0a52cf7f945ba5ae8d07/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-10-27, last change 2026-11-19.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE-APACHE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: finetune`).
+- Weight files: 15, 99.8 GB in total. Largest: `transformer/diffusion_pytorch_model-00003-of-00007.safetensors` 9.87 GB; `transformer/diffusion_pytorch_model-00005-of-00007.safetensors` 9.87 GB; `transformer/diffusion_pytorch_model-00001-of-00007.safetensors` 9.72 GB; `transformer/diffusion_pytorch_model-00004-of-00007.safetensors` 9.5 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 3516.
+- Variants named: transformer (7 shards), text_encoder, text_connector, vae, prompt_upsampler: the diffusers pipeline, about 100 GB in bf16; PrunaAI/P-Image-OSS-Comfy: separate repository with int8 and 4-bit files for ComfyUI (21 GB VRAM), pointed to by the card.
+- Links on the page: <https://github.com/PrunaAI/pruna>, <https://pruna.ai/blog/p-image-oss-launch>, <https://huggingface.co/PrunaAI/P-Image-OSS-Comfy>.
+
+- Speed, as the page states it: About 9 s for text-to-image at 8 MP on one B200 (bf16, batch 1, prompt as written); the prompt upsampler adds 6 to 11 s.
+- Settings, as the page gives them: 8 steps over the checkpoint's own sigma grid, no guider, negative prompt or guidance scale; 8 MP for text-to-image (e.g. 2912x2912, 2496x3360), 4 or 8 MP for edits; edits take 1 to 8 images (Picture 1 is edited).
+- Tasks: image; other (image editing with 1 to 8 input images).
+
+Memory and hardware:
+
+> "About 101 GB with the prompt upsampler, 83 GB without" (PrunaAI/P-Image-OSS model card, read 2026-12-06)
+
+Sampling steps:
+
+> "8 steps, no CFG or negative prompt" (PrunaAI/P-Image-OSS model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "P-Image-OSS is based on MiniMax-H3 and released under the [MiniMax H3 Community License](LICENSE)." (PrunaAI/P-Image-OSS model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3:
+
+> "based on [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)" (PrunaAI/P-Image-OSS model card, read 2026-12-06)
+
+Relation, other · Qwen3.5-9B:
+
+> "Included and on by default, based on Qwen3.5-9B" (PrunaAI/P-Image-OSS model card, read 2026-12-06)
+
+Reading notes:
+
+- The card never names MiniMax-H3-Image; it says the model is based on MiniMax-H3 and the API lists base_model MiniMaxAI/MiniMax-H3 (finetune).
+- The card does not describe how the model was trained from H3.
+- Added to the atlas as a repository the November pass had missed; last modified 2026-11-19.
+
+#### DeepNeuralNerd/Minimax_H3_Image_Prompt_Upsampler_Uncensored_Heretic
+
+- Page: <https://huggingface.co/DeepNeuralNerd/Minimax_H3_Image_Prompt_Upsampler_Uncensored_Heretic> · revision read: [5504a8602d](https://huggingface.co/DeepNeuralNerd/Minimax_H3_Image_Prompt_Upsampler_Uncensored_Heretic/blob/5504a8602d6a88f67832f7d5d2b6b5e2e851fbdc/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-12.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: PrunaAI/P-H3-Image-Comfy.
+- Weight files: 2, 18.92 GB in total. Largest: `p-h3-image_prompt_upsampler_heretic_int8_convrot.safetensors` 11.46 GB; `p-h3-image_prompt_upsampler_heretic_w4a8.safetensors` 7.46 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: p-h3-image_prompt_upsampler_heretic_int8_convrot.safetensors: INT8 ConvRot alternative, 11.46 GB on disk; p-h3-image_prompt_upsampler_heretic_w4a8.safetensors: W4A8 alternative, 7.46 GB on disk.
+- Links on the page: <https://github.com/p-e-w/heretic>.
+
+- Settings, as the page gives them: Select one file in the prompt-upsampler Load CLIP node, type minimax; connect Generate Text output to P-H3-Image conditioning. Use upstream text-to-image or editing workflow.
+- Tasks: other.
+- The page presents the release as uncensored or adult.
+
+Licence, in the body of the page:
+
+> "This card's Apache 2.0 metadata applies to the prompt upsampler files in this repository, not to the full image model." (DeepNeuralNerd/Minimax_H3_Image_Prompt_Upsampler_Uncensored_Heretic model card, read 2026-12-06)
+
+Release status:
+
+> "No performance, VRAM, safety, or image-quality benchmark is claimed for these modified files." (DeepNeuralNerd/Minimax_H3_Image_Prompt_Upsampler_Uncensored_Heretic model card, read 2026-12-06)
+
+Relation, built on · PrunaAI/P-H3-Image-Comfy:
+
+> "Heretic-modified versions of the [P-H3-Image prompt upsampler](https://huggingface.co/PrunaAI/P-H3-Image-Comfy)" (DeepNeuralNerd/Minimax_H3_Image_Prompt_Upsampler_Uncensored_Heretic model card, read 2026-12-06)
+
+Reading notes:
+
+- Trial 424 of 450: Heretic internal refusal metric 95/100 to 6/100, KL 0.0069. These are selection metrics, not independent quality tests.
+- API tags refer to PrunaAI/P-Image-OSS-Comfy, while card and base_model_field name PrunaAI/P-H3-Image-Comfy.
 
 
 ### H3 Turnaround
@@ -4753,7 +9160,7 @@ Reading notes:
 
 #### matlod/minimax-h3-turnaround
 
-- Page: <https://huggingface.co/matlod/minimax-h3-turnaround> · revision read: [791cceae53](https://huggingface.co/matlod/minimax-h3-turnaround/blob/791cceae539e19b297c08e26ff9d8246d231b89a/README.md)
+- Page: <https://huggingface.co/matlod/minimax-h3-turnaround> · revision read: [791cceae53](https://huggingface.co/matlod/minimax-h3-turnaround/blob/791cceae539e19b297c08e26ff9d8246d231b89a/README.md) · read 2026-11-11
 - Created 2026-08-08, last change 2026-08-08.
 - Licence fields: `license: other`, `license_name: minimax`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -4761,6 +9168,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 2046.
 - Variants named: minimax_h3_five_view_512_s1500 (default, best rotation); minimax_h3_five_view_512_s400_instruct (better instruction following); minimax_h3_five_view_1024cont_s600 (1024 finetuned).
 - Links on the page: <https://github.com/matlowai/ComfyUI-H3-ContactSheet>, <https://github.com/matlowai/h3-contact-sheet>, <https://github.com/matlowai/ai-toolkit-1/tree/research/five-view-docs/docs/five-view-research>, <https://github.com/ostris/ai-toolkit>.
+
 
 Memory and hardware:
 
@@ -4798,13 +9206,14 @@ Reading notes:
 
 #### lodestones/chroma-h3
 
-- Page: <https://huggingface.co/lodestones/chroma-h3> · revision read: [70a0df7240](https://huggingface.co/lodestones/chroma-h3/blob/70a0df72400172bf752c04018893fbbe13aa086e/README.md)
+- Page: <https://huggingface.co/lodestones/chroma-h3> · revision read: [70a0df7240](https://huggingface.co/lodestones/chroma-h3/blob/70a0df72400172bf752c04018893fbbe13aa086e/README.md) · read 2026-11-11
 - Created 2026-10-31, last change 2026-11-01.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
 - Weight files: 37, 164.55 GB in total. Largest: `lora/chroma-h3_vspace_dmd8-comfyui.safetensors` 6.63 GB; `lora/lora_vspace_dmd8.safetensors` 5.52 GB; `vae/diffusion_pytorch_model-00001-of-00003.safetensors` 5.06 GB; `vae/diffusion_pytorch_model-00002-of-00003.safetensors` 4.96 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 158.
 - Variants named: Root: full H3 pipeline with fine-tune merged into transformer/ (bf16); lora/lora.safetensors (rank 256); lora/lora_dmd8_student.safetensors (rank 128, DMD student, on the merged transformer); lora/lora_vspace_dmd8.safetensors (fine-tune plus DMD student, for the stock base).
+
 
 Sampling steps:
 
@@ -4828,7 +9237,7 @@ Reading notes:
 
 #### crombobularBoop/chroma-H3-comfyui
 
-- Page: <https://huggingface.co/crombobularBoop/chroma-H3-comfyui> · revision read: [9bcae95ab0](https://huggingface.co/crombobularBoop/chroma-H3-comfyui/blob/9bcae95ab0371978d54ae684692a43af20e9ffe9/README.md)
+- Page: <https://huggingface.co/crombobularBoop/chroma-H3-comfyui> · revision read: [9bcae95ab0](https://huggingface.co/crombobularBoop/chroma-H3-comfyui/blob/9bcae95ab0371978d54ae684692a43af20e9ffe9/README.md) · read 2026-11-11
 - Created 2026-10-31, last change 2026-10-31.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: lodestones/chroma-h3 (`base_model_relation: adapter`).
@@ -4836,6 +9245,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 344.
 - Variants named: chroma-h3_lora_comfy.safetensors (strength 1); chroma-h3_lora_vspace_dmd8_comfy.safetensors (apply to stock MiniMax-H3).
 - Links on the page: <https://huggingface.co/lodestones/chroma-h3/tree/main/lora>.
+
 
 Sampling steps:
 
@@ -4863,13 +9273,14 @@ Reading notes:
 
 #### circlestone-labs/MiniMax-H3-Image-Training-Adapter
 
-- Page: <https://huggingface.co/circlestone-labs/MiniMax-H3-Image-Training-Adapter> · revision read: [7c6c04f75b](https://huggingface.co/circlestone-labs/MiniMax-H3-Image-Training-Adapter/blob/7c6c04f75ba597232d4ce2bb4a14709948ec723a/README.md)
+- Page: <https://huggingface.co/circlestone-labs/MiniMax-H3-Image-Training-Adapter> · revision read: [7c6c04f75b](https://huggingface.co/circlestone-labs/MiniMax-H3-Image-Training-Adapter/blob/7c6c04f75ba597232d4ce2bb4a14709948ec723a/README.md) · read 2026-11-11
 - Created 2026-09-10, last change 2026-09-10.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: empty.
 - Weight files: 1, 0.62 GB in total. Largest: `minimax_h3_image_training_adapter.safetensors` 0.62 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 0.
 - Links on the page: <https://github.com/tdrussell/diffusion-pipe/blob/main/examples/minimax_h3_example.toml>.
+
 
 Use restricted to training:
 
@@ -4891,6 +9302,812 @@ Reading notes:
 - Publisher is not named in the card (repo owner circlestone-labs).
 - Header gives the MiniMax H3 Community License; the body states no licence terms.
 
+#### circlestone-labs/MiniMax-H3-Image-Undistill-Lora
+
+- Page: <https://huggingface.co/circlestone-labs/MiniMax-H3-Image-Undistill-Lora> · revision read: [f39f8ce3ec](https://huggingface.co/circlestone-labs/MiniMax-H3-Image-Undistill-Lora/blob/f39f8ce3eca969a3feda8a7ec0620e672518b994/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-19, last change 2026-11-19.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 1, 0.62 GB in total. Largest: `minimax_h3_image_undistill_lora.safetensors` 0.62 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+
+- Settings, as the page gives them: Train on top as a base model; diffusion-pipe supported. Continuous timesteps 0–1 with original PDD head selection; training used equal 512/1024 resolutions. No inference step prescription.
+- Tasks: image.
+
+Relation, built on · MiniMax-H3-Image:
+
+> "Undistills MiniMax-H3-Image, making it act more similar to a base model." (circlestone-labs/MiniMax-H3-Image-Undistill-Lora model card, read 2026-12-06)
+
+Reading notes:
+
+- Designed mainly for training is not a training-only restriction; no training_only quote is asserted.
+- Card warns AI-Toolkit may be hardcoded for Ostris’s discrete schedule. API contains minimax_h3_image_undistill_lora.safetensors, not named in the body.
+
+
+### Character Sheet Generator
+
+- Not in the starting tree.
+- Status: verified.
+
+#### PoopMan333/H3_Character_Sheet_Generator
+
+- Page: <https://huggingface.co/PoopMan333/H3_Character_Sheet_Generator> · revision read: [fbbfb97b16](https://huggingface.co/PoopMan333/H3_Character_Sheet_Generator/blob/fbbfb97b16115fc3a4046218dcf81b88f57b80e7/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-09, last change 2026-09-21.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: none listed by the API.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: H3_CharSheetMaker_6_Panel.json: six views from 124 frames, 360-degree orbit.; H3_CharSheetMaker_4_Panel__Faster_.json: four views from 73 frames, 180-degree orbit.; Facial expressions sheet maker: experimental, added in update dated 22 September 2026..
+- Links on the page: <https://github.com/kijai/ComfyUI-KJNodes>, <https://github.com/rgthree/rgthree-comfy>.
+
+- Speed, as the page states it: The card claims a 40% speed-up for 73-frame four-panel versus 124-frame six-panel output; no GPU, resolution, step count or measured time accompanies that comparison.
+- Settings, as the page gives them: 25 steps normally, 8 with optional speedups; 124 or 73 frames. Ref2VA pruned INT8 transformer, INT8 Qwen3-VL encoder, INT8 video VAE, FP32 audio VAE. Up to 9 reference images. Optional KJNodes/rgthree and turbo LoRA.
+- Tasks: ref2va (omni-reference); image.
+- Examples and workflows: <https://huggingface.co/PoopMan333/H3_Character_Sheet_Generator/resolve/main/examples/Sanji%20A2R%20-%20Spin%20Video.mp4>.
+
+Sampling steps:
+
+> "use 8 steps instead of 25 steps if using speed ups" (PoopMan333/H3_Character_Sheet_Generator model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The workflow files are mine, do what you like with them." (PoopMan333/H3_Character_Sheet_Generator model card, read 2026-12-06)
+
+Release status:
+
+> "(experimental) Added a facial expressions sheet maker (experimental)" (PoopMan333/H3_Character_Sheet_Generator model card, read 2026-12-06)
+
+Relation, built on · Comfy-Org/MiniMax-H3:
+
+> "Built on [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)." (PoopMan333/H3_Character_Sheet_Generator model card, read 2026-12-06)
+
+Reading notes:
+
+- September 10 update names minimax_h3_turbo_v4_step600_ema, whereas the model table still names minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors.
+- Card update dated September 22 is one day later than API last_modified (September 21). No quantitative memory requirement.
+
+
+### H3 Image Noise Fix
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Alex240z/H3_Noise_Fix_v2
+
+- Page: <https://huggingface.co/Alex240z/H3_Noise_Fix_v2> · revision read: [711d90db63](https://huggingface.co/Alex240z/H3_Noise_Fix_v2/blob/711d90db6390d1085a30d3fa8c0e2479c403a5ec/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-12-01, last change 2026-12-01.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 1, 0.23 GB in total. Largest: `h3_noise_fix_v2_lora.safetensors` 0.23 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: h3_noise_fix_v2_lora.safetensors: BF16, stated 216.1 MB; 250 module pairs, attention/MLP rank 16 and adaln rank 8..
+- Links on the page: <https://github.com/Alex240z/ComfyUI-DualScheduledLoRA>.
+
+- Settings, as the page gives them: Pruned Image checkpoints with adaln_proj.linear input width 8 only. Recommended ComfyUI-DualScheduledLoRA schedule: steps 0/1 strength 0, steps 2 through 5 strength 1 baked; skip_with_vision for reference inputs. Place after conditioning. Standard Load LoRA may need strength >1.
+- Tasks: image.
+
+Memory and hardware:
+
+> "Single NVIDIA RTX 5090 (32 GB)" (Alex240z/H3_Noise_Fix_v2 model card, read 2026-12-06)
+
+Sampling steps:
+
+> "Steps `2–5`: `1.0` (Bake)" (Alex240z/H3_Noise_Fix_v2 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Check the upstream MiniMax-H3 base model license for downstream commercial usage terms." (Alex240z/H3_Noise_Fix_v2 model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3-Image:
+
+> "base_model: MiniMaxAI/MiniMax-H3-Image" (Alex240z/H3_Noise_Fix_v2 model card, read 2026-12-06)
+
+Reading notes:
+
+- Training resolutions are 2048×2048 and 4096×4096, not an inference requirement. No generation timing. Unpruned checkpoints with adaln input width 2688 are incompatible; reference-conditioned generation does not need this LoRA.
+
+
+### H3-Image pruned (reference path)
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Jianqiao1/MiniMax-H3-Image-Lossless-Pruned-ComfyUI
+
+- Page: <https://huggingface.co/Jianqiao1/MiniMax-H3-Image-Lossless-Pruned-ComfyUI> · revision read: [9ec9e8dff9](https://huggingface.co/Jianqiao1/MiniMax-H3-Image-Lossless-Pruned-ComfyUI/blob/9ec9e8dff9ce9d1dc96909d51a05820b01512397/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-25, last change 2026-11-25.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image (`base_model_relation: quantized`).
+- Weight files: 2, 61.21 GB in total. Largest: `minimax_h3_image_wavecut_style_pruned_reference_bf16.safetensors` 40.23 GB; `minimax_h3_image_wavecut_style_pruned_reference_int8_convrot.safetensors` 20.98 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 10135.
+- Variants named: minimax_h3_image_wavecut_style_pruned_reference_bf16.safetensors: 40.2 GB, pixel-identical to Full BF16 in the card's five tests; minimax_h3_image_wavecut_style_pruned_reference_int8_convrot.safetensors: 21.0 GB, adds quantization error.
+- Links on the page: <https://github.com/iamwavecut/MiniMax-H3-Image-Pruned>, <https://huggingface.co/AI-KSK/MiniMax-H3-Image-Full-BF16-ComfyUI>, <https://huggingface.co/Comfy-Org/MiniMax-H3-Image>.
+
+- Settings, as the page gives them: Load with native UNETLoader (no custom node); connect a reference image (an all-black image at the output size was used); Euler, CFG 1, six steps with ManualSigmas 1.0, 0.9675236940383911, 0.8875485062599182, 0.75, 0.5327739119529724, 0.23200887441635132, 0.0; tests at 4096 x 4096 on an RTX 5090 with ComfyUI 0.45.0.
+- Tasks: image.
+
+Memory and hardware:
+
+> "We also provide an **INT8 ConvRot version of approximately 21.0 GB** to reduce storage and VRAM requirements." (Jianqiao1/MiniMax-H3-Image-Lossless-Pruned-ComfyUI model card, read 2026-12-06)
+
+Sampling steps:
+
+> "Euler, CFG 1 and six sampling steps" (Jianqiao1/MiniMax-H3-Image-Lossless-Pruned-ComfyUI model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The files follow the licence of the original model, the [MiniMax-H3-Image Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE)." (Jianqiao1/MiniMax-H3-Image-Lossless-Pruned-ComfyUI model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3-Image:
+
+> "The base model comes from [MiniMaxAI](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)" (Jianqiao1/MiniMax-H3-Image-Lossless-Pruned-ComfyUI model card, read 2026-12-06)
+
+Relation, other · iamwavecut/MiniMax-H3-Image-Pruned:
+
+> "Our pruning method comes from [WaveCut / MiniMax-H3-Image-Pruned](https://github.com/iamwavecut/MiniMax-H3-Image-Pruned)" (Jianqiao1/MiniMax-H3-Image-Lossless-Pruned-ComfyUI model card, read 2026-12-06)
+
+Relation, other · AI-KSK/MiniMax-H3-Image-Full-BF16-ComfyUI:
+
+> "the complete BF16 ComfyUI checkpoint from [AI-KSK](https://huggingface.co/AI-KSK/MiniMax-H3-Image-Full-BF16-ComfyUI)" (Jianqiao1/MiniMax-H3-Image-Lossless-Pruned-ComfyUI model card, read 2026-12-06)
+
+Reading notes:
+
+- Type chosen as quantization/repack because the schema has no pruning value; the card describes pruning plus INT8 ConvRot.
+- Pixel equivalence is claimed only for the ComfyUI reference-image path, the fixed timestep grid and the test setup; the card says it is not preserved in pure text-to-image mode and not claimed for the Transformers/Diffusers pipeline.
+- The card reports that in the authors' ComfyUI tests, H3-Image without a reference gave rougher textures; all evaluations used a black reference image.
+
+
+### SimpleTuner H3-Image LoRAs
+
+- Not in the starting tree.
+- Status: verified.
+
+#### SimpleTuner/minimax-h3-image-LoRA-experiments
+
+- Page: <https://huggingface.co/SimpleTuner/minimax-h3-image-LoRA-experiments> · revision read: [c0e5c91340](https://huggingface.co/SimpleTuner/minimax-h3-image-LoRA-experiments/blob/c0e5c91340571d5039eabba4c479e400f37a5710/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-13, last change 2026-11-20.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: none listed by the API.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: Domokun 2048, Domokun 4096, Domokun mixed 2048 + 4096: 10,000 target updates each on 1 H100; Broad-data assistant: 30,000 target updates on 4 H100.
+
+- Tasks: image.
+
+Memory and hardware:
+
+> "Domokun 2048 | 10,000 | 1 H100" (SimpleTuner/minimax-h3-image-LoRA-experiments model card, read 2026-12-06)
+
+Release status:
+
+> "Prepared recipes are not completed results." (SimpleTuner/minimax-h3-image-LoRA-experiments model card, read 2026-12-06)
+
+Relation, other · SimpleTuner/flux-3-klein-image-LoRA-experiments:
+
+> "follow the layout of the [FLUX.3 Klein journal](https://huggingface.co/SimpleTuner/flux-3-klein-image-LoRA-experiments)" (SimpleTuner/minimax-h3-image-LoRA-experiments model card, read 2026-12-06)
+
+Reading notes:
+
+- The API lists no weight files; chapters, recipes and progress files referenced by the card are not part of the saved card text.
+- The card says measurements and checkpoint links are added only after verification.
+
+#### SimpleTuner/minimax-h3-image-domokun-2048
+
+- Page: <https://huggingface.co/SimpleTuner/minimax-h3-image-domokun-2048> · revision read: [57214626f4](https://huggingface.co/SimpleTuner/minimax-h3-image-domokun-2048/blob/57214626f457eac87077c7035bb1b64d5264ebf3/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-13, last change 2026-11-13.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 2, 0.62 GB in total. Largest: `checkpoint-500/pytorch_lora_weights.safetensors` 0.31 GB; `pytorch_lora_weights.safetensors` 0.31 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1769.
+
+- Settings, as the page gives them: Validation: 6 steps, MiniMaxH3Scheduler, CFG 1.0, CFG rescale 0, seed 42, 2048x2048 or 4096x4096. Diffusers example loads base and adapter; frozen base text encoder reused. Rank/alpha 32.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/SimpleTuner/minimax-h3-image-domokun-2048/resolve/main/assets/image_0_0.png>, <https://huggingface.co/SimpleTuner/minimax-h3-image-domokun-2048/resolve/main/assets/image_1_1.png>, <https://huggingface.co/SimpleTuner/minimax-h3-image-domokun-2048/resolve/main/assets/image_2_0.png>, <https://huggingface.co/SimpleTuner/minimax-h3-image-domokun-2048/resolve/main/assets/image_3_1.png>, <https://huggingface.co/SimpleTuner/minimax-h3-image-domokun-2048/resolve/main/assets/image_4_0.png>, <https://huggingface.co/SimpleTuner/minimax-h3-image-domokun-2048/resolve/main/assets/image_5_1.png>.
+
+Memory and hardware:
+
+> "- Number of GPUs: 1" (SimpleTuner/minimax-h3-image-domokun-2048 model card, read 2026-12-06)
+
+Sampling steps:
+
+> "- Steps: `6`" (SimpleTuner/minimax-h3-image-domokun-2048 model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3-Image:
+
+> "This is a PEFT LoRA derived from [MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)." (SimpleTuner/minimax-h3-image-domokun-2048 model card, read 2026-12-06)
+
+Reading notes:
+
+- Metadata labels text-to-video/image-to-video but the body and code describe still-image output.
+- The card says no validation prompt was used during training, yet provides validation prompts/gallery and settings. Dataset section is empty; Domokun is named in the repository title without a prose explanation.
+
+
+### H3-Image pose transfer
+
+- Not in the starting tree.
+- Status: verified.
+
+#### supermansundies/Minimax-H3-Image-Pose-Transfer-Lora
+
+- Page: <https://huggingface.co/supermansundies/Minimax-H3-Image-Pose-Transfer-Lora> · revision read: [47745121a0](https://huggingface.co/supermansundies/Minimax-H3-Image-Pose-Transfer-Lora/blob/47745121a0c8d51188f9899382d0781fa329774f/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-25, last change 2026-11-25.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: Comfy-Org/MiniMax-H3-Image.
+- Weight files: 1, 0.3 GB in total. Largest: `minimax-h3-image_pose-transfer_v2.safetensors` 0.3 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 7681.
+- Variants named: minimax-h3-image_pose-transfer_v2.safetensors: the LoRA (0.3 GB according to the API).
+
+- Settings, as the page gives them: Prompt pattern from the card's examples; trigger word given as n/a.
+- Tasks: image.
+
+Release status:
+
+> "Pose transfer lora for Minimax H3 Image to transfer a pose from a reference image to a target image." (supermansundies/Minimax-H3-Image-Pose-Transfer-Lora model card, read 2026-12-06)
+
+Reading notes:
+
+- Card is a template: no VRAM, steps, speed or licence text in the body; licence apache-2.0 only in the front matter.
+- API base_model is Comfy-Org/MiniMax-H3-Image (adapter); the card body names only "Minimax H3 Image".
+- Example prompt: Put the person/character from Picture 2 into the reference pose shown in Picture 1. Preserve the background from Picture 2.
+
+
+### H3-Image EntroPack
+
+- Not in the starting tree.
+- Status: verified.
+
+#### DiffSynth-Studio/MiniMax-H3-Image-EntroPack
+
+- Page: <https://huggingface.co/DiffSynth-Studio/MiniMax-H3-Image-EntroPack> · revision read: [320bbfa599](https://huggingface.co/DiffSynth-Studio/MiniMax-H3-Image-EntroPack/blob/320bbfa599d2e0cacdfe6facd73416e70bc238b8/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-16, last change 2026-11-16.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMax/MiniMax-H3-Image (`base_model_relation: quantized`).
+- Weight files: 12, 205.2 GB in total. Largest: `models/bf16_table_pruned.safetensors` 40.2 GB; `models/text_encoder_8bit.safetensors` 26.83 GB; `models/dit_8bit.safetensors` 20.34 GB; `models/dit_8bit_int8.safetensors` 20.2 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 166.
+- Variants named: models/bf16_table_pruned.safetensors: full-precision pruned reference; models/dit_8bit.safetensors: entropy-coded DiT with BF16 GEMM; models/dit_7bit.safetensors: entropy-coded DiT with BF16 GEMM; models/dit_6bit.safetensors: entropy-coded DiT with BF16 GEMM; models/dit_4p5bit.safetensors: entropy-coded DiT with BF16 GEMM; models/dit_8bit_int8.safetensors: entropy-coded DiT with INT8 GEMM; models/dit_7bit_int8.safetensors: entropy-coded DiT with INT8 GEMM; models/dit_6bit_int8.safetensors: entropy-coded DiT with INT8 GEMM; models/dit_4p5bit_int8.safetensors: entropy-coded DiT with INT8 GEMM; models/dit_extreme_3bpp.safetensors: entropy-coded DiT with BF16 GEMM; models/vae_int8.safetensors: INT8 ViT decoder, BF16 encoder and normalization; text_encoder_3bpp.safetensors: external shared H3 encoder from EntroPackPreQuants; text_encoder_4bpp.safetensors: external shared H3 encoder from EntroPackPreQuants; text_encoder_5bpp.safetensors: external shared H3 encoder from EntroPackPreQuants; text_encoder_6bpp.safetensors: external shared H3 encoder from EntroPackPreQuants; text_encoder_7bpp.safetensors: external shared H3 encoder from EntroPackPreQuants; text_encoder_8bpp.safetensors: external shared H3 encoder from EntroPackPreQuants; text_encoder_int8_convrot.safetensors: external shared H3 encoder from EntroPackPreQuants.
+- Links on the page: <https://github.com/modelscope/entropack>, <https://github.com/modelscope/DiffSynth-Studio>, <https://github.com/modelscope/DiffSynth-ComfyUI>, <https://github.com/modelscope/DiffSynth-Studio.git>, <https://github.com/modelscope/entropack.git>, <https://github.com/modelscope/DiffSynth-Studio/blob/main/examples/minimax_h3_image/model_inference/MiniMax-H3-Image-Pruned-EntroPack.py>, <https://github.com/modelscope/DiffSynth-Studio/blob/main/examples/minimax_h3_image/model_inference_low_vram/MiniMax-H3-Image-Pruned-EntroPack.py>, <https://github.com/modelscope/DiffSynth-Studio/blob/main/examples/minimax_h3_image/model_training/lora/MiniMax-H3-Image-EntroPack.sh>.
+
+- Settings, as the page gives them: Six distilled steps only; ComfyUI example uses 4096×4096, 7-bit INT8 DiT, 7bpp encoder and INT8 VAE. DiffSynth-ComfyUI and EntroPack required; Python example uses seed 42.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/DiffSynth-Studio/MiniMax-H3-Image-EntroPack/blob/main/comfyui/featured_minimax_h3_image_entropack.json>.
+
+Memory and hardware:
+
+> "On a 24 GB GPU, use `dit_7bit` or `dit_7bit_int8`; on a 12 GB or smaller GPU, use `dit_4p5bit` or `dit_4p5bit_int8`." (DiffSynth-Studio/MiniMax-H3-Image-EntroPack model card, read 2026-12-06)
+
+Sampling steps:
+
+> "It is inference-only and applies only to the distilled six-step schedule." (DiffSynth-Studio/MiniMax-H3-Image-EntroPack model card, read 2026-12-06)
+
+Relation, repack of · MiniMax/MiniMax-H3-Image:
+
+> "base_model: MiniMax/MiniMax-H3-Image" (DiffSynth-Studio/MiniMax-H3-Image-EntroPack model card, read 2026-12-06)
+
+Relation, needs at runtime · DiffSynth-Studio/EntroPackPreQuants:
+
+> "text_encoder_model_id = "DiffSynth-Studio/EntroPackPreQuants"" (DiffSynth-Studio/MiniMax-H3-Image-EntroPack model card, read 2026-12-06)
+
+Reading notes:
+
+- The card calls pruning inference-only but also links LoRA training scripts; applicability is not explained.
+- API lists a local models/text_encoder_8bit.safetensors whereas the card directs users to external shared text encoders. No timed speed benchmark.
+
+
+### Devin Lai H3-Image ARA1
+
+- Not in the starting tree.
+- Status: verified.
+
+#### devin-lai/MiniMax-H3-Image-ARA1-GGUF
+
+- Page: <https://huggingface.co/devin-lai/MiniMax-H3-Image-ARA1-GGUF> · revision read: [92b338651e](https://huggingface.co/devin-lai/MiniMax-H3-Image-ARA1-GGUF/blob/92b338651ec1b6727f4ba357c0b77f2377fd1496/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-13, last change 2026-11-13.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE-APACHE-2.0, LICENSE-text-encoder, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image, MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
+- Weight files: 4, 66.29 GB in total. Largest: `transformer/MiniMax-H3-Image-DiT-Q8_0.gguf` 36.02 GB; `text_encoder/MiniMax-H3-TextEncoder-ARA1-Q8_0.gguf` 27.92 GB; `vae/diffusion_pytorch_model.safetensors` 2.34 GB; `pdd_fused_heads.safetensors` 0.01 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 5553.
+- Variants named: transformer/MiniMax-H3-Image-DiT-Q8_0.gguf: diffusion transformer; text_encoder/MiniMax-H3-TextEncoder-ARA1-Q8_0.gguf: edited conditioning encoder; vae/diffusion_pytorch_model.safetensors: original VAE; runtime-source.tar.gz: patched SGLang, SageAttention and launchers.
+- Links on the page: <https://github.com/devin-lai/MiniMax-H3-Image-mlx-convert>.
+
+- Settings, as the page gives them: Included Linux/NVIDIA SGLang runtime; CUDA 13 compatible driver and C++ compiler. Example: --profile six --quality exact --size 2048x2048 --seed 731. Default 12 resident DiT layers; weights stream from host RAM.
+- Tasks: image.
+- The page presents the release as uncensored or adult.
+
+Memory and hardware:
+
+> "The
+recorded 4K check used 20,790 MiB peak PyTorch reserved GPU memory, excluding
+driver overhead." (devin-lai/MiniMax-H3-Image-ARA1-GGUF model card, read 2026-12-06)
+
+Sampling steps:
+
+> "at native 2K with all six PDD
+passes." (devin-lai/MiniMax-H3-Image-ARA1-GGUF model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Image weights retain the [MiniMax-H3-Image Community License](LICENSE)." (devin-lai/MiniMax-H3-Image-ARA1-GGUF model card, read 2026-12-06)
+
+Release status:
+
+> "This experimental release includes the published nine `o_proj` ARA edits" (devin-lai/MiniMax-H3-Image-ARA1-GGUF model card, read 2026-12-06)
+
+Relation, repack of · MiniMaxAI/MiniMax-H3-Image:
+
+> "Image source: [MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)" (devin-lai/MiniMax-H3-Image-ARA1-GGUF model card, read 2026-12-06)
+
+Relation, built on · llmfan46/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic:
+
+> "Published edit source: [llmfan46/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic](https://huggingface.co/llmfan46/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic)" (devin-lai/MiniMax-H3-Image-ARA1-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- Card requests manual access; API reports gated=false.
+- ComfyUI and llama.cpp compatibility is untested; packaged runtime installation was not rerun on GPU for upload.
+- Refusal reduction was not demonstrated: all three tested arms generated 48/48 images. The uncensored flag records the named source, not a proven performance result.
+
+
+### Viggle Qwen-Image Turbo
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Viggle/Qwen-Image-2.1-viggle-turbo
+
+- Page: <https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo> · revision read: [009a44a895](https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo/blob/009a44a895ef85f7e643c80fdca9543795248867/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-22, last change 2026-10-01.
+- Licence fields: `license: other`, `license_name: qwen-research`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: Qwen/Qwen-Image-2.1 (`base_model_relation: adapter`).
+- Weight files: 24, 104.86 GB in total. Largest: `transformer/diffusion_pytorch_model.safetensors` 14.23 GB; `Qwen-Image-2.1-viggle-turbo-v0.2.1-6step-Q8_0.gguf` 7.69 GB; `Qwen-Image-2.1-viggle-turbo-v0.3-6step-Q8_0.gguf` 7.69 GB; `Qwen-Image-2.1-viggle-turbo-v0.2.1-6step-int8_convrot.safetensors` 7.26 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 188659.
+- Variants named: v0.3 and v0.2.1: 6-step r256 and r128 LoRAs, PEFT versions, merged INT8 ConvRot / FP8 e4m3fn / GGUF Q8_0, Q6_K, Q5_K_M, Q4_K_M; v0.2: files named 5step, but card prescribes 6 steps; scheduler/: shift_terminal=null; comfyui/: custom nodes and text-to-image/edit workflows.
+- Links on the page: <https://github.com/huggingface/diffusers.git@80c7ed262aeffbeb43ef13ae04baeb9b84515a69>, <https://github.com/city96/ComfyUI-GGUF>.
+
+- Speed, as the page states it: Claims about 5× end-to-end speed-up for 6 versus 40 steps; 9-step mode takes 1.4–1.5× the 6-step time, about 3.5× faster than base. Hardware not specified for these ratios.
+- Settings, as the page gives them: 6 steps, raw sigmas [1,.9375,.875,.75,.5,.25], true_cfg_scale=1, no negative prompt, shipped scheduler shift_terminal=null; unmerged LoRA strength 1.0. ComfyUI Viggle Turbo Sigmas, euler, BasicGuider, Viggle Turbo LoRA (unmerged). Around 1 MP, up to 4 MP, dimensions divisible by 16. Optional diffusers-only 9 steps: 7 turbo then 2 base.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo/resolve/main/assets/viggle_turbo_promo.mp4>, <https://huggingface.co/spaces/Viggle/Qwen-Image-2.1-viggle-turbo>, <https://huggingface.co/spaces/black-forest-labs/flux-klein-9b-kv>.
+
+Memory and hardware:
+
+> "The workflows default to the int8 files, the r128 LoRA and the prompt enhancer on; this peaks at about 26 GB of VRAM
+at 1248 × 832." (Viggle/Qwen-Image-2.1-viggle-turbo model card, read 2026-12-06)
+
+Sampling steps:
+
+> "STEPS, SIGMAS = 6, [1.0, 0.9375, 0.875, 0.75, 0.5, 0.25]" (Viggle/Qwen-Image-2.1-viggle-turbo model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "**non-commercial use only**" (Viggle/Qwen-Image-2.1-viggle-turbo model card, read 2026-12-06)
+
+Relation, distilled from · Qwen/Qwen-Image-2.1:
+
+> "A few-step distilled version of [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1)
+by Viggle." (Viggle/Qwen-Image-2.1-viggle-turbo model card, read 2026-12-06)
+
+Reading notes:
+
+- Out-of-scope H3 candidate retained because it is listed in this batch: both card and API identify Qwen-Image-2.1. A separate family avoids implying H3 ancestry.
+- API also contains a 4step-r64 adapter and transformer/diffusion_pytorch_model.safetensors not described as current options. Small text and complex edits remain limitations; 9-step mode is not included in ComfyUI workflows.
+
+
+### H3-Image Character Swap
+
+- Not in the starting tree.
+- Status: verified.
+
+#### akhaliq/MiniMax-H3-Image-Character-Swap
+
+- Page: <https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap> · revision read: [0b7f918092](https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap/blob/0b7f918092f9e23c01ca62b63d7c17e4fce6faa9/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-14, last change 2026-11-14.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image, akatz-ai/MiniMax-H3-Character-Swap-LoRA (`base_model_relation: merge`).
+- Weight files: 11, 109.19 GB in total. Largest: `comfyui/minimax_h3_image_character_swap_bf16.safetensors` 40.23 GB; `transformer_diffusers/diffusion_pytorch_model-00003-of-00007.safetensors` 9.87 GB; `transformer_diffusers/diffusion_pytorch_model-00005-of-00007.safetensors` 9.87 GB; `transformer_diffusers/diffusion_pytorch_model-00001-of-00007.safetensors` 9.72 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 543.
+- Variants named: comfyui/minimax_h3_image_character_swap_bf16.safetensors: 40 GB pre-merged ComfyUI checkpoint; transformer_diffusers/: modular Diffusers merged transformer; lora/h3_character_swap_v1.5.safetensors: original unchanged ComfyUI adapter, 155 MB; lora/h3_image_character_swap_diffusers.safetensors: converted adapter, 173 MB; vae_diffusers/: image VAE component.
+
+- Settings, as the page gives them: ComfyUI >=0.45.0, template pack >=0.11.104; euler/simple, 6 steps, CFG 1, denoise 1; start at 4 MP, native ~16 MP. Scene <Picture 1>, character <Picture 2>; standalone LoRA strength 1.0. Diffusers 0.43.0 modular transformer_diffusers layout.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap/resolve/main/comfyui/workflows/minimax-h3-image-character-swap.json>, <https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap/resolve/main/assets/showcase_profile.jpg>, <https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap/resolve/main/assets/showcase_cafe.jpg>, <https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap/resolve/main/assets/showcase_fullbody.jpg>, <https://huggingface.co/datasets/akhaliq/h3-image-swap-tests>.
+
+Memory and hardware:
+
+> "full local run needs ~140 GB VRAM (DiT 66 GB + Qwen3-VL encoder 67 GB)" (akhaliq/MiniMax-H3-Image-Character-Swap model card, read 2026-12-06)
+
+Sampling steps:
+
+> "**euler / simple, 6 steps, CFG 1, denoise 1**" (akhaliq/MiniMax-H3-Image-Character-Swap model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The checkpoint is under the [MiniMax-H3-Image Community License](LICENSE)." (akhaliq/MiniMax-H3-Image-Character-Swap model card, read 2026-12-06)
+
+Release status:
+
+> "The character-swap LoRA is an experimental community model;" (akhaliq/MiniMax-H3-Image-Character-Swap model card, read 2026-12-06)
+
+Relation, merged with · akatz-ai/MiniMax-H3-Character-Swap-LoRA:
+
+> "with [akatz-ai/MiniMax-H3-Character-Swap-LoRA](https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA)
+fused directly into the image DiT" (akhaliq/MiniMax-H3-Image-Character-Swap model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3-Image:
+
+> "This repo is [MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)" (akhaliq/MiniMax-H3-Image-Character-Swap model card, read 2026-12-06)
+
+Reading notes:
+
+- Video-trained adapter ported to images; eight hard cases and a single-labeler comparison are not a broad benchmark.
+- ComfyUI weights are numerically validated, but the card says end-to-end runs shown used Diffusers. The introductory claim of no LoRA files is superseded by the later standalone-adapter table.
+- A new family distinguishes this image-model merge from the original video adapter family.
+
+
+### H3 Image Reference Fidelity
+
+- Not in the starting tree.
+- Status: verified.
+
+#### banyenbkk/H3_Image_Reference_Fidelity
+
+- Page: <https://huggingface.co/banyenbkk/H3_Image_Reference_Fidelity> · revision read: [7672768a1e](https://huggingface.co/banyenbkk/H3_Image_Reference_Fidelity/blob/7672768a1e39058e2c93c28322a8f651ac321200/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-12-05, last change 2026-12-05.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 7, 1.04 GB in total. Largest: `H3_Image_Fidelity_E08.safetensors` 0.15 GB; `H3_Image_Fidelity_E06.safetensors` 0.15 GB; `H3_Image_Fidelity_E10.safetensors` 0.15 GB; `H3_Image_Fidelity_E12.safetensors` 0.15 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: H3_Image_Fidelity_E06.safetensors: epoch 6; H3_Image_Fidelity_E08.safetensors: epoch 8; H3_Image_Fidelity_E10.safetensors: epoch 10 (recommended); H3_Image_Fidelity_E12.safetensors: epoch 12; H3_Image_Fidelity_E14.safetensors: epoch 14; H3_Image_Fidelity_E16.safetensors: epoch 16; H3_Image_Fidelity_Full.safetensors: final export; all variants rank/alpha 16, about 149 MB.
+
+- Settings, as the page gives them: Standard ComfyUI LoRA loader, E10 checkpoint, strength 1.0 initially, no trigger word; positive preservation/change instructions. No sampling step count is given.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/banyenbkk/H3_Image_Reference_Fidelity/resolve/main/cafe_insertion.png>, <https://huggingface.co/banyenbkk/H3_Image_Reference_Fidelity/resolve/main/anima_cafe_insertion.png>, <https://huggingface.co/banyenbkk/H3_Image_Reference_Fidelity/resolve/main/character_sheets.png>, <https://huggingface.co/banyenbkk/H3_Image_Reference_Fidelity/resolve/main/clock.png>, <https://huggingface.co/banyenbkk/H3_Image_Reference_Fidelity/resolve/main/t2i_example.png>.
+
+Memory and hardware:
+
+> "| GPU | NVIDIA RTX 5060 Ti 16 GB |" (banyenbkk/H3_Image_Reference_Fidelity model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "This LoRA is derived from MiniMax H3 Image and is subject to the [MiniMax-H3-Image Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE), including its applicable usage and distribution restrictions." (banyenbkk/H3_Image_Reference_Fidelity model card, read 2026-12-06)
+
+Release status:
+
+> "This is an experimental release based on qualitative A/B testing rather than a formal benchmark." (banyenbkk/H3_Image_Reference_Fidelity model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3 Image:
+
+> "A general-purpose image-editing LoRA for MiniMax H3 Image, trained to improve reference fidelity while allowing natural changes in posture, orientation, framing and environment." (banyenbkk/H3_Image_Reference_Fidelity model card, read 2026-12-06)
+
+Reading notes:
+
+- Experimental qualitative A/B evaluation, not a formal benchmark. T2I use is explicitly not generally recommended; bias reduction is a hypothesis. Later epochs may favour tighter framing.
+
+
+### Linoyts H3-Image pDMD
+
+- Not in the starting tree.
+- Status: verified.
+
+#### linoyts/MiniMax-H3-Image-pDMD-2steps
+
+- Page: <https://huggingface.co/linoyts/MiniMax-H3-Image-pDMD-2steps> · revision read: [c07d96e563](https://huggingface.co/linoyts/MiniMax-H3-Image-pDMD-2steps/blob/c07d96e5635311ed007d44654c2f98cc8d6e0a1e/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-13, last change 2026-11-13.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 1, 1.38 GB in total. Largest: `pytorch_lora_weights.safetensors` 1.38 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 6101.
+- Variants named: pytorch_lora_weights.safetensors: rank 128, alpha 128 attention and feed-forward LoRA.
+
+- Settings, as the page gives them: diffusers >=0.43.0, Python >=3.11. Two steps with sample_sigmas=[1.0,12/13,0.0], first two output heads; fuse LoRA at scale 1.0. About 1 MP: 1024², 768×1344 or 1344×768; min_generation_area=1024 to avoid default 4 MP canvas. No guidance_scale or negative_prompt; long PE-expanded prompts, <Picture N> for references.
+- Tasks: image.
+
+Memory and hardware:
+
+> "The transformer and the text encoder are about 62 GB each in bfloat16, so this uses automatic offloading (about 140 GB of CPU RAM)." (linoyts/MiniMax-H3-Image-pDMD-2steps model card, read 2026-12-06)
+
+Sampling steps:
+
+> "**Inference:** 2 steps, `sample_sigmas=[1.0, 12/13, 0.0]`, about 1 megapixel" (linoyts/MiniMax-H3-Image-pDMD-2steps model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "distributed under the [MiniMax-H3-Image Community License Agreement](LICENSE) (a copy is included in this repository)." (linoyts/MiniMax-H3-Image-pDMD-2steps model card, read 2026-12-06)
+
+Relation, distilled from · MiniMaxAI/MiniMax-H3-Image:
+
+> "**Method:** pDMD (DMD2 with the pDMD projection), the base model's 6-step sampler as the teacher" (linoyts/MiniMax-H3-Image-pDMD-2steps model card, read 2026-12-06)
+
+Reading notes:
+
+- No inference timing despite the interactive-use claim. This is a separately trained image LoRA, not documented as a repack of pdmd2026 video LoRA weights.
+
+
+### Klassas undocumented H3 image weights
+
+- Not in the starting tree.
+- Status: partly verified.
+
+#### klassas/h3-image-loras
+
+- Page: <https://huggingface.co/klassas/h3-image-loras> · revision read: [618f091691](https://huggingface.co/klassas/h3-image-loras/blob/618f091691074afc96b21ee0f37b23f9db0449d6/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-25, last change 2026-11-25.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 2, 0.61 GB in total. Largest: `MiniMaxH3-TI2I-Female-Anatomy-e15.safetensors` 0.31 GB; `V.H.S - MMH3I - Real Pussy.safetensors` 0.3 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Model card: not read.
+
+
+### Nebsh Seedreamstyle
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Nebsh/Seedreamstyle-H3-6K
+
+- Page: <https://huggingface.co/Nebsh/Seedreamstyle-H3-6K> · revision read: [9d94f27306](https://huggingface.co/Nebsh/Seedreamstyle-H3-6K/blob/9d94f273067f0c8d277de8eee88ad2d7a35ba217/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-19, last change 2026-11-20.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 10, 1.49 GB in total. Largest: `checkpoints/Seedreamstyle_H3_2K.safetensors` 0.15 GB; `checkpoints/Seedreamstyle_H3_step0005500.safetensors` 0.15 GB; `checkpoints/Seedreamstyle_H3_step0005000.safetensors` 0.15 GB; `Seedreamstyle_H3_Resume_6K.safetensors` 0.15 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 18927.
+- Variants named: Seedreamstyle_H3_Resume_6K.safetensors: recommended 6,000-training-step checkpoint, duplicate of the other 6K file; checkpoints/Seedreamstyle_H3_2K.safetensors: earlier training checkpoint; checkpoints/Seedreamstyle_H3_step0002500.safetensors: earlier training checkpoint; checkpoints/Seedreamstyle_H3_step0003000.safetensors: earlier training checkpoint; checkpoints/Seedreamstyle_H3_step0003500.safetensors: earlier training checkpoint; checkpoints/Seedreamstyle_H3_step0004000.safetensors: earlier training checkpoint; checkpoints/Seedreamstyle_H3_step0004500.safetensors: earlier training checkpoint; checkpoints/Seedreamstyle_H3_step0005000.safetensors: earlier training checkpoint; checkpoints/Seedreamstyle_H3_step0005500.safetensors: earlier training checkpoint; checkpoints/Seedreamstyle_H3_step0006000.safetensors: recommended 6,000-training-step checkpoint, duplicate of the other 6K file.
+
+- Settings, as the page gives them: Trigger seedreamstyle. at prompt start; strength 1.0; LCM, 6 steps, CFG 1, simple scheduler. Tested pruned INT8 ConvRot image checkpoint; KJ MiniMaxH3PromptWeight, text with empty image, 0–25%. Gallery H3 resolution 8448×4736.
+- Tasks: image; t2va; ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/Nebsh/Seedreamstyle-H3-6K/blob/main/Gallery.html>, <https://huggingface.co/Nebsh/Seedreamstyle-H3-6K/resolve/main/videos/t2v_kitchen_argument/AB_Side_by_side.mp4>, <https://huggingface.co/Nebsh/Seedreamstyle-H3-6K/resolve/main/videos/t2v_kitchen_argument/A_Without_lora.mp4>, <https://huggingface.co/Nebsh/Seedreamstyle-H3-6K/resolve/main/videos/t2v_kitchen_argument/B_Seedreamstyle_6K_1p0.mp4>, <https://huggingface.co/Nebsh/Seedreamstyle-H3-6K/resolve/main/videos/ref2va_opencast_plotting/AB_Side_by_side.mp4>, <https://huggingface.co/Nebsh/Seedreamstyle-H3-6K/resolve/main/videos/ref2va_opencast_plotting/A_Without_lora.mp4>.
+
+Sampling steps:
+
+> "Comparison recipe: **LCM**, **6 steps**, **CFG 1**, scheduler **simple**." (Nebsh/Seedreamstyle-H3-6K model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "This trained adapter is a modification/derivative of MiniMax-H3-Image and is subject to the upstream **MiniMax-H3-Image Community License Agreement**, including its usage and territorial terms." (Nebsh/Seedreamstyle-H3-6K model card, read 2026-12-06)
+
+Release status:
+
+> "Video compatibility is a **bonus experiment**" (Nebsh/Seedreamstyle-H3-6K model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3 Image:
+
+> "A photographic style LoRA for **MiniMax H3 Image**" (Nebsh/Seedreamstyle-H3-6K model card, read 2026-12-06)
+
+Reading notes:
+
+- 6K denotes total training steps, not output resolution. Dataset grew from 43 to 1,134 images. Seedream reference images and H3 comparisons use different output resolutions.
+
+
+### T8star Image experiments
+
+- Not in the starting tree.
+- Status: verified.
+
+#### t8star/Minimax-H3-Image-Exp-Comfy
+
+- Page: <https://huggingface.co/t8star/Minimax-H3-Image-Exp-Comfy> · revision read: [12b26b603a](https://huggingface.co/t8star/Minimax-H3-Image-Exp-Comfy/blob/12b26b603a970409b5e5bad7ca42e669795c31ec/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-16, last change 2026-11-21.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 27, 99.64 GB in total. Largest: `diffusion_models/minimax_h3_image_full_bf16_comfy_qkvfix-T8.safetensors` 66.29 GB; `text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors` 27.14 GB; `experimental/pai_diagnostic/pai_fl2va_video_trunk_image_diagnostic.safetensors` 1.61 GB; `experimental/pai_diagnostic/pai_ref2va_video_trunk_image_diagnostic.safetensors` 1.61 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 39572.
+- Variants named: diffusion_models/minimax_h3_image_full_bf16_comfy_qkvfix-T8.safetensors: full BF16/FP32 backbone, 66.29 GB; loras/experimental_direct_mlp100_rank16-T8.safetensors: preferred independently trained material correction; experimental/rejected/REJECTED_edit_preservation_mlp100_rank16_DIAGNOSTIC_ONLY.safetensors: rejected edit candidate; full50_mlp_only_rank16: historical MLP subset, not direct MLP100; text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors: tested INT8 encoder; vae/minimax_h3_image_vae_fp16.safetensors: tested FP16 VAE; mean_head.safetensors: single-head node asset; PAI FL2VA / Ref2VA: diagnostic adapters, not proven original image PDD deltas.
+- Links on the page: <https://github.com/T8mars/Comfyui-h3-image-single-head-T8>, <https://github.com/T8mars/Comfyui-h3-image-single-head-T8#安装>, <https://github.com/T8mars/Comfyui-h3-image-single-head-T8.git>, <https://github.com/QwenLM/Qwen3-VL>.
+
+- Settings, as the page gives them: Experimental: Euler 50 steps, CFG 3, shift 3 via explicit 51-sigma table, LoRA +1; UNETLoader → H3ImageSingleHead → LoraLoaderBypassModelOnly → CFGGuider. 2048×2048 generation, 2048×1344 edit. Native route: six-step PDD, BasicGuider/CFG1, no correction LoRA or single-head node.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/t8star/Minimax-H3-Image-Exp-Comfy/blob/main/workflows/direct_mlp/violin_maker.json>, <https://huggingface.co/t8star/Minimax-H3-Image-Exp-Comfy/blob/main/workflows/direct_mlp/shop_wall_edit.json>, <https://huggingface.co/t8star/Minimax-H3-Image-Exp-Comfy/blob/main/workflows/native_pdd6>, <https://huggingface.co/t8star/Minimax-H3-Image-Exp-Comfy/blob/main/EXAMPLES.md>.
+
+Memory and hardware:
+
+> "实际运行硬件是 RTX 4060 Ti 16 GB / 128 GB RAM" (t8star/Minimax-H3-Image-Exp-Comfy model card, read 2026-12-06)
+
+Sampling steps:
+
+> "Euler 50 步、CFG 3、shift 3、LoRA 正强度 +1" (t8star/Minimax-H3-Image-Exp-Comfy model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "图像权重及其衍生物受 [MiniMax-H3-Image Community License](LICENSE) 约束" (t8star/Minimax-H3-Image-Exp-Comfy model card, read 2026-12-06)
+
+Release status:
+
+> "The newer rejected adapter is diagnostic only." (t8star/Minimax-H3-Image-Exp-Comfy model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3-Image:
+
+> "基座：[MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)，转换源固定 revision `5f90473023975e6271b0ed1dd84c4e88e4bbc6d3`。" (t8star/Minimax-H3-Image-Exp-Comfy model card, read 2026-12-06)
+
+Reading notes:
+
+- No verified recovery of a pre-distillation teacher. The 8/10 result is a fixed-sample manual assessment, not a blind benchmark. The control comparison is 50-step uncorrected versus corrected, not native six-step versus corrected.
+
+
+### AusBoss Image Outpaint
+
+- Not in the starting tree.
+- Status: verified.
+
+#### ausboss/MiniMax-H3-Image-Outpaint-LoRA
+
+- Page: <https://huggingface.co/ausboss/MiniMax-H3-Image-Outpaint-LoRA> · revision read: [f7d749d8e5](https://huggingface.co/ausboss/MiniMax-H3-Image-Outpaint-LoRA/blob/f7d749d8e57273bf7baaa729c609b9edc446976f/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-25, last change 2026-11-26.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 2, 0.31 GB in total. Largest: `minimax-h3-image-outpaint-2000.safetensors` 0.16 GB; `minimax-h3-image-outpaint.safetensors` 0.16 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 5371.
+- Variants named: minimax-h3-image-outpaint.safetensors: selected 1,500-step checkpoint; minimax-h3-image-outpaint-2000.safetensors: 2,000-step checkpoint with cleaner seams but a failed preservation test; workflows/minimax-h3-image-rotate-outpaint.json: rotation, padding, generation, paste-back and optional disabled 2× upscale.
+- Links on the page: <https://github.com/ausboss/ComfyUI-AusBoss>, <https://github.com/ostris/ai-toolkit>.
+
+- Speed, as the page states it: About 11–13 s per image once loaded on RTX 3090, INT8 model, 6 steps, LCM, CFG 1, LoRA 1.0 at about 4 MP.
+- Settings, as the page gives them: Strength 1.0, about 4 MP, short side <=2048, padding #808080 as Picture 1; prescribed Outpaint prompt then Scene description. simple scheduler, 6 steps, LCM s_noise 1.1→0.9, CFG1. AusBoss nodes >=2.21.2; Stitch Inpaint blend in, Tone match 0.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/ausboss/MiniMax-H3-Image-Outpaint-LoRA/blob/main/workflows/minimax-h3-image-rotate-outpaint.json>, <https://civitai.com/models/3064700>, <https://youtu.be/GTjyJNgIG6Q>.
+
+Memory and hardware:
+
+> "About 5 hours on one RTX PRO 6000." (ausboss/MiniMax-H3-Image-Outpaint-LoRA model card, read 2026-12-06)
+
+Sampling steps:
+
+> "**BasicScheduler** `simple` 6 steps, **SamplerLCM** (s_noise 1.1 → 0.9)" (ausboss/MiniMax-H3-Image-Outpaint-LoRA model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The LoRA is a derivative of MiniMax H3 Image, so it falls under the
+[MiniMax H3 Image Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE)." (ausboss/MiniMax-H3-Image-Outpaint-LoRA model card, read 2026-12-06)
+
+Relation, built on · MiniMax H3 Image:
+
+> "Loads onto the MiniMax H3 Image files in ComfyUI, model only." (ausboss/MiniMax-H3-Image-Outpaint-LoRA model card, read 2026-12-06)
+
+Reading notes:
+
+- Larger canvases drift; this is not an upscaler. Training uses 412 pairs from 206 Unsplash photos, with 16 held-out photos. Paste-back is distinct from raw-model preservation.
+
+
+### H3 Image PE Heretic
+
+- Not in the starting tree.
+- Status: verified.
+
+#### tuanlai001/H3-IMAGE-PE-HERETIC-NVFP4-COMFYUI
+
+- Page: <https://huggingface.co/tuanlai001/H3-IMAGE-PE-HERETIC-NVFP4-COMFYUI> · revision read: [063bc7b760](https://huggingface.co/tuanlai001/H3-IMAGE-PE-HERETIC-NVFP4-COMFYUI/blob/063bc7b76058a6a5d4ffeba21e0b5d3b20abf96f/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-15, last change 2026-12-02.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: Qwen/Qwen3.8-27B.
+- Weight files: 1, 17.92 GB in total. Largest: `minimax-h3-image-pe-t2i-abliterated-nvfp4.safetensors` 17.92 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 42256.
+- Variants named: minimax-h3-image-pe-t2i-abliterated-nvfp4.safetensors: single 17.92 GB ComfyUI prompt enhancer.
+- Links on the page: <https://github.com/p-e-w/heretic>.
+
+- Settings, as the page gives them: ComfyUI with NVFP4 MixedPrecisionOps support; CLIPLoader → Generate Text; thinking=true, try max_length=16384 if output is empty.
+- Tasks: other.
+- The page presents the release as uncensored or adult.
+
+Memory and hardware:
+
+> "Needs a GPU that supports FP4 tensor cores to actually be fast" (tuanlai001/H3-IMAGE-PE-HERETIC-NVFP4-COMFYUI model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "This conversion is distributed under the **MiniMax-H3-Image Community License Agreement**" (tuanlai001/H3-IMAGE-PE-HERETIC-NVFP4-COMFYUI model card, read 2026-12-06)
+
+Release status:
+
+> "This is **not** a refusal-free model." (tuanlai001/H3-IMAGE-PE-HERETIC-NVFP4-COMFYUI model card, read 2026-12-06)
+
+Relation, built on · MiniMax-H3-Image prompt enhancer:
+
+> "This repository contains the same enhancer with its refusal behavior abliterated, re-quantized to the ComfyUI NVFP4 layout so that ComfyUI can load it natively." (tuanlai001/H3-IMAGE-PE-HERETIC-NVFP4-COMFYUI model card, read 2026-12-06)
+
+Reading notes:
+
+- Selected trial reports 10/100 refusals and KL divergence 0.1419; the stated joint target was not reached. API names Qwen3.8-27B directly as base, while the card identifies the H3-Image prompt enhancer as the immediate source.
+
+
+### Siraxe Image experiments
+
+- Not in the starting tree.
+- Status: verified.
+
+#### siraxe/H3_Image_experiments
+
+- Page: <https://huggingface.co/siraxe/H3_Image_experiments> · revision read: [723a6c17ca](https://huggingface.co/siraxe/H3_Image_experiments/blob/723a6c17ca60839b9561b005e25da4f26d18c404/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-27.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 5, 0.93 GB in total. Largest: `h3i_test_selfie_1112_ep7_0.3383.safetensors` 0.31 GB; `h3i_fusion_lineart_v0.1.safetensors` 0.16 GB; `h3i_fusion_v0.1.safetensors` 0.16 GB; `h3i_fusion_v0.2.safetensors` 0.16 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1222.
+- Variants named: fusion lineart: line-art blending experiment; fusion v0.1: initial blending LoRA; fusion v0.2 and v0.3: stronger blending LoRAs; selfie: viewpoint experiment.
+- Links on the page: <https://github.com/kijai/ComfyUI-KJNodes>.
+
+- Settings, as the page gives them: Fusion v0.1 strength 1.0–1.4; v0.2/v0.3 strength 0.4–0.8. MiniMax H3 Prompt Weight node from ComfyUI-KJNodes for prompt weighting.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/siraxe/H3_Image_experiments/blob/main/img/1.png>, <https://huggingface.co/siraxe/H3_Image_experiments/blob/main/img/2.png>, <https://huggingface.co/siraxe/H3_Image_experiments/blob/main/img/3.png>, <https://huggingface.co/siraxe/H3_Image_experiments/blob/main/img/4.png>, <https://huggingface.co/siraxe/H3_Image_experiments/blob/main/img/5.png>, <https://huggingface.co/siraxe/H3_Image_experiments/blob/main/img/6.png>.
+
+Sampling steps:
+
+> "v0.2-v0.3 are stronger , use at 0.4-0.8 for better blending" (siraxe/H3_Image_experiments model card, read 2026-12-06)
+
+Relation, other · ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter:
+
+> "Trained with https://huggingface.co/ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter" (siraxe/H3_Image_experiments model card, read 2026-12-06)
+
+Reading notes:
+
+- The training-adapter tag does not establish training-only use; the body describes inference blending strengths. No sampling steps, runtime or memory values.
+
+
+### Vyrekai image workflows
+
+- Not in the starting tree.
+- Status: verified.
+
+#### vyrekai/minimax-h3-image-comfyui-workflows
+
+- Page: <https://huggingface.co/vyrekai/minimax-h3-image-comfyui-workflows> · revision read: [abfefe8000](https://huggingface.co/vyrekai/minimax-h3-image-comfyui-workflows/blob/abfefe800003e3189b4b9d683c5192bd377c3499/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-14, last change 2026-11-15.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: none listed by the API.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: minimax_h3_image_8gb_vram.json: tiled VAE 512, prompt upsampler off; minimax_h3_image_12gb_vram.json: tiled VAE 768; minimax_h3_image_16gb_vram.json: normal VAE decode; MINIMAX_H3_IMAGE_PROMPT_GUIDE.md: prompt-writing guide.
+
+- Speed, as the page states it: RTX 5070 Ti with simulated 16/12/8 GB budgets, 24 GB RAM, 6 steps, 16 MP T2I: 66/63/60 s total, 4.4/4.8/5.7 s per step. Four references at simulated 8 GB: 228 s at 16 MP, 156 s at 8 MP. Real smaller GPUs expected slower.
+- Settings, as the page gives them: SamplerLCM s_noise 1.1 to 0.9, BasicScheduler simple, 6 steps, CFG 1, no negative prompt; stock ComfyUI, tested 0.45.3. INT8 ConvRot DiT, NVFP4 text encoder, image VAE; optional Qwen3.5 9B prompt upsampler. Draft 4 MP; output 16 MP; ten reference slots.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/vyrekai/minimax-h3-image-comfyui-workflows/resolve/main/minimax_h3_image_8gb_vram.json>, <https://huggingface.co/vyrekai/minimax-h3-image-comfyui-workflows/resolve/main/minimax_h3_image_12gb_vram.json>, <https://huggingface.co/vyrekai/minimax-h3-image-comfyui-workflows/resolve/main/minimax_h3_image_16gb_vram.json>, <https://huggingface.co/vyrekai/minimax-h3-image-comfyui-workflows/tree/main/examples>.
+
+Memory and hardware:
+
+> "**System RAM:** 24 GB or more (tested with 24 GB), 32 GB is safer." (vyrekai/minimax-h3-image-comfyui-workflows model card, read 2026-12-06)
+
+Sampling steps:
+
+> "**Sampler:** SamplerLCM (s_noise 1.1 -> 0.9) + BasicScheduler simple, **6 steps**, CFG **1.0**, no negative prompt." (vyrekai/minimax-h3-image-comfyui-workflows model card, read 2026-12-06)
+
+Relation, needs at runtime · Comfy-Org/MiniMax-H3-Image:
+
+> "All four come from the official Comfy-Org repo: [Comfy-Org/MiniMax-H3-Image](https://huggingface.co/Comfy-Org/MiniMax-H3-Image)." (vyrekai/minimax-h3-image-comfyui-workflows model card, read 2026-12-06)
+
+Reading notes:
+
+- 8/12 GB results are simulated memory limits on a 16 GB GPU, not tests on actual 8/12 GB hardware. No weights in API inventory.
+
+
+### ERO404 image style
+
+- Not in the starting tree.
+- Status: verified.
+
+#### batsoupyu/h3-image-ero404-lora
+
+- Page: <https://huggingface.co/batsoupyu/h3-image-ero404-lora> · revision read: [42fee49bc7](https://huggingface.co/batsoupyu/h3-image-ero404-lora/blob/42fee49bc7fca80e46b7d70a03fcb4e46569c315/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-24, last change 2026-11-24.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: Comfy-Org/MiniMax-H3-Image.
+- Weight files: 13, 4.03 GB in total. Largest: `mhunter_epoch10.safetensors` 0.31 GB; `mhunter_epoch12.safetensors` 0.31 GB; `mhunter_epoch14.safetensors` 0.31 GB; `mhunter_epoch16.safetensors` 0.31 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1202.
+- Variants named: mhunter_epoch2.safetensors: epoch 2 style LoRA; mhunter_epoch4.safetensors: epoch 4 style LoRA; mhunter_epoch6.safetensors: epoch 6 style LoRA; mhunter_epoch8.safetensors: epoch 8 style LoRA; mhunter_epoch10.safetensors: epoch 10 style LoRA; mhunter_epoch12.safetensors: epoch 12 style LoRA; mhunter_epoch14.safetensors: epoch 14 style LoRA; mhunter_epoch16.safetensors: epoch 16 style LoRA; mhunter_epoch18.safetensors: epoch 18 style LoRA; mhunter_epoch20.safetensors: epoch 20 style LoRA; mhunter_epoch22.safetensors: epoch 22 style LoRA; mhunter_epoch24.safetensors: epoch 24 style LoRA; mhunter_epoch26.safetensors: epoch 26 style LoRA.
+
+- Settings, as the page gives them: Trigger mhunter lowercase once at prompt start; 6 steps, no CFG; strength 1.0 initially, lower to 0.6–0.8 if too strong. Training: rank 32, 1024 px, 26 epochs/1612 steps; Undistill adapter merged only during training.
+- Tasks: image.
+
+Sampling steps:
+
+> "**Usable at:** 6 steps, no CFG, like the base model" (batsoupyu/h3-image-ero404-lora model card, read 2026-12-06)
+
+Relation, built on · minimax_h3_image_pruned_int8_convrot.safetensors:
+
+> "**Base:** `minimax_h3_image_pruned_int8_convrot.safetensors` (int8), Undistill adapter merged during training only" (batsoupyu/h3-image-ero404-lora model card, read 2026-12-06)
+
+Reading notes:
+
+- Dataset skew: 38/62 tight crops, only four wide/full-body images, no empty panels and a dominant character class. Card recommends earliest epoch that generalises.
+- No explicit NSFW/uncensored statement or tag; not inferred from the style name.
+
 
 ## Components: decoders, upscalers, encoders
 
@@ -4903,7 +10120,7 @@ Reading notes:
 
 #### FastVideo/FastH3-NVFP4-VAE-Decoder
 
-- Page: <https://huggingface.co/FastVideo/FastH3-NVFP4-VAE-Decoder> · revision read: [bd0c248f2a](https://huggingface.co/FastVideo/FastH3-NVFP4-VAE-Decoder/blob/bd0c248f2a0f57ca643b3df2ac1f375fa55101fb/README.md)
+- Page: <https://huggingface.co/FastVideo/FastH3-NVFP4-VAE-Decoder> · revision read: [bd0c248f2a](https://huggingface.co/FastVideo/FastH3-NVFP4-VAE-Decoder/blob/bd0c248f2a0f57ca643b3df2ac1f375fa55101fb/README.md) · read 2026-11-11
 - Created 2026-10-09, last change 2026-10-20.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -4911,6 +10128,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 3913.
 - Variants named: quality-36L (1.29 GiB resident); fast-8L (0.31 GiB resident).
 - Links on the page: <https://github.com/hao-ai-lab/FastVideo>, <https://github.com/hao-ai-lab/FastVideo/blob/main/docs/inference/fasth3_omniref.md>, <https://github.com/hao-ai-lab/uniserve/blob/main/docs/minimax_h3/minimax_h3.md>.
+
 
 Memory and hardware:
 
@@ -4936,7 +10154,7 @@ Reading notes:
 
 #### lightx2v/LightVAE
 
-- Page: <https://huggingface.co/lightx2v/LightVAE> · revision read: [33cd518b33](https://huggingface.co/lightx2v/LightVAE/blob/33cd518b3308cda8850f6e97b24acc5f8c5e8040/README.md)
+- Page: <https://huggingface.co/lightx2v/LightVAE> · revision read: [33cd518b33](https://huggingface.co/lightx2v/LightVAE/blob/33cd518b3308cda8850f6e97b24acc5f8c5e8040/README.md) · read 2026-11-11
 - Created 2026-10-10, last change 2026-11-10.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: empty.
@@ -4944,6 +10162,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 819.
 - Variants named: lightvae-lite-h3-decoder; lightvae-lite-h3-encoder; lightvae-lite-h3-decoder-int8-convrot (ComfyUI only); Wan2.1 and Wan2.2 Pro and Lite decoders (not H3).
 - Links on the page: <https://huggingface.co/papers/2610.14726>, <https://github.com/ModelTC/LightVAE>, <https://github.com/ModelTC/LightX2V>.
+
 
 Relation, needs at runtime · original MiniMax-H3 video VAE:
 
@@ -4963,7 +10182,7 @@ Reading notes:
 
 #### diffusers-modular/MiniMax-H3-LightVAE
 
-- Page: <https://huggingface.co/diffusers-modular/MiniMax-H3-LightVAE> · revision read: [fc62d8e139](https://huggingface.co/diffusers-modular/MiniMax-H3-LightVAE/blob/fc62d8e1394fb5b53efc86757aa987d591a52251/README.md)
+- Page: <https://huggingface.co/diffusers-modular/MiniMax-H3-LightVAE> · revision read: [fc62d8e139](https://huggingface.co/diffusers-modular/MiniMax-H3-LightVAE/blob/fc62d8e1394fb5b53efc86757aa987d591a52251/README.md) · read 2026-11-11
 - Created 2026-10-14, last change 2026-10-15.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: MiniMaxAI/MiniMax-H3, lightx2v/LightVAE.
@@ -4971,6 +10190,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 73.
 - Variants named: vae/ (decoder_num_layers=12).
 - Links on the page: <https://huggingface.co/lightx2v/LightVAE>.
+
 
 Sampling steps:
 
@@ -4997,7 +10217,7 @@ Reading notes:
 
 #### speach1sdef178/MiniMax-H3-X2-Detail-VAE
 
-- Page: <https://huggingface.co/speach1sdef178/MiniMax-H3-X2-Detail-VAE> · revision read: [cc66a02537](https://huggingface.co/speach1sdef178/MiniMax-H3-X2-Detail-VAE/blob/cc66a02537a0125c2e7ce2a583724c6ea5169b8d/README.md)
+- Page: <https://huggingface.co/speach1sdef178/MiniMax-H3-X2-Detail-VAE> · revision read: [cc66a02537](https://huggingface.co/speach1sdef178/MiniMax-H3-X2-Detail-VAE/blob/cc66a02537a0125c2e7ce2a583724c6ea5169b8d/README.md) · read 2026-11-11
 - Created 2026-09-30, last change 2026-10-31.
 - Licence fields: `license: other`, `license_name: None`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -5005,6 +10225,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 45839.
 - Variants named: MiniMax-H3-X2-Detail-v1.safetensors; ComfyUI-H3-X2-Detailed.zip custom node; H3_VAE_Detailed_and_2X_VAE_2in1.json workflow.
 - Links on the page: <https://github.com/TripleHeadedMonkey/ComfyUI-MiniMaxH3_LatentUpscaler>.
+
 
 Licence, in the body of the page:
 
@@ -5036,7 +10257,7 @@ Reading notes:
 
 #### ZawShiShawn/Gestura-MiniMax-H3-VAE-LiteRT
 
-- Page: <https://huggingface.co/ZawShiShawn/Gestura-MiniMax-H3-VAE-LiteRT> · revision read: [74c0208cd7](https://huggingface.co/ZawShiShawn/Gestura-MiniMax-H3-VAE-LiteRT/blob/74c0208cd718dafd1220dc3617eb393adc71106a/README.md)
+- Page: <https://huggingface.co/ZawShiShawn/Gestura-MiniMax-H3-VAE-LiteRT> · revision read: [74c0208cd7](https://huggingface.co/ZawShiShawn/Gestura-MiniMax-H3-VAE-LiteRT/blob/74c0208cd718dafd1220dc3617eb393adc71106a/README.md) · read 2026-11-11
 - Created 2026-09-25, last change 2026-09-28.
 - Licence fields: `license: other`, `license_name: minimax-h3-community`. Licence files in the repository: LICENSE, NOTICE.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -5044,6 +10265,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 109416.
 - Variants named: int8-source-direct-v1 (split decoder); int8-causal-encoder-v1 (1-, 5- and 17-frame); int8-full384-shared-v2 (384 decoder).
 - Links on the page: <https://huggingface.co/ZawShiShawn/Gestura-FastH3-LiteRT>, <https://play.google.com/store/apps/details?id=com.zawshishawn.gestura>.
+
 
 Memory and hardware:
 
@@ -5069,13 +10291,14 @@ Reading notes:
 
 #### Efficient-Large-Model/Sol-H3-VAE
 
-- Page: <https://huggingface.co/Efficient-Large-Model/Sol-H3-VAE> · revision read: [6a8a33fc61](https://huggingface.co/Efficient-Large-Model/Sol-H3-VAE/blob/6a8a33fc61e092281f32bf28cde236760e2caaa4/README.md)
+- Page: <https://huggingface.co/Efficient-Large-Model/Sol-H3-VAE> · revision read: [6a8a33fc61](https://huggingface.co/Efficient-Large-Model/Sol-H3-VAE/blob/6a8a33fc61e092281f32bf28cde236760e2caaa4/README.md) · read 2026-11-11
 - Created 2026-10-16, last change 2026-10-28.
 - Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: empty.
 - Weight files: 1, 6.47 GB in total. Largest: `sol_h3_vae.safetensors` 6.47 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 8010.
 - Links on the page: <https://github.com/NVlabs/Sana/tree/sol-engine/models/minimax_h3/Sol-H3-ComfyUI>.
+
 
 Memory and hardware:
 
@@ -5094,6 +10317,54 @@ Reading notes:
 - No licence field in the metadata; the licence is stated in the body of the card.
 - The card does not name NVIDIA; it links to code in the NVlabs/Sana repository.
 
+#### ostris/ostris_h3_image_vae
+
+- Page: <https://huggingface.co/ostris/ostris_h3_image_vae> · revision read: [98d01c4580](https://huggingface.co/ostris/ostris_h3_image_vae/blob/98d01c458011fb20f48c27a81ec260729daf4a3f/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-25, last change 2026-11-25.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image.
+- Weight files: 2, 2.34 GB in total. Largest: `diffusion_pytorch_model.safetensors` 1.17 GB; `ostris_h3_image_vae_fp16.safetensors` 1.17 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 14863.
+- Variants named: ostris_h3_image_vae_fp16.safetensors: ComfyUI file, goes in ComfyUI/models/vae/; diffusion_pytorch_model.safetensors: diffusers AutoencoderKLMiniMaxH3Image checkpoint (fp16).
+
+- Settings, as the page gives them: Select it in place of the stock VAE in ComfyUI; in diffusers, swap with pipe.update_components(vae=vae) (AutoencoderKLMiniMaxH3Image, diffusers main); example at 4096x4096.
+- Tasks: image.
+- Examples and workflows: <https://cdn-uploads.huggingface.co/production/uploads/643cb43e6eeb746f5ad81c26/aKn4y4CiTaREr4LLL5-jz.png>.
+
+Relation, built on · MiniMaxAI/MiniMax-H3-Image:
+
+> "This is a fine tune of just the decoder of the [MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) VAE." (ostris/ostris_h3_image_vae model card, read 2026-12-06)
+
+Reading notes:
+
+- No memory, speed or licence text in the body; the licence appears only in the front matter (MiniMax-H3-Image Community License link). The sfumato-ai NVFP4 card uses this VAE for 16.82 MP stills (0.74 s decode on RTX PRO 6000, per that card).
+
+#### Kijai/MiniMax-H3-TAE
+
+- Page: <https://huggingface.co/Kijai/MiniMax-H3-TAE> · revision read: [bcec7bc2b0](https://huggingface.co/Kijai/MiniMax-H3-TAE/blob/bcec7bc2b0e0a277bd0d5c028605590de711bfb6/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-04, last change 2026-11-15.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 2, 0.01 GB in total. Largest: `vae_approx/taeh3.safetensors` 0.01 GB; `vae_approx/taeh3_image.safetensors` 0.0 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: madebyollin taeh3.safetensors: linked alternative, not identified as a local variant.
+
+- Settings, as the page gives them: Requires ModelPreviewOverride in ComfyUI-KJNodes.
+- Tasks: other.
+- Examples and workflows: <https://cdn-uploads.huggingface.co/production/uploads/63297908f0b2fc94904a65b8/Z6jvt6-A3BkKUw6Te2DVO.mp4>.
+
+Release status:
+
+> "Not the greatest outcome, still beats latent2rgb for preview purposes." (Kijai/MiniMax-H3-TAE model card, read 2026-12-06)
+
+Relation, needs at runtime · ComfyUI-KJNodes:
+
+> "Currently only works with the `ModelPreviewOverride` -node in ComfyUI-KJNodes:" (Kijai/MiniMax-H3-TAE model card, read 2026-12-06)
+
+Reading notes:
+
+- Brief card gives no memory or timed decoding measurement. API lists vae_approx/taeh3.safetensors and vae_approx/taeh3_image.safetensors, without explaining their distinction in the card.
+
 
 ### Latent adapters and upscalers
 
@@ -5102,7 +10373,7 @@ Reading notes:
 
 #### LBH-123-AI/Minimax_h3_latent_Upscaler
 
-- Page: <https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler> · revision read: [85a0187096](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/blob/85a0187096046badc0a71ab6bd6be182ab06c0f4/README.md)
+- Page: <https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler> · revision read: [85a0187096](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/blob/85a0187096046badc0a71ab6bd6be182ab06c0f4/README.md) · read 2026-11-11
 - Created 2026-08-17, last change 2026-11-10.
 - Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: empty.
@@ -5110,6 +10381,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 344497.
 - Variants named: 2D v1: bf16, fp16 (recommended), fp32 (182,140,312 params, tiers 1 to 6); 3D v1: bf16, fp16, fp32 (345,280,216 params).
 - Links on the page: <https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler>, <https://github.com/Ttl/ComfyUi_NNLatentUpscale>.
+
 
 Licence, in the body of the page:
 
@@ -5132,13 +10404,14 @@ Reading notes:
 
 #### Efficient-Large-Model/H3-to-LTX-Latent-Adapter
 
-- Page: <https://huggingface.co/Efficient-Large-Model/H3-to-LTX-Latent-Adapter> · revision read: [1792c42689](https://huggingface.co/Efficient-Large-Model/H3-to-LTX-Latent-Adapter/blob/1792c42689a0f22de880eaf57a187c6a373a636d/README.md)
+- Page: <https://huggingface.co/Efficient-Large-Model/H3-to-LTX-Latent-Adapter> · revision read: [1792c42689](https://huggingface.co/Efficient-Large-Model/H3-to-LTX-Latent-Adapter/blob/1792c42689a0f22de880eaf57a187c6a373a636d/README.md) · read 2026-11-11
 - Created 2026-09-10, last change 2026-09-10.
 - Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: empty.
 - Weight files: 1, 0.39 GB in total. Largest: `model.safetensors` 0.39 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 2170.
 - Links on the page: <https://github.com/NVlabs/Sana/tree/144085566a866f9784f3798d4c8d1603f3adbccf/models/minimax_h3/Sol-H3-Spark>.
+
 
 Licence, in the body of the page:
 
@@ -5161,7 +10434,7 @@ Reading notes:
 
 #### speach1sdef178/MiniMax-H3-Semantic-Bridge
 
-- Page: <https://huggingface.co/speach1sdef178/MiniMax-H3-Semantic-Bridge> · revision read: [b9fe58ba6f](https://huggingface.co/speach1sdef178/MiniMax-H3-Semantic-Bridge/blob/b9fe58ba6f428d990a59f20f09f719c8fbc67f7d/README.md)
+- Page: <https://huggingface.co/speach1sdef178/MiniMax-H3-Semantic-Bridge> · revision read: [b9fe58ba6f](https://huggingface.co/speach1sdef178/MiniMax-H3-Semantic-Bridge/blob/b9fe58ba6f428d990a59f20f09f719c8fbc67f7d/README.md) · read 2026-11-11
 - Created 2026-09-05, last change 2026-09-09.
 - Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE.md, NOTICE.txt.
 - `base_model` field: MiniMaxAI/MiniMax-H3.
@@ -5169,6 +10442,7 @@ Reading notes:
 - Access: open. Downloads counted by Hugging Face on the read date: 3774.
 - Variants named: MiniMaxH3_SemanticBridge_v1.safetensors; MiniMax_H3_Semantic_Bridge_v1.0.zip custom node.
 - Links on the page: <https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE>.
+
 
 Memory and hardware:
 
@@ -5197,12 +10471,13 @@ Reading notes:
 
 #### lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA
 
-- Page: <https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA> · revision read: [ca617d2f9b](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA/blob/ca617d2f9bf7ec98818a7e536a7817c01ae9bcda/README.md)
+- Page: <https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA> · revision read: [ca617d2f9b](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA/blob/ca617d2f9bf7ec98818a7e536a7817c01ae9bcda/README.md) · read 2026-11-11
 - Created 2026-10-29, last change 2026-10-29.
 - Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
 - `base_model` field: empty.
 - Weight files: 13, 55.56 GB in total. Largest: `model-00005-of-00012.safetensors` 4.99 GB; `model-00008-of-00012.safetensors` 4.97 GB; `model-00011-of-00012.safetensors` 4.97 GB; `model-00003-of-00012.safetensors` 4.97 GB.
 - Access: open. Downloads counted by Hugging Face on the read date: 55788.
+
 
 Relation, built on · Qwen/Qwen3.8-27B:
 
@@ -5218,6 +10493,1063 @@ Reading notes:
 - Card names no publisher and no licence
 - Card says context is 32768 tokens with 16384 output limit
 
+#### lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-Omni
+
+- Page: <https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-Omni> · revision read: [9171a89811](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-Omni/blob/9171a8981160ecd28c532530ec47311904e169b2/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-26, last change 2026-08-26.
+- Licence fields: `license: other`, `license_name: apache-2.0`. Licence files in the repository: none listed.
+- `base_model` field: Qwen/Qwen2.5-Omni-7B (`base_model_relation: adapter`).
+- Weight files: 1, 1.29 GB in total. Largest: `adapter_model.safetensors` 1.29 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 227.
+- Variants named: adapter_model.safetensors: PEFT prompt-rewriting adapter..
+
+- Settings, as the page gives them: Text tool: SDPA and device_map auto; FFmpeg for video/audio. Requested duration 4 to 15 s mapped to 17n+5 frames at 24 fps; Ref2AV 16:9/9:16. At most 9 images, 3 videos, 3 audio, 12 references total; audio-only inputs accepted by this rewriter. No diffusion sampling settings.
+- Tasks: other.
+
+Memory and hardware:
+
+> "A CUDA GPU with BF16 support is recommended." (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-Omni model card, read 2026-12-06)
+
+Relation, built on · Qwen/Qwen2.5-Omni-7B:
+
+> "This repository contains a PEFT LoRA adapter for
+[Qwen2.5-Omni-7B](https://huggingface.co/Qwen/Qwen2.5-Omni-7B)." (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-Omni model card, read 2026-12-06)
+
+Reading notes:
+
+- Tasks lists other because this tool generates prompts, not H3 media. Its audio-only reference acceptance must not be attributed to the downstream generator. No generation timing or memory capacity stated.
+
+#### LeViAtHaN2K/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic
+
+- Page: <https://huggingface.co/LeViAtHaN2K/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic> · revision read: [7c72133415](https://huggingface.co/LeViAtHaN2K/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic/blob/7c7213341513a5fccfd4b4d51d82ee304b2a2265/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-22, last change 2026-11-22.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA.
+- Weight files: 13, 74.04 GB in total. Largest: `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q5_K_M.gguf` 19.33 GB; `model-00005-of-00012.safetensors` 4.99 GB; `model-00008-of-00012.safetensors` 4.97 GB; `model-00011-of-00012.safetensors` 4.97 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 1877.
+- Links on the page: <https://heretic-project.org>.
+
+- Settings, as the page gives them: vLLM; 32768-token total context, 16384 output-token limit. Task types T2VA/I2VA/L2VA/FL2VA with required absolute image paths. Separate GPUs and ports for simultaneous example servers. No diffusion sampling settings.
+- Tasks: other.
+- The page presents the release as uncensored or adult.
+
+Memory and hardware:
+
+> "Use a Python environment with vLLM and GPU support on the server:" (LeViAtHaN2K/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic model card, read 2026-12-06)
+
+Relation, built on · lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA:
+
+> "This is a decensored version of [lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA), made using [Heretic](https://heretic-project.org) v2.1.0" (LeViAtHaN2K/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic model card, read 2026-12-06)
+
+Reading notes:
+
+- The card reports 3/100 refusals versus 98/100 and KL divergence 0.0544, without describing the evaluation prompts.
+- API includes twelve safetensors shards plus a Q5_K_M GGUF not described in the card, and has qwen3_5 and quantized tags despite the body describing Qwen3.8 SFT followed by Heretic modification. No new fine-tuning method for this modification is stated.
+
+#### lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA
+
+- Page: <https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA> · revision read: [baad39803e](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA/blob/baad39803e88c97c74b6e009716392ac73a97910/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-07, last change 2026-10-16.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: Qwen/Qwen3.6-27B.
+- Weight files: 1, 3.74 GB in total. Largest: `adapter_model.safetensors` 3.74 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 165.
+- Variants named: adapter_model.safetensors: the LoRA (3.74 GB according to the API).
+- Links on the page: <https://github.com/ModelTC/LightX2V>, <https://github.com/ModelTC/LightX2V/blob/main/scripts/minimax_h3/README.md>.
+
+- Settings, as the page gives them: `infer.py --prompt ... --duration 10 --resolution 16:9 --greedy`; the downstream LightX2V run uses model_cls minimax_h3, `--task t2av`, `--model-variant fl2av`, seed 42, DTYPE BF16.
+- Tasks: t2va.
+- Examples and workflows: <https://cdn-uploads.huggingface.co/production/uploads/680de13385293771bc57400b/2pFOcxgj_WjvsnRMUcVWO.mp4>, <https://cdn-uploads.huggingface.co/production/uploads/680de13385293771bc57400b/fEhON5N5rM6JBLNqcAs1G.mp4>, <https://cdn-uploads.huggingface.co/production/uploads/680de13385293771bc57400b/Aze2ErBmM9MtsE7cRNAL5.mp4>, <https://cdn-uploads.huggingface.co/production/uploads/680de13385293771bc57400b/xnDSTpEpofplVIRCI5eBY.mp4>.
+
+Memory and hardware:
+
+> "Ensure that the machine has enough GPU/CPU memory for Qwen3.6-27B." (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA model card, read 2026-12-06)
+
+Sampling steps:
+
+> "Greedy decoding is the simplest deterministic setting; sampling is enabled when `--greedy` is omitted." (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Use of MiniMax-H3 is governed by the license and acceptable-use terms published in the [official MiniMax-H3 repository](https://huggingface.co/MiniMaxAI/MiniMax-H3)." (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA model card, read 2026-12-06)
+
+Release status:
+
+> "This release supports text-only T2VA prompt rewriting; it does not consume images, videos, or audio references." (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA model card, read 2026-12-06)
+
+Relation, built on · Qwen/Qwen3.6-27B:
+
+> "fine-tuned as a LoRA adapter on top of [Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B)." (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA model card, read 2026-12-06)
+
+Relation, needs at runtime · ModelTC/LightX2V:
+
+> "**LightX2V is the recommended inference entry point for the workflow documented here.**" (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA model card, read 2026-12-06)
+
+Reading notes:
+
+- Roadmap on the card: T2VA done; FL2VA and Ref2VA rewriting unchecked. The later 8B repository covers first/last-frame tasks.
+- The card states it is a learned approximation, not the official H3-Context-IR service.
+- Repository created 2026-08-07, last modified 2026-10-16; no licence field.
+
+#### lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-8B
+
+- Page: <https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-8B> · revision read: [a795219bd1](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-8B/blob/a795219bd1677df34259eb4f3a77e2ec282e154f/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-18, last change 2026-08-18.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: Qwen/Qwen3-VL-8B-Instruct (`base_model_relation: adapter`).
+- Weight files: 1, 2.79 GB in total. Largest: `adapter_model.safetensors` 2.79 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 431.
+- Variants named: adapter_model.safetensors and adapter_config.json: the LoRA (2.79 GB according to the API); infer.py and prompt_template.py: inference script and the single source of the system prompt.
+- Links on the page: <https://github.com/ModelTC/LightX2V>.
+
+- Settings, as the page gives them: Greedy decoding recommended; `infer.py --task t2va\|i2va\|l2va\|fl2va --duration 5 --resolution 16:9 or adaptive --greedy`; rendered with enable_thinking=False; keep the same duration, resolution and image order downstream in LightX2V.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); other (last-frame-only L2VA).
+
+Sampling steps:
+
+> "Greedy decoding is recommended for deterministic prompt rewriting." (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-8B model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Use of the adapter, Qwen base model, and downstream video model remains subject to their respective licenses and terms." (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-8B model card, read 2026-12-06)
+
+Release status:
+
+> "Other MiniMax-H3 conditioning modes, including Ref2VA, are not supported by this adapter release." (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-8B model card, read 2026-12-06)
+
+Relation, built on · Qwen/Qwen3-VL-8B-Instruct:
+
+> "It is built on **Qwen3-VL-8B-Instruct** and supports text-only and keyframe-conditioned rewriting." (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-8B model card, read 2026-12-06)
+
+Relation, other · lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA:
+
+> "Compared with [MiniMax-H3-Prompt-Rewriter-LoRA](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA), this 8B variant accepts visual references" (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-8B model card, read 2026-12-06)
+
+Relation, needs at runtime · LightX2V:
+
+> "MiniMax-H3 weights and a compatible inference framework such as LightX2V are still required to generate the final video." (lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-8B model card, read 2026-12-06)
+
+Reading notes:
+
+- The card says `hf auth login # required while the repository is private`, but the repository is public at the time of reading (not gated).
+- No VRAM, speed or example links; created and last modified 2026-08-18; no licence field in the API.
+
+#### pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-GGUF
+
+- Page: <https://huggingface.co/pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-GGUF> · revision read: [bd2515717f](https://huggingface.co/pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-GGUF/blob/bd2515717fa648f979704beac4e3ae8e6992b717/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-12.
+- Licence fields: `license: other`, `license_name: upstream-terms`. Licence files in the repository: none listed.
+- `base_model` field: lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA (`base_model_relation: quantized`).
+- Weight files: 3, 36.71 GB in total. Largest: `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-Q5_K_M.gguf` 19.23 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-Q4_K_M.gguf` 16.55 GB; `mmproj-MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-F16.gguf` 0.93 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 21153.
+- Variants named: MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-Q5_K_M.gguf: 19.231 GB; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-Q4_K_M.gguf: 16.547 GB; mmproj-MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-F16.gguf: 0.928 GB vision projector.
+- Links on the page: <https://github.com/pytraveler/MiniMax-H3-Prompt-Rewriter-ComfyUI>.
+
+- Settings, as the page gives them: llama-server with `--ctx-size 32768 --n-gpu-layers 999 --jinja` and `--mmproj`; upstream defaults temperature 0.7, top_p 0.8, top_k 20, max_tokens 16384 with thinking enabled (can be disabled); conversion with llama.cpp b10310.
+- Tasks: ref2va (omni-reference).
+
+Memory and hardware:
+
+> "Sizes are decimal GB of files on disk. Runtime memory also includes the context, vision processing and backend allocations." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-GGUF model card, read 2026-12-06)
+
+Sampling steps:
+
+> "The upstream defaults are `temperature=0.7`, `top_p=0.8`, `top_k=20` and `max_tokens=16384`, with thinking enabled." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-GGUF model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The pinned LightX2V 27B release does not declare a fine-tuning licence or include a standalone licence file." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-GGUF model card, read 2026-12-06)
+
+Release status:
+
+> "A successful smoke test checks loading, media input and output structure; it is not a quality score." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-GGUF model card, read 2026-12-06)
+
+Relation, repack of · lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA:
+
+> "GGUF conversions of [lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA)." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-GGUF model card, read 2026-12-06)
+
+Relation, needs at runtime · pytraveler/MiniMax-H3-Prompt-Rewriter-ComfyUI:
+
+> "Install [MiniMax-H3 Prompt Rewriter](https://github.com/pytraveler/MiniMax-H3-Prompt-Rewriter-ComfyUI)" (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- The checkpoint has no audio encoder: the card says audio must be described in text.
+- The writing guides are fetched by the ComfyUI node and not redistributed here.
+- API licence field is upstream-terms (a custom name); validation.json is mentioned but not part of the card text.
+
+#### pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-GGUF
+
+- Page: <https://huggingface.co/pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-GGUF> · revision read: [36e2983af6](https://huggingface.co/pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-GGUF/blob/36e2983af6f987b40539b08be245864cdc51f4f7/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-12.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: LICENSE.
+- `base_model` field: lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA (`base_model_relation: quantized`).
+- Weight files: 3, 13.02 GB in total. Largest: `MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-Q5_K_M.gguf` 6.47 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-Q4_K_M.gguf` 5.63 GB; `mmproj-MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-F16.gguf` 0.92 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 7074.
+- Variants named: MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-Q5_K_M.gguf: 6.468 GB; MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-Q4_K_M.gguf: 5.629 GB; mmproj-MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-F16.gguf: 0.918 GB vision projector.
+- Links on the page: <https://github.com/pytraveler/MiniMax-H3-Prompt-Rewriter-ComfyUI>.
+
+- Settings, as the page gives them: llama-server with `--ctx-size 32768 --n-gpu-layers 999 --jinja` and `--mmproj`; upstream defaults temperature 0.7, top_p 0.8, top_k 20, max_tokens 16384 with thinking enabled (can be disabled).
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); other (last-frame-only L2VA).
+
+Memory and hardware:
+
+> "Sizes are decimal GB of files on disk. Runtime memory also includes the context, vision processing and backend allocations." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-GGUF model card, read 2026-12-06)
+
+Sampling steps:
+
+> "The upstream defaults are `temperature=0.7`, `top_p=0.8`, `top_k=20` and `max_tokens=16384`, with thinking enabled." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-GGUF model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The original checkpoint includes an Apache 2.0 licence, copied here as `LICENSE`." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-GGUF model card, read 2026-12-06)
+
+Release status:
+
+> "A successful smoke test checks loading, media input and output structure; it is not a quality score." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-GGUF model card, read 2026-12-06)
+
+Relation, repack of · lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA:
+
+> "GGUF conversions of [lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA)." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-GGUF model card, read 2026-12-06)
+
+Relation, needs at runtime · pytraveler/MiniMax-H3-Prompt-Rewriter-ComfyUI:
+
+> "Install [MiniMax-H3 Prompt Rewriter](https://github.com/pytraveler/MiniMax-H3-Prompt-Rewriter-ComfyUI)" (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-FL2VA-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- The checkpoint has no audio encoder: audio must be described in text.
+- The card's validation note mentions an NF4 smoke test for 27B and BF16 for 9B in the shared template text.
+
+#### tuanlai001/gemma4-12b-h3-pe-heretic
+
+- Page: <https://huggingface.co/tuanlai001/gemma4-12b-h3-pe-heretic> · revision read: [c668ac392d](https://huggingface.co/tuanlai001/gemma4-12b-h3-pe-heretic/blob/c668ac392d4e49a03ca8272b245c791a49fdec80/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-25, last change 2026-12-02.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: google/gemma-4-12B-it, Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend.
+- Weight files: 3, 45.3 GB in total. Largest: `gemma4_12b_h3_pe_heretic_bf16.safetensors` 23.95 GB; `gemma4_12b_h3_pe_heretic_int8_convrot.safetensors` 13.06 GB; `gemma4_12b_h3_pe_heretic_nvfp4.safetensors` 8.28 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 6492.
+- Variants named: gemma4_12b_h3_pe_heretic_bf16.safetensors: 22.31 GiB; gemma4_12b_h3_pe_heretic_int8_convrot.safetensors: 12.16 GiB; gemma4_12b_h3_pe_heretic_nvfp4.safetensors: 7.71 GiB.
+- Links on the page: <https://github.com/p-e-w/heretic>, <https://github.com/silveroxides/convert_to_quant>.
+
+- Settings, as the page gives them: Load with the standard CLIPLoader node (detected as TEModel.GEMMA_4_12B); practical ordering on NVIDIA hardware NVFP4, BF16, INT8; evaluated on the direct non-thinking path.
+- Tasks: other (prompt enhancement for H3).
+- The page presents the release as uncensored or adult.
+
+Memory and hardware:
+
+> "NVFP4 and BF16 weights sit on the GPU; the INT8 build keeps weights in system RAM and dequantizes on the fly, so it saves VRAM but is not faster than NVFP4." (tuanlai001/gemma4-12b-h3-pe-heretic model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The upstream ModelScope card for this fine-tune declares **Apache-2.0**." (tuanlai001/gemma4-12b-h3-pe-heretic model card, read 2026-12-06)
+
+Release status:
+
+> "Some capability drift on the prompt-enhancement task is expected." (tuanlai001/gemma4-12b-h3-pe-heretic model card, read 2026-12-06)
+
+Relation, built on · Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend:
+
+> "An uncensored build of the MiniMax-H3 prompt enhancer (a Gemma4-12B fine-tune), abliterated with" (tuanlai001/gemma4-12b-h3-pe-heretic model card, read 2026-12-06)
+
+Relation, built on · google/gemma-4-12B-it:
+
+> "The underlying `google/gemma-4-12B-it` is distributed by Google under the **Gemma Terms of Use**" (tuanlai001/gemma4-12b-h3-pe-heretic model card, read 2026-12-06)
+
+Reading notes:
+
+- The card says KL 0.0801 exceeds the 0.07 threshold usually called lossless, thinking mode was not characterised and no downstream image-quality evaluation was run.
+- Refusal metric uses 7 topic markers removed (the card refers to them without listing them).
+- The card is for a text model used as an H3 prompt enhancer; it says the weights follow both the upstream Apache-2.0 declaration and the Gemma Terms of Use.
+
+#### mradermacher/MiniMax-H3-Image-PE-GGUF
+
+- Page: <https://huggingface.co/mradermacher/MiniMax-H3-Image-PE-GGUF> · revision read: [ffac5e47f5](https://huggingface.co/mradermacher/MiniMax-H3-Image-PE-GGUF/blob/ffac5e47f5f4128384bc2e887e3b26e3af106ec5/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-12.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image-PE.
+- Weight files: 13, 187.91 GB in total. Largest: `MiniMax-H3-Image-PE.Q8_0.gguf` 28.6 GB; `MiniMax-H3-Image-PE.Q6_K.gguf` 22.08 GB; `MiniMax-H3-Image-PE.Q5_K_M.gguf` 19.23 GB; `MiniMax-H3-Image-PE.Q5_K_S.gguf` 18.68 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 16016.
+- Variants named: Q2_K 10.8 GB; Q3_K_S 12.2 GB; Q3_K_M 13.4 GB; Q3_K_L 14.4 GB; IQ4_XS 15.3 GB; Q4_K_S 15.7 GB (fast, recommended); Q4_K_M 16.6 GB (fast, recommended); Q5_K_S 18.8 GB; Q5_K_M 19.3 GB; Q6_K 22.2 GB; Q8_0 28.7 GB (fast, best quality); mmproj-Q8_0 0.7 GB and mmproj-f16 1.0 GB (multi-modal supplements).
+- Links on the page: <https://hf.tst.eu/model#MiniMax-H3-Image-PE-GGUF>.
+
+- Tasks: other (prompt expansion for the image model, per tags).
+
+Memory and hardware:
+
+> "Q4_K_S | 15.7 | fast, recommended" (mradermacher/MiniMax-H3-Image-PE-GGUF model card, read 2026-12-06)
+
+Relation, repack of · MiniMaxAI/MiniMax-H3-Image-PE:
+
+> "static quants of https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE" (mradermacher/MiniMax-H3-Image-PE-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- The card gives only file sizes (as Size/GB), no VRAM, speed or settings; the tags say prompt-expansion, text-to-image, fp4, sglang.
+- The card says weighted/imatrix quants are not planned unless they appear within a week.
+
+#### pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-GGUF
+
+- Page: <https://huggingface.co/pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-GGUF> · revision read: [02c2c2fca7](https://huggingface.co/pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-GGUF/blob/02c2c2fca7cf6bbd0aadb569a3effdf1d38dc2f1/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-12.
+- Licence fields: `license: other`, `license_name: upstream-terms`. Licence files in the repository: none listed.
+- `base_model` field: lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA (`base_model_relation: quantized`).
+- Weight files: 3, 36.71 GB in total. Largest: `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-Q5_K_M.gguf` 19.23 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-Q4_K_M.gguf` 16.55 GB; `mmproj-MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-F16.gguf` 0.93 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 10876.
+- Variants named: MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-Q5_K_M.gguf: Q5 language weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-Q4_K_M.gguf: Q4 language weights; mmproj-MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-F16.gguf: shared F16 vision projector.
+- Links on the page: <https://github.com/pytraveler/MiniMax-H3-Prompt-Rewriter-ComfyUI>.
+
+- Settings, as the page gives them: Prompt rewriting only: temperature 0.7, top_p 0.8, top_k 20, max_tokens 16384, thinking enabled. llama.cpp qwen35/Qwen3-VL support; example ctx-size 32768, --jinja. ComfyUI MiniMax-H3 Qwen Rewriter and Qwen Rewriter Options; matching writing guide and ordered image labels required.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); other.
+
+Memory and hardware:
+
+> "Q5_K_M and Q4_K_M loaded on an NVIDIA GeForce RTX 5090" (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-GGUF model card, read 2026-12-06)
+
+Sampling steps:
+
+> "`temperature=0.7`, `top_p=0.8`, `top_k=20` and
+`max_tokens=16384`" (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-GGUF model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "This card records the upstream terms without assigning a new licence to LightX2V's fine-tuning." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-GGUF model card, read 2026-12-06)
+
+Relation, repack of · lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA:
+
+> "GGUF conversions of [lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA)." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- Tasks describe prompt rewriting, not direct video synthesis; other denotes L2VA (last-frame input). No audio encoder: audio needs a written description.
+- Validation is a loading/media/output-structure smoke test, not a quality score; no timings are reproduced in the card.
+
+#### mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic-GGUF
+
+- Page: <https://huggingface.co/mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic-GGUF> · revision read: [b15e51e282](https://huggingface.co/mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic-GGUF/blob/b15e51e2822311a4542a7418b61d6a6f18b9ebd6/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-22, last change 2026-11-22.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: LeViAtHaN2K/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.
+- Weight files: 13, 189.4 GB in total. Largest: `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q8_0.gguf` 28.6 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q6_K.gguf` 22.08 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q5_K_M.gguf` 19.33 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q5_K_S.gguf` 18.68 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 2844.
+- Variants named: MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.IQ4_XS.gguf: static language-model quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q2_K.gguf: static language-model quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q3_K_L.gguf: static language-model quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q3_K_M.gguf: static language-model quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q3_K_S.gguf: static language-model quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q4_K_M.gguf: static language-model quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q4_K_S.gguf: static language-model quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q5_K_M.gguf: static language-model quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q5_K_S.gguf: static language-model quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q6_K.gguf: static language-model quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.Q8_0.gguf: static language-model quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.mmproj-Q8_0.gguf: multimodal projector; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.mmproj-f16.gguf: multimodal projector.
+- Links on the page: <https://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9>.
+
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); other.
+- The page presents the release as uncensored or adult.
+
+Relation, repack of · LeViAtHaN2K/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic:
+
+> "static quants of https://huggingface.co/LeViAtHaN2K/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic" (mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- Task labels come from front-matter tags and describe prompt rewriting; other denotes l2va. No H3-specific runtime settings, memory figures or timing measurements.
+- The card points to a separate i1 repository for weighted/imatrix quantizations. Table sizes differ slightly from API sizes, e.g. Q8_0 28.7 versus 28.6 GB.
+
+#### ansteinhuynh/MiniMax-H3-TextEncoder-ComfyUI-Quants
+
+- Page: <https://huggingface.co/ansteinhuynh/MiniMax-H3-TextEncoder-ComfyUI-Quants> · revision read: [a9041800be](https://huggingface.co/ansteinhuynh/MiniMax-H3-TextEncoder-ComfyUI-Quants/blob/a9041800be2b9fd4c5469ef70c307836f8695b34/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-12-01, last change 2026-12-01.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: Qwen/Qwen3-VL-32B-Instruct (`base_model_relation: quantized`).
+- Weight files: 6, 123.3 GB in total. Largest: `qwen3vl_32b_minimax_h3_w6a8_g16.safetensors` 22.57 GB; `MiniMax-H3-TextEncoder-Q5_K_M_Dynamic-24G.gguf` 22.48 GB; `qwen3vl_32b_minimax_h3_w6a8_g32.safetensors` 21.81 GB; `MiniMax-H3-TextEncoder-Q5_K_M_Dynamic-21G.gguf` 20.91 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 2727.
+- Variants named: MiniMax-H3-TextEncoder-Q5_K_M.gguf: quantized H3 text encoder; MiniMax-H3-TextEncoder-Q5_K_M_Dynamic-21G.gguf: quantized H3 text encoder; MiniMax-H3-TextEncoder-Q5_K_M_Dynamic-24G.gguf: quantized H3 text encoder; qwen3vl_32b_minimax_h3_w4a8_g16.safetensors: quantized H3 text encoder; qwen3vl_32b_minimax_h3_w6a8_g16.safetensors: quantized H3 text encoder; qwen3vl_32b_minimax_h3_w6a8_g32.safetensors: quantized H3 text encoder.
+- Links on the page: <https://github.com/AnsteinHuynh/ComfyUI-pyiqa-toolbox>, <https://github.com/city96/ComfyUI-GGUF>.
+
+- Speed, as the page states it: Warm 203-token encoding on otherwise empty RTX 4090: W6A8 g32 ~1.19 s, W4A8 ~1.29 s, Dynamic-21G 1.30 s, Q5_K_M 1.59/1.62/2.39 s. W6A8 g16 grows to 38–106 s; Dynamic-24G 14–26 s, with an 18-minute warm-up. These are encoder timings, not video generation.
+- Settings, as the page gives them: Stock CLIPLoader with type minimax for safetensors; ComfyUI-GGUF CLIPLoader (GGUF) for GGUF. Benchmark flags: --use-ck-attention --enable-triton-backend --fast-disk.
+- Tasks: other.
+
+Memory and hardware:
+
+> "| `w6a8_g32` | 1.19, 1.19, 1.20 | 23.19 GB | yes |" (ansteinhuynh/MiniMax-H3-TextEncoder-ComfyUI-Quants model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "These files are distributed under the same license (full text in `LICENSE`), and the modifications are the quantization and repacking described above." (ansteinhuynh/MiniMax-H3-TextEncoder-ComfyUI-Quants model card, read 2026-12-06)
+
+Relation, repack of · Qwen/Qwen3-VL-32B-Instruct:
+
+> "They are quantized and repacked derivatives of [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct), not the original weights." (ansteinhuynh/MiniMax-H3-TextEncoder-ComfyUI-Quants model card, read 2026-12-06)
+
+Reading notes:
+
+- The seventh benchmarked file, nvfp4_awq, belongs to Comfy-Org and is not included. Weight-space errors do not measure error reaching the DiT. No video sampling settings or video-generation timing.
+
+#### mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic-i1-GGUF
+
+- Page: <https://huggingface.co/mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic-i1-GGUF> · revision read: [b77e43743c](https://huggingface.co/mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic-i1-GGUF/blob/b77e43743cd5802f578eee36b7f0199a94e1c2a8/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-18, last change 2026-11-21.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: funnygeeker/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.
+- Weight files: 15, 218.57 GB in total. Largest: `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q6_K.gguf` 22.43 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q5_K_M.gguf` 19.54 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q5_K_S.gguf` 18.97 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q4_1.gguf` 17.34 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 5658.
+- Variants named: MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-IQ3_M.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-IQ3_S.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-IQ4_XS.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q2_K.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q3_K_L.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q3_K_M.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q3_K_S.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q4_0.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q4_1.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q4_K_M.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q4_K_S.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q5_K_M.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q5_K_S.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.i1-Q6_K.gguf: weighted GGUF prompt-rewriter quantization; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.imatrix.gguf: imatrix calibration file.
+- Links on the page: <https://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9>.
+
+- Tasks: other.
+- The page presents the release as uncensored or adult.
+
+Relation, repack of · funnygeeker/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic:
+
+> "weighted/imatrix quants of https://huggingface.co/funnygeeker/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic" (mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic-i1-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- No inference memory, measured timing or sampling configuration stated. File sizes are not memory requirements. The card’s front matter also retains lightx2v parent tags, while its direct base_model names funnygeeker.
+
+#### MidFR-CAI/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA_w4a8_convrot
+
+- Page: <https://huggingface.co/MidFR-CAI/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA_w4a8_convrot> · revision read: [91be614f2f](https://huggingface.co/MidFR-CAI/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA_w4a8_convrot/blob/91be614f2ff17637ed2c3d81237c3b9d8b265020/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-12.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA (`base_model_relation: quantized`).
+- Weight files: 1, 9.38 GB in total. Largest: `MiniMax-H3-Prompt-Rewriter-9B-Ref2VA_w4a8_convrot.safetensors` 9.38 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: MiniMax-H3-Prompt-Rewriter-9B-Ref2VA_w4a8_convrot.safetensors: quantized text encoder.
+
+- Settings, as the page gives them: Place in ComfyUI/models/text_encoders; no sampling settings.
+- Tasks: other.
+
+Licence, in the body of the page:
+
+> "All credit for the original model goes to the authors of the base model; refer to its page for license and usage terms." (MidFR-CAI/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA_w4a8_convrot model card, read 2026-12-06)
+
+Relation, repack of · lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA:
+
+> "Quantized (w4a8, convrot) version of [lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA)." (MidFR-CAI/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA_w4a8_convrot model card, read 2026-12-06)
+
+Reading notes:
+
+- Short card with no measured memory, speed or detailed loader setup. API reports one weight file matching the body.
+
+#### mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic-i1-GGUF
+
+- Page: <https://huggingface.co/mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic-i1-GGUF> · revision read: [3a260827b6](https://huggingface.co/mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic-i1-GGUF/blob/3a260827b62ace6e6e828b34ca87a1b2641786ac/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-22, last change 2026-11-22.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: LeViAtHaN2K/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.
+- Weight files: 24, 305.78 GB in total. Largest: `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q6_K.gguf` 22.08 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q5_K_M.gguf` 19.33 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q5_K_S.gguf` 18.68 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q4_1.gguf` 17.08 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 6505.
+- Variants named: MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.imatrix.gguf: imatrix, 0.1 GB; imatrix file (for creating your own quants); MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-IQ1_S.gguf: i1-IQ1_S, 7.8 GB; for the desperate; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-IQ1_M.gguf: i1-IQ1_M, 8.3 GB; mostly desperate; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-IQ2_XXS.gguf: i1-IQ2_XXS, 9.0 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-IQ2_XS.gguf: i1-IQ2_XS, 9.6 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-IQ2_S.gguf: i1-IQ2_S, 9.9 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-IQ2_M.gguf: i1-IQ2_M, 10.5 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q2_K_S.gguf: i1-Q2_K_S, 10.7 GB; very low quality; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q2_K.gguf: i1-Q2_K, 11.2 GB; IQ3_XXS probably better; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-IQ3_XXS.gguf: i1-IQ3_XXS, 11.6 GB; lower quality; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q3_K_S.gguf: i1-Q3_K_S, 12.2 GB; IQ3_XS probably better; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-IQ3_XS.gguf: i1-IQ3_XS, 12.3 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-IQ3_S.gguf: i1-IQ3_S, 12.7 GB; beats Q3_K*; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-IQ3_M.gguf: i1-IQ3_M, 12.9 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q3_K_M.gguf: i1-Q3_K_M, 13.6 GB; IQ3_S probably better; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q3_K_L.gguf: i1-Q3_K_L, 14.8 GB; IQ3_M probably better; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-IQ4_XS.gguf: i1-IQ4_XS, 15.4 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q4_0.gguf: i1-Q4_0, 15.6 GB; fast, low quality; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q4_K_S.gguf: i1-Q4_K_S, 15.7 GB; optimal size/speed/quality; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q4_K_M.gguf: i1-Q4_K_M, 16.8 GB; fast, recommended; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q4_1.gguf: i1-Q4_1, 17.2 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q5_K_S.gguf: i1-Q5_K_S, 18.8 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q5_K_M.gguf: i1-Q5_K_M, 19.4 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic.i1-Q6_K.gguf: i1-Q6_K, 22.2 GB; practically like static Q6_K.
+- Links on the page: <https://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9>.
+
+- Tasks: other.
+- The page presents the release as uncensored or adult.
+
+Relation, repack of · LeViAtHaN2K/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic:
+
+> "weighted/imatrix quants of https://huggingface.co/LeViAtHaN2K/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic" (mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-FL2VA-heretic-i1-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- Prompt rewriting only; task names in tags do not establish video generation capability. No inference memory, generation timing or sampling settings are stated.
+- The card lists file sizes, not RAM requirements.
+- Vision mmproj files are redirected to the separate static repository; none is listed here.
+
+#### mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic-GGUF
+
+- Page: <https://huggingface.co/mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic-GGUF> · revision read: [ae6c3908ca](https://huggingface.co/mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic-GGUF/blob/ae6c3908ca5657c033658875773550f038e58669/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-18, last change 2026-11-18.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: funnygeeker/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.
+- Weight files: 13, 190.78 GB in total. Largest: `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q8_0.gguf` 29.05 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q6_K.gguf` 22.43 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q5_K_M.gguf` 19.54 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q5_K_S.gguf` 18.97 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 11237.
+- Variants named: MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.mmproj-Q8_0.gguf: mmproj-Q8_0, 0.7 GB; multi-modal supplement; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.mmproj-f16.gguf: mmproj-f16, 1.0 GB; multi-modal supplement; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q2_K.gguf: Q2_K, 11.0 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q3_K_S.gguf: Q3_K_S, 12.4 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q3_K_M.gguf: Q3_K_M, 13.6 GB; lower quality; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q3_K_L.gguf: Q3_K_L, 14.7 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.IQ4_XS.gguf: IQ4_XS, 15.5 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q4_K_S.gguf: Q4_K_S, 15.9 GB; fast, recommended; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q4_K_M.gguf: Q4_K_M, 16.9 GB; fast, recommended; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q5_K_S.gguf: Q5_K_S, 19.1 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q5_K_M.gguf: Q5_K_M, 19.6 GB; quantized weights; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q6_K.gguf: Q6_K, 22.5 GB; very good quality; MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic.Q8_0.gguf: Q8_0, 29.1 GB; fast, best quality.
+- Links on the page: <https://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9>.
+
+- Tasks: other.
+- The page presents the release as uncensored or adult.
+
+Relation, repack of · funnygeeker/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic:
+
+> "static quants of https://huggingface.co/funnygeeker/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic" (mradermacher/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA-heretic-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- Prompt rewriting only; task names in tags do not establish video generation capability. No inference memory, generation timing or sampling settings are stated.
+- The card lists file sizes, not RAM requirements.
+- Both mmproj-Q8_0 and mmproj-f16 are supplied. Tags also identify the upstream lightx2v Ref2VA rewriter.
+
+#### Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend
+
+- Page: <https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend> · revision read: [494b1f06e5](https://huggingface.co/Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend/blob/494b1f06e5ee93b95501754f7da877d5a898fc85/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-16, last change 2026-12-04.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: google/gemma-4-12B-it.
+- Weight files: 3, 49.98 GB in total. Largest: `gemma4_12b_h3_pe_bf16.safetensors` 23.95 GB; `gemma4_12b_h3_pe_int8.safetensors` 13.02 GB; `gemma4_12b_h3_pe_fp8_scaled.safetensors` 13.01 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 13002.
+- Variants named: Standard BF16 prompt-enhancement model; Quantized FP8 prompt-enhancement model; Quantized INT8 prompt-enhancement model; minimax_h3_gemma4_pe_fl2va.json: FL2VA prompt enhancement; minimax_h3_gemma4_pe_ref2va.json: Ref2VA prompt enhancement.
+
+- Settings, as the page gives them: Choose the independent FL2VA or Ref2VA workflow, a compatible PE loader and matching standard or quantized weights; preserve asset order/reference numbering. Custom nodes are required but not named. No sampling settings are stated.
+- Tasks: other.
+- Examples and workflows: <https://shark-console.oss-cn-shanghai.aliyuncs.com/wuli%2Fpublic%2Fopen_bench_20261109_fiveway_pick8_showcase.html>.
+
+Relation, built on · google/gemma-4-12B-it:
+
+> "is a prompt enhancement model fine-tuned from [Gemma4-12B-IT](https://huggingface.co/google/gemma-4-12B-it) for MiniMax-H3 audio and video generation." (Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend model card, read 2026-12-06)
+
+Reading notes:
+
+- This model outputs prompts, not video. It supports downstream T2VA, first/last-frame and Ref2VA input formats.
+- API lists gemma4_12b_h3_pe_bf16.safetensors, gemma4_12b_h3_pe_fp8_scaled.safetensors and gemma4_12b_h3_pe_int8.safetensors; the card describes precisions rather than weight filenames. No VRAM or speed figures.
+
+#### Alissonerdx/Qwen3.5-9B-Minimax-H3
+
+- Page: <https://huggingface.co/Alissonerdx/Qwen3.5-9B-Minimax-H3> · revision read: [d47830a257](https://huggingface.co/Alissonerdx/Qwen3.5-9B-Minimax-H3/blob/d47830a2576ffac2f20ff31bcf754d73250dea33/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-24, last change 2026-11-25.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 24, 6.08 GB in total. Largest: `experimental/surgery_v1_v3p1_projection.safetensors` 0.39 GB; `experimental/surgery_v2_v3p1_projection.safetensors` 0.39 GB; `experimental/v3_full_lora_p1_projection.safetensors` 0.39 GB; `experimental/v3_p2_final_projection.safetensors` 0.39 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: minimax_h3_qwen3.5_9b_projection_v2.safetensors + minimax_h3_qwen3.5_9b_lora_v2.safetensors: latest v3 Phase 2 Final step5289, exposed as v2; minimax_h3_qwen3.5_9b_projection.safetensors + minimax_h3_qwen3.5_9b_lora.safetensors: unsuffixed mirrors of latest weights; minimax_h3_qwen3.5_9b_projection_v1.safetensors + minimax_h3_qwen3.5_9b_lora_v1.safetensors: original baseline; experimental/: intermediate checkpoints.
+- Links on the page: <https://github.com/alisson-anjos/ComfyUI-Qwen3.5-H3>.
+
+- Speed, as the page states it: The card claims zero extra inference overhead from merging the LoRA into base linear weights at load time; it gives no timed benchmark.
+- Settings, as the page gives them: ComfyUI-Qwen3.5-H3 v0.2.7+; weights_version v2 default or v1; corrected tap=20 selection requires v0.2.6+. Qwen/Qwen3.5-9B or supported Comfy-Org/Qwen3.5 BF16, INT8 ConvRot or W4A8 GPTQ encoders. Projection 4096->5120, LoRA merged at loading. No video sampling settings.
+- Tasks: ref2va (omni-reference); other.
+- Examples and workflows: <https://huggingface.co/Alissonerdx/Qwen3.5-9B-Minimax-H3/resolve/main/training_artifacts/samples/case_01_proper_comparison.mp4>, <https://huggingface.co/Alissonerdx/Qwen3.5-9B-Minimax-H3/resolve/main/training_artifacts/samples/case_02_proper_comparison.mp4>, <https://huggingface.co/Alissonerdx/Qwen3.5-9B-Minimax-H3/resolve/main/training_artifacts/samples/case_03_proper_comparison.mp4>, <https://huggingface.co/Alissonerdx/Qwen3.5-9B-Minimax-H3/resolve/main/training_artifacts/samples/case_04_proper_comparison.mp4>.
+
+Relation, needs at runtime · Qwen/Qwen3.5-9B:
+
+> "Weights to use **Qwen/Qwen3.5-9B** as a multimodal (`<Picture 1..N>` + text) conditioning encoder for **MiniMax-H3 Ref2VA** in ComfyUI." (Alissonerdx/Qwen3.5-9B-Minimax-H3 model card, read 2026-12-06)
+
+Relation, distilled from · Qwen3-VL-32B:
+
+> "trained **jointly** with the `4096 -> 5120` projection against MiniMax-H3's `Qwen3-VL-32B` teacher:" (Alissonerdx/Qwen3.5-9B-Minimax-H3 model card, read 2026-12-06)
+
+Reading notes:
+
+- This modifies the conditioning encoder, not the H3 video transformer.
+- Latest header reports v2/Phase2 score 0.9292, while Root Weights and metrics retain Epoch3/rank16/score0.9193 descriptions. The card does not reconcile the older body with the latest release.
+- No VRAM requirement. API base_model_field is empty although the body explicitly identifies Qwen3.5-9B and the Qwen3-VL-32B teacher.
+
+#### Merserk/MiniMax-H3-Image-Text-Encoder-INT4-ConvRot
+
+- Page: <https://huggingface.co/Merserk/MiniMax-H3-Image-Text-Encoder-INT4-ConvRot> · revision read: [cae2a73a17](https://huggingface.co/Merserk/MiniMax-H3-Image-Text-Encoder-INT4-ConvRot/blob/cae2a73a1795a08c1e839d7c23185067bc7a7d6d/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-13, last change 2026-11-13.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image, MiniMaxAI/MiniMax-H3, Comfy-Org/MiniMax-H3-Image (`base_model_relation: quantized`).
+- Weight files: 2, 18.72 GB in total. Largest: `qwen3vl_32b_minimax_h3_int4_convrot.safetensors` 13.3 GB; `qwen3.5_9b_int4_convrot.safetensors` 5.42 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 12954.
+- Variants named: qwen3vl_32b_minimax_h3_int4_convrot.safetensors: main 50-layer text encoder, 13.30 GB; qwen3.5_9b_int4_convrot.safetensors: optional prompt enhancer, 5.42 GB.
+- Links on the page: <https://github.com/Comfy-Org/ComfyUI>.
+
+- Settings, as the page gives them: Current ComfyUI with comfy_kitchen convrot_w4a4 and nvfp4 kernels; CLIPLoader type=minimax → MiniMaxH3ImageConditioning, optional enhancer → Generate Text/TextGenerateV2.
+- Tasks: other.
+- Examples and workflows: <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_minimax_h3_image_t2i.json>, <https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_minimax_h3_image_edit.json>.
+
+Memory and hardware:
+
+> "VRAM%20Peak-13.25%20GiB" (Merserk/MiniMax-H3-Image-Text-Encoder-INT4-ConvRot model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Governed by the **[MiniMax H3 Image Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE)**." (Merserk/MiniMax-H3-Image-Text-Encoder-INT4-ConvRot model card, read 2026-12-06)
+
+Relation, built on · Qwen3.5-9B:
+
+> "Quantized 32-layer **Qwen3.5-9B** multimodal prompt enhancer" (Merserk/MiniMax-H3-Image-Text-Encoder-INT4-ConvRot model card, read 2026-12-06)
+
+Reading notes:
+
+- Peak VRAM appears only in a badge URL. File sizes are not complete pipeline memory requirements.
+
+#### pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA-GGUF
+
+- Page: <https://huggingface.co/pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA-GGUF> · revision read: [ebac47c3b5](https://huggingface.co/pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA-GGUF/blob/ebac47c3b522d31026188fe603fcc8b98c984f49/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-12, last change 2026-11-12.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: LICENSE.
+- `base_model` field: lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA (`base_model_relation: quantized`).
+- Weight files: 3, 13.02 GB in total. Largest: `MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA-Q5_K_M.gguf` 6.47 GB; `MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA-Q4_K_M.gguf` 5.63 GB; `mmproj-MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA-F16.gguf` 0.92 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 9550.
+- Variants named: MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA-Q4_K_M.gguf: quantized language model; MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA-Q5_K_M.gguf: quantized language model; mmproj-MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA-F16.gguf: F16 vision projector required with either language file.
+- Links on the page: <https://github.com/pytraveler/MiniMax-H3-Prompt-Rewriter-ComfyUI>.
+
+- Settings, as the page gives them: llama.cpp supporting qwen35 and Qwen3-VL projector; -m plus --mmproj, --jinja, ctx-size 32768. temperature=0.7, top_p=0.8, top_k=20, max_tokens=16384, thinking enabled. ComfyUI MiniMax-H3 Qwen Rewriter and Qwen Rewriter Options; preserve reference order and labels.
+- Tasks: other.
+
+Memory and hardware:
+
+> "Q5_K_M and Q4_K_M loaded on an NVIDIA GeForce RTX 5090 and returned the task sections from image references." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA-GGUF model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The original checkpoint includes an Apache 2.0 licence, copied here as `LICENSE`." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA-GGUF model card, read 2026-12-06)
+
+Relation, repack of · lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA:
+
+> "GGUF conversions of [lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA](https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA)." (pytraveler/MiniMax-H3-Prompt-Rewriter-Qwen3.5-9B-Ref2VA-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- Smoke testing verifies loading and output structure, not quality. Timings are referenced in validation.json but not stated in this card.
+
+
+### Kijai experimental components
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Kijai/MiniMax-H3-experimental
+
+- Page: <https://huggingface.co/Kijai/MiniMax-H3-experimental> · revision read: [43680538b2](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/43680538b2fc75274b1852b41b1e9cc7956b5dfb/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-05, last change 2026-11-24.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 29, 115.94 GB in total. Largest: `minimax_h3_fastvideo_vsa_datafree_1300step_4step_int8_convrot.safetensors` 22.9 GB; `wip/minimax_h3_ref2va_pruned_w6a8_g32.safetensors` 16.75 GB; `minimax_h3_fl2va_pruned_w4a8_mixed.safetensors` 12.54 GB; `minimax_h3_ref2va_pruned_w4a8_mixed.safetensors` 11.77 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: w4a8: 4-bit weights with int8-convrot activations; ComfyUI 0.31.0 required.; int8_convrot VAE: approximately 2× decode speed-up; ComfyUI 0.36.0 for maximum benefit.; ref lora: experimental FL2VA-to-Ref2VA difference adapter.; minimax_h3_ref2va_pruned_w6a8_g32.safetensor: work-in-progress 6-bit weights/int8-convrot activations.; minimax_h3_lynnreal_light_vae_int8_convrot.safetensors: quantized pruned LynnReal light VAE, approximately 1.3× decode speed-up.; PDMD loras: converted and rank-reduced from pdmd_2NFE_lora and pdmd_4NFE_lora.; DMAD lora: source linked, no conversion details.; minimax_h3_singularity_v2_lora_avg_rank_351_bf16.safetensors: extracted from Singularity Ref2VA v2 INT8; estimated 40 to 50% capture.; minimax_h3_open_regenerate_2k_refiner: refiner only, excludes LMS and LightX2V turbo.; MT VAE: sourced from lovartai/H3-VAE-MT, described as blurrier but cleaner..
+- Links on the page: <https://github.com/Comfy-Org/comfy-kitchen/pull/191>.
+
+- Speed, as the page states it: Card claims approximately 2× VAE decode acceleration for int8_convrot and 1.3× for the quantized pruned LynnReal light VAE. Hardware, resolution, clip length and measured times are not supplied.
+- Settings, as the page gives them: ComfyUI 0.31.0 for W4A8; 0.36.0 for maximum int8_convrot VAE speed benefit. W6A8 points to comfy-kitchen PR 191. No general sampling settings.
+- Tasks: other.
+
+Release status:
+
+> "ref lora is the difference between fl2va and ref2va, completely experimental, I don't even know if it has a use case at this point." (Kijai/MiniMax-H3-experimental model card, read 2026-12-06)
+
+Relation, repack of · pdmd2026/pdmd_2NFE_lora:
+
+> "Converted and rank reduced from:
+
+https://huggingface.co/pdmd2026/pdmd_2NFE_lora" (Kijai/MiniMax-H3-experimental model card, read 2026-12-06)
+
+Relation, repack of · pdmd2026/pdmd_4NFE_lora:
+
+> "Converted and rank reduced from:
+
+https://huggingface.co/pdmd2026/pdmd_2NFE_lora
+
+https://huggingface.co/pdmd2026/pdmd_4NFE_lora" (Kijai/MiniMax-H3-experimental model card, read 2026-12-06)
+
+Relation, other · WarmBloodAban/Minimax-h3_Singularity:
+
+> "Extracted from https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity/blob/main/Minimax-h3_Singularity_ref2va_v2_int8.safetensors" (Kijai/MiniMax-H3-experimental model card, read 2026-12-06)
+
+Relation, other · lovartai/H3-VAE-MT:
+
+> "Potentially higher quality VAE, bit blurrier but also cleaner, source:
+
+https://huggingface.co/lovartai/H3-VAE-MT" (Kijai/MiniMax-H3-experimental model card, read 2026-12-06)
+
+Reading notes:
+
+- API lists 29 weight files, including Acc-8Step, FlashGen, LongLive, TaoMate, FastVideo and ControlNet files that the card does not explain. This mixed repository cannot accurately be treated as one merge.
+- Card spells the W6A8 extension .safetensor; API lists wip/minimax_h3_ref2va_pruned_w6a8_g32.safetensors. No VRAM requirement.
+
+
+### Lovart multi-round VAEs
+
+- Not in the starting tree.
+- Status: verified.
+
+#### lovartai/H3-VAE-MT
+
+- Page: <https://huggingface.co/lovartai/H3-VAE-MT> · revision read: [16183521bf](https://huggingface.co/lovartai/H3-VAE-MT/blob/16183521bfa3ced20b24c0e3ded1e0e458dd9f26/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-20, last change 2026-11-24.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: finetune`).
+- Weight files: 6, 16.83 GB in total. Largest: `comfy/minimax_h3_video_vae_mt_fp16.safetensors` 5.21 GB; `vae/diffusion_pytorch_model-00002-of-00003.safetensors` 4.97 GB; `vae/diffusion_pytorch_model-00001-of-00003.safetensors` 4.95 GB; `audio_vae/diffusion_pytorch_model.safetensors` 0.61 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: vae/: fine-tuned video VAE; audio_vae/: fine-tuned audio VAE.
+
+- Settings, as the page gives them: Load AutoencoderKLMiniMaxH3 and AutoencoderKLMiniMaxH3Audio in float32; preserve H3 preprocessing and latent normalization.
+- Tasks: other.
+- Examples and workflows: <https://huggingface.co/lovartai/H3-VAE-MT/resolve/main/assets/promo/demo.mp4>, <https://huggingface.co/lovartai/H3-VAE-MT/resolve/main/assets/sample000002_source.mp4>, <https://huggingface.co/lovartai/H3-VAE-MT/resolve/main/assets/sample000002_original_round01.mp4>, <https://huggingface.co/lovartai/H3-VAE-MT/resolve/main/assets/sample000002_original_round03.mp4>, <https://huggingface.co/lovartai/H3-VAE-MT/resolve/main/assets/sample000002_original_round05.mp4>, <https://huggingface.co/lovartai/H3-VAE-MT/resolve/main/assets/sample000002_original_round10.mp4>.
+
+Licence, in the body of the page:
+
+> "These VAE weights are Model Derivatives of MiniMax H3 and are distributed under the [**MiniMax H3 Community License Agreement**](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/LICENSE)." (lovartai/H3-VAE-MT model card, read 2026-12-06)
+
+Relation, built on · MiniMaxAI/MiniMax-H3:
+
+> "video and audio VAEs fine-tuned from MiniMax-H3" (lovartai/H3-VAE-MT model card, read 2026-12-06)
+
+Reading notes:
+
+- Audio is worse at round 1, but all reported audio metrics improve at rounds 5 and 10; video metrics improve at all reported rounds.
+- API additionally lists ComfyUI video fp16 and audio fp32 files not described in the body. No memory or speed measurements.
+
+
+### iamkaikai single-frame decoder
+
+- Not in the starting tree.
+- Status: verified.
+
+#### iamkaikai/MiniMax-H3-Single-Frame-VAE-500K
+
+- Page: <https://huggingface.co/iamkaikai/MiniMax-H3-Single-Frame-VAE-500K> · revision read: [eada4e7b5f](https://huggingface.co/iamkaikai/MiniMax-H3-Single-Frame-VAE-500K/blob/eada4e7b5f90f8d834e7691b6aee67efbe17bd7a/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-20, last change 2026-08-20.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3, Mamad8/MiniMax-H3-Image-VAE.
+- Weight files: 1, 9.69 GB in total. Largest: `minimax_h3_single_frame_decoder_500k.safetensors` 9.69 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 598.
+- Variants named: minimax_h3_single_frame_decoder_500k.safetensors: decoder and post_quant_conv only, 585 tensors.
+
+- Settings, as the page gives them: CUDA float16 example: select one temporal latent slice, undo H3 latent normalization, call post_quant_conv then decoder directly. Full video decoding unsupported.
+- Tasks: image.
+
+Licence, in the body of the page:
+
+> "This checkpoint is a modified derivative of MiniMax H3 and remains subject to
+the [MiniMax H3 Community License Agreement](LICENSE)." (iamkaikai/MiniMax-H3-Single-Frame-VAE-500K model card, read 2026-12-06)
+
+Release status:
+
+> "independent, experimental **decoder-only** checkpoint" (iamkaikai/MiniMax-H3-Single-Frame-VAE-500K model card, read 2026-12-06)
+
+Relation, initialised from · Mamad8/MiniMax-H3-Image-VAE:
+
+> "The decoder started from
+[`Mamad8/MiniMax-H3-Image-VAE`](https://huggingface.co/Mamad8/MiniMax-H3-Image-VAE)" (iamkaikai/MiniMax-H3-Single-Frame-VAE-500K model card, read 2026-12-06)
+
+Reading notes:
+
+- T2I and editing examples still generate full H3 audio/video latents before selecting slices; these are not native image pipelines.
+- The card reports higher aggregate PSNR but worse SSIM, LPIPS, DISTS and Edge F1 than the official decoder. Natural textures, exact text and full video remain limitations.
+
+
+### BUNNY conditioning bridge
+
+- Not in the starting tree.
+- Status: verified.
+
+#### JOKER141/BUNNY_H3_Conditioning_Bridge
+
+- Page: <https://huggingface.co/JOKER141/BUNNY_H3_Conditioning_Bridge> · revision read: [1c46814a70](https://huggingface.co/JOKER141/BUNNY_H3_Conditioning_Bridge/blob/1c46814a7034030920e1d4a6d4e587bf876b7f9c/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-09-13, last change 2026-09-23.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: none listed.
+- `base_model` field: MiniMaxAI/MiniMax-H3.
+- Weight files: 2, 0.04 GB in total. Largest: `BUNNY_H3_ActionLogic_Bridge_V1.safetensors` 0.02 GB; `BUNNY_H3_ActionLogic_Bridge_V2.safetensors` 0.02 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 9576.
+- Variants named: BUNNY_H3_ActionLogic_Bridge_V1.safetensors: V1 action-logic conditioning adapter; V2: expanded high-dynamic semantic training.
+- Links on the page: <https://github.com/aa335615543-ux/BUNNY_H3_Conditioning_Bridge>.
+
+- Settings, as the page gives them: Insert BUNNY H3 Conditioning Bridge in the CONDITIONING path; V1 alpha 0.10–0.15, magnitude_match=per_token, enabled=true. Install the linked custom node.
+- Tasks: t2va.
+- Examples and workflows: <https://huggingface.co/JOKER141/BUNNY-H3-Semantic-Bridge/resolve/main/assets/1.mp4>, <https://huggingface.co/JOKER141/BUNNY-H3-Semantic-Bridge/resolve/main/assets/2.mp4>, <https://huggingface.co/JOKER141/BUNNY-H3-Semantic-Bridge/resolve/main/assets/3.mp4>.
+
+Sampling steps:
+
+> "alpha = 0.10 ~ 0.15" (JOKER141/BUNNY_H3_Conditioning_Bridge model card, read 2026-12-06)
+
+Relation, distilled from · SenseNova U1.5:
+
+> "During training, **SenseNova U1.5** was used as the external semantic teacher." (JOKER141/BUNNY_H3_Conditioning_Bridge model card, read 2026-12-06)
+
+Relation, other · speach1sdef178/MiniMax-H3-Semantic-Bridge:
+
+> "BUNNY H3 Semantic Bridge V1 is based on the research direction opened by **speach1sdef178 / MiniMax-H3-Semantic-Bridge**." (JOKER141/BUNNY_H3_Conditioning_Bridge model card, read 2026-12-06)
+
+Reading notes:
+
+- Installation and settings describe V1 although the opening describes V2; API contains both V1 and V2 files.
+- Informal test percentages (60%, 20%, 10%) sum to 90%; no formal benchmark or sample size is supplied.
+
+
+### Heretic H3 text encoder
+
+- Not in the starting tree.
+- Status: verified.
+
+#### sakamakismile/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4
+
+- Page: <https://huggingface.co/sakamakismile/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4> · revision read: [2814607c9e](https://huggingface.co/sakamakismile/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4/blob/2814607c9e6034e2cf2c76da82f996d179567551/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-04, last change 2026-08-04.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: ethanfel/Qwen3-VL-32B-Ultra-Heretic-MiniMax-H3-ComfyUI-INT8-ConvRot (`base_model_relation: quantized`).
+- Weight files: 1, 15.68 GB in total. Largest: `qwen3vl_32b_heretic_minimax_h3_nvfp4.safetensors` 15.68 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: qwen3vl_32b_heretic_minimax_h3_nvfp4.safetensors: mixed NVFP4 linear layers and INT8 embeddings.
+
+- Settings, as the page gives them: CLIPLoader type minimax; separate diffusion model and VAEs required. Reported test: pruned FL2VA INT8, res_multistep 20 steps, 480×864, 6 seconds with audio, ComfyUI 0.30.0 and Sage Attention.
+- Tasks: fl2va (first and last frame).
+- The page presents the release as uncensored or adult.
+
+Memory and hardware:
+
+> "| peak VRAM during generation | **~9.9 GB** |" (sakamakismile/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Sampling steps:
+
+> "`res_multistep` 20 steps, ComfyUI 0.30.0, Sage Attention on:" (sakamakismile/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Licensing follows the upstream repositories; the MiniMax-H3 model weights themselves are
+subject to the MiniMax H3 Community License." (sakamakismile/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Relation, repack of · ethanfel/Qwen3-VL-32B-Ultra-Heretic-MiniMax-H3-ComfyUI-INT8-ConvRot:
+
+> "This is a mixed-precision **NVFP4** re-quantization of
+[ethanfel/Qwen3-VL-32B-Ultra-Heretic-MiniMax-H3-ComfyUI-INT8-ConvRot](https://huggingface.co/ethanfel/Qwen3-VL-32B-Ultra-Heretic-MiniMax-H3-ComfyUI-INT8-ConvRot)," (sakamakismile/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Reading notes:
+
+- The approximately two-minute bake is conversion time, not video-generation latency; six seconds is output duration.
+- API base_model_field agrees with the card, but base_model tags omit MiniMax from the upstream repository name.
+- A conditioning component, not a standalone video generator; visual equivalence is the author’s reported comparison.
+
+#### Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4
+
+- Page: <https://huggingface.co/Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4> · revision read: [0a9486d17c](https://huggingface.co/Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4/blob/0a9486d17cfb20c1a7abc97118c4d95910b9b1f4/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-07, last change 2026-08-07.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: ethanfel/Qwen3-VL-32B-Ultra-Heretic-MiniMax-H3-ComfyUI-INT8-ConvRot (`base_model_relation: quantized`).
+- Weight files: 1, 15.68 GB in total. Largest: `qwen3vl_32b_heretic_minimax_h3_nvfp4.safetensors` 15.68 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: qwen3vl_32b_heretic_minimax_h3_nvfp4.safetensors: NVFP4 encoder with INT8 embeddings.
+
+- Settings, as the page gives them: CLIPLoader type minimax, separate H3 diffusion model and VAEs. Test: FL2VA pruned INT8, res_multistep, 20 steps, Sage Attention, ComfyUI 0.30.0, 480x864, 6 s with audio.
+- Tasks: fl2va (first and last frame).
+- The page presents the release as uncensored or adult.
+
+Memory and hardware:
+
+> "| system RAM used by the ComfyUI process | ~36 GB |" (Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Sampling steps:
+
+> "`res_multistep` 20 steps" (Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Licensing follows the upstream repositories" (Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Relation, repack of · ethanfel/Qwen3-VL-32B-Ultra-Heretic-MiniMax-H3-ComfyUI-INT8-ConvRot:
+
+> "This is a mixed-precision **NVFP4** re-quantization of
+[ethanfel/Qwen3-VL-32B-Ultra-Heretic-MiniMax-H3-ComfyUI-INT8-ConvRot](https://huggingface.co/ethanfel/Qwen3-VL-32B-Ultra-Heretic-MiniMax-H3-ComfyUI-INT8-ConvRot)" (Momoking/Qwen3-VL-32B-Heretic-MiniMax-H3-NVFP4 model card, read 2026-12-06)
+
+Reading notes:
+
+- Two minutes is quantization/baking time, not generation speed. The claim of visual equivalence is based on the stated prompt/seed comparison.
+- API tags shorten upstream name to Ultra-Heretic-H3; card and base_model_field use Ultra-Heretic-MiniMax-H3.
+
+
+### Alissonerdx Plato’s Key encoders
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Alissonerdx/TE-PK-Minimax-H3
+
+- Page: <https://huggingface.co/Alissonerdx/TE-PK-Minimax-H3> · revision read: [6067ba5bea](https://huggingface.co/Alissonerdx/TE-PK-Minimax-H3/blob/6067ba5bead303f594f7ae2f2f22f7716d577b57/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-26, last change 2026-12-05.
+- Licence fields: `license: apache-2.0`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 57, 255.72 GB in total. Largest: `text_encoders/qwen4_35b_a3b_w4a8_gptq_ngram_bf16.safetensors` 65.45 GB; `text_encoders/gemma4_31b_it_bf16.safetensors` 62.58 GB; `text_encoders/qwen4_35b_a3b_w4a8_gptq.safetensors` 45.1 GB; `text_encoders/gemma4_31b_it_int8_convrot.safetensors` 31.9 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 26721.
+- Variants named: minimax_h3_32b_pk_lora_vision_qwen4_35b_a3b_w4a8_2000steps.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_vision_qwen4_35b_a3b_w4a8_20steps_pilot.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_qwen4_35b_a3b_w4a8.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_gemma4_12b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_gemma4_26b_a4b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_gemma4_31b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_gemma4_e2b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_gemma4_e4b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_vision_gemma4_12b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_vision_gemma4_26b_a4b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_vision_gemma4_31b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_vision_gemma4_e2b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_vision_gemma4_e4b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_4layer_gemma4_12b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_4layer_gemma4_26b_a4b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_4layer_gemma4_31b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_4layer_gemma4_e2b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_4layer_gemma4_e4b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_charov_gemma4_12b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_charov_gemma4_26b_a4b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_charov_gemma4_31b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_charov_gemma4_e2b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_charov_gemma4_e4b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_inkling2_mini.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_vision_inkling2_mini.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_4layer_inkling2_mini.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_charov_inkling2_mini.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_qwen3.5_0.8b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_qwen3.5_2b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_qwen3.5_4b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_qwen3.5_9b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_vision_qwen3.5_0.8b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_vision_qwen3.5_2b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_vision_qwen3.5_4b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_vision_qwen3.5_9b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_qwen3.5_0.8b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_qwen3.5_2b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_qwen3.5_4b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_qwen3.5_9b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_qwen3.8_27b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_lora_vision_qwen3.8_27b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy; minimax_h3_32b_pk_ridge_qwen3.8_27b.safetensors: encoder projection/adapter; pk_lora_vision includes vision, pk_lora text, ridge linear, charov character overlap, 4layer legacy.
+- Links on the page: <https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders>, <https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders/blob/main/docs/PK_LORA.md>, <https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders/blob/main/CHAR_OVERLAP_V6.md>, <https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders/blob/main/docs/ENGINEERING_NOTES.md>, <https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders.git>, <https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders/blob/main/LICENSE>.
+
+- Settings, as the page gives them: ComfyUI-H3-Text-Encoders v0.4.2+ for vision, v0.5.7+ for local calibration; strength=1.00, apply_to_pooled=False, offload_to_cpu=True for HF loader, inject_token0_sink=True. PlatosKeyPatchCLIP after CLIPLoader or PlatosKeyHFTextEncoderLoader; donor_clip only for cached calibration.
+- Tasks: t2va; i2va (first frame); fl2va (first and last frame); ref2va (omni-reference); image.
+- Examples and workflows: <https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders/tree/main/workflows>, <https://huggingface.co/Alissonerdx/TE-PK-Minimax-H3/resolve/main/showcase/H3_PlatosKey_X_Demo_Final.mp4>, <https://huggingface.co/Alissonerdx/TE-PK-Minimax-H3/resolve/main/showcase/H3_PlatosKey_MultiLayer_4Way_Showcase.mp4>, <https://huggingface.co/Alissonerdx/TE-PK-Minimax-H3/resolve/main/showcase/H3_PlatosKey_10s_6Way_Action_Showcase.mp4>.
+
+Memory and hardware:
+
+> "even on an **8 GB VRAM GPU**" (Alissonerdx/TE-PK-Minimax-H3 model card, read 2026-12-06)
+
+Sampling steps:
+
+> "`strength = 1.00`, `apply_to_pooled = False`" (Alissonerdx/TE-PK-Minimax-H3 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "Apache 2.0" (Alissonerdx/TE-PK-Minimax-H3 model card, read 2026-12-06)
+
+Release status:
+
+> "Application of this adapter in ComfyUI generation remains experimental and has not been validated end to end." (Alissonerdx/TE-PK-Minimax-H3 model card, read 2026-12-06)
+
+Relation, needs at runtime · alisson-anjos/ComfyUI-H3-Text-Encoders:
+
+> "Custom node repository: [**`alisson-anjos/ComfyUI-H3-Text-Encoders`**](https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders)." (Alissonerdx/TE-PK-Minimax-H3 model card, read 2026-12-06)
+
+Reading notes:
+
+- Qwen4 20-step pilot and 2,000-step bundle refer to training, not sampling. Qwen4 preserves a 6,500-prompt ridge text key and has no text LoRA. Reported alignment metrics are embedding metrics, not end-to-end image/video quality.
+- Qwen variants cover 3.5 0.8B/2B/4B/9B and 3.8 27B; cross-family variants cover Gemma4 E2B/E4B/12B/26B-A4B/31B and Inkling-2-Mini. Legacy linear cross-family keys have limited or garbled speech.
+
+
+### Steppe H3 to FLUX.2
+
+- Not in the starting tree.
+- Status: verified.
+
+#### TensorForger/Steppe-H3-to-Flux.2
+
+- Page: <https://huggingface.co/TensorForger/Steppe-H3-to-Flux.2> · revision read: [1691717faf](https://huggingface.co/TensorForger/Steppe-H3-to-Flux.2/blob/1691717faf4944550416fb52604bc252e0014f39/README.md) · read 2026-12-06 · new since 2026-11-11
+- Created 2026-11-30, last change 2026-11-30.
+- Licence fields: `license: other`, `license_name: minimax-h3-image-community-license-agreement`. Licence files in the repository: LICENSE, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3-Image (`base_model_relation: adapter`).
+- Weight files: 2, 0.77 GB in total. Largest: `steppe_h3_to_flux_2_200M_1step.safetensors` 0.39 GB; `steppe_h3_to_flux_2_200M_base.safetensors` 0.38 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 3313.
+- Variants named: steppe_h3_to_flux_2_200M_1step.safetensors: 193M parameters, one-step default; steppe_h3_to_flux_2_200M_base.safetensors: 192M parameters, 1–200 steps, default 30; flux2-vae_small.safetensors or flux2-vae.safetensors: separately required decoder.
+- Links on the page: <https://github.com/TensorForger/ComfyUI-Steppe>.
+
+- Speed, as the page states it: RTX 5090, batch 1, bf16, latent-to-pixels including FLUX.2 small decode: one-step model 97 ms at 1024 px and 467 ms at 2048 px; 30-step base 1378 ms and 6115 ms. At 1024 px this is about 2x faster than P-H3-Image decoding but about 2x slower than the native H3 VAE.
+- Settings, as the page gives them: ComfyUI-Steppe >=1.2.0. Load Steppe Translator -> Steppe Translate Latent -> FLUX.2 VAE Decode. One step, hff off (-1), guidance 1 by default; gallery hff 0.95/guidance 1.5. Base: 30 Euler steps, sigma shift 2, noise scale 1.0. Images only, tested 1–8 MP.
+- Tasks: image.
+- Examples and workflows: <https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe_h3/h3_compare_portrait.png>, <https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe_h3/h3_compare_fountain.png>, <https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe_h3/h3_compare_amber.png>, <https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe_h3/h3_compare_tiger.png>.
+
+Sampling steps:
+
+> "**Base model sampler**: 30 Euler steps, sigma shift 2, initial noise scale 1.0" (TensorForger/Steppe-H3-to-Flux.2 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "The ComfyUI nodes and the `steppe` Python package are MIT licensed." (TensorForger/Steppe-H3-to-Flux.2 model card, read 2026-12-06)
+
+Release status:
+
+> "Experimental: a new kind of Steppe model. Images only (no H3 video latents)." (TensorForger/Steppe-H3-to-Flux.2 model card, read 2026-12-06)
+
+Relation, initialised from · Steppe-Flux.2 base:
+
+> "**Base model**: initialized from the Steppe-Flux.2 base, trained for 5.7 h on 8 RTX 5090s" (TensorForger/Steppe-H3-to-Flux.2 model card, read 2026-12-06)
+
+Relation, distilled from · Steppe H3 to FLUX.2 base model:
+
+> "**1-step model**: rectified flow distillation of the base model with online teacher pairs at random resolutions" (TensorForger/Steppe-H3-to-Flux.2 model card, read 2026-12-06)
+
+Relation, needs at runtime · FLUX.2 VAE decoder:
+
+> "Decode with a FLUX.2 VAE decoder: the FLUX.2 small decoder (benchmarked, recommended) or the full FLUX.2 VAE." (TensorForger/Steppe-H3-to-Flux.2 model card, read 2026-12-06)
+
+Reading notes:
+
+- No video latents supported. Output has the input resolution; 2x enlargement needs a separate Steppe-Flux.2 upscaler.
+
+
+### H3 single-image VAE
+
+- Not in the starting tree.
+- Status: verified.
+
+#### Mamad8/MiniMax-H3-Image-VAE
+
+- Page: <https://huggingface.co/Mamad8/MiniMax-H3-Image-VAE> · revision read: [c7b9252c73](https://huggingface.co/Mamad8/MiniMax-H3-Image-VAE/blob/c7b9252c73707dba494cf4d99ca45d3f33f561b3/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-08, last change 2026-08-08.
+- Licence fields: `license: None`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: empty.
+- Weight files: 1, 5.21 GB in total. Largest: `minimax_h3_t1_image_vae_step1597.safetensors` 5.21 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 9660.
+- Variants named: minimax_h3_t1_image_vae_step1597.safetensors: merged single-image VAE, step1597.
+
+- Settings, as the page gives them: Standard ComfyUI Load VAE and encode/decode nodes, no custom node or separate decoder head. MiniMax H3 24-channel latents with T=1 only.
+- Tasks: image.
+- Examples and workflows: <https://huggingface.co/Mamad8/MiniMax-H3-Image-VAE/blob/main/example_reconstruction.png>.
+
+Licence, in the body of the page:
+
+> "Model usage remains subject to the applicable MiniMax H3 license and terms." (Mamad8/MiniMax-H3-Image-VAE model card, read 2026-12-06)
+
+Release status:
+
+> "This checkpoint is for images only. Do not use it as a replacement for the original H3 VAE in video workflows." (Mamad8/MiniMax-H3-Image-VAE model card, read 2026-12-06)
+
+Relation, built on · original H3 VAE:
+
+> "The original H3 encoder was frozen while the full decoder and `post_quant_conv` were fine-tuned to reconstruct the real source image directly from one H3 temporal latent." (Mamad8/MiniMax-H3-Image-VAE model card, read 2026-12-06)
+
+Reading notes:
+
+- No VRAM, speed or sampling step prescription; step1597 is a training checkpoint. Validation reports reconstruction metrics, not generation performance.
+- Fine detail, text and texture can remain soft. The card does not describe this as a distilled decoder, so it has its own family rather than the distilled-decoder family.
+
+
+### Sakura text encoder
+
+- Not in the starting tree.
+- Status: verified.
+
+#### webmp3/Sakura-MiniMax-H3-Uncensored-GGUF
+
+- Page: <https://huggingface.co/webmp3/Sakura-MiniMax-H3-Uncensored-GGUF> · revision read: [50c85ff58e](https://huggingface.co/webmp3/Sakura-MiniMax-H3-Uncensored-GGUF/blob/50c85ff58e248d933dd17bc2b13c6d5aca6190ae/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-10-13, last change 2026-10-17.
+- Licence fields: `license: other`, `license_name: minimax-h3-community-license-agreement`. Licence files in the repository: LICENSE, LICENSE-Apache-2.0, NOTICE.
+- `base_model` field: MiniMaxAI/MiniMax-H3 (`base_model_relation: quantized`).
+- Weight files: 4, 82.44 GB in total. Largest: `Sakura-MiniMax-H3-TextEncoder-Uncensored-Q8_0-25.60GiB.gguf` 27.49 GB; `Sakura-MiniMax-H3-TextEncoder-Uncensored-Q6_K-20.13GiB.gguf` 21.62 GB; `Sakura-MiniMax-H3-TextEncoder-Uncensored-Q5_K_M-17.00GiB.gguf` 18.25 GB; `Sakura-MiniMax-H3-TextEncoder-Uncensored-Q4_K_M-14.05GiB.gguf` 15.08 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 108080.
+- Variants named: Sakura-MiniMax-H3-TextEncoder-Uncensored-Q4_K_M-14.05GiB.gguf: encoder with importance matrix; Sakura-MiniMax-H3-TextEncoder-Uncensored-Q5_K_M-17.00GiB.gguf: encoder with importance matrix; Sakura-MiniMax-H3-TextEncoder-Uncensored-Q6_K-20.13GiB.gguf: encoder with importance matrix; Sakura-MiniMax-H3-TextEncoder-Uncensored-Q8_0-25.60GiB.gguf: Q8 encoder.
+- Links on the page: <https://github.com/leejet/stable-diffusion.cpp>, <https://github.com/leejet/stable-diffusion.cpp/releases>, <https://github.com/ggml-org/llama.cpp>.
+
+- Speed, as the page states it: 480x288, 22 frames, 8 steps, Vulkan on the stated 32 GiB GPU machine (GPU model unspecified): 57 s for this Q4_K_M encoder with an unpublished unprotected Q4_K_M denoiser; 233/91/75 s for Q8_0/Q6_K/Q5_K_M with the published Q4_K_M denoiser. Wall-clock includes loading.
+- Settings, as the page gives them: sd-cli with MiniMax-H3 support; example uses CFG 1, 8 steps, 480x288, 22 frames, 24 fps, diffusion-fa, CPU RNG, seed 42. Requires separate FL2VA denoiser and video/audio VAEs.
+- Tasks: t2va.
+- Examples and workflows: <https://huggingface.co/webmp3/Sakura-MiniMax-H3-Uncensored-GGUF/resolve/main/examples/Sakura-MiniMax-H3-TextEncoder-Uncensored-Q4_K_M-with-denoiser-Q4_K_M.gif>.
+- The page presents the release as uncensored or adult.
+
+Memory and hardware:
+
+> "32 GiB graphics memory plus 31.6 GiB system memory" (webmp3/Sakura-MiniMax-H3-Uncensored-GGUF model card, read 2026-12-06)
+
+Sampling steps:
+
+> "--cfg-scale 1.0 --steps 8 -W 480 -H 288 --video-frames 22 --fps 24" (webmp3/Sakura-MiniMax-H3-Uncensored-GGUF model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "MiniMax H3 Community License Agreement (`LICENSE`) including its Acceptable Use Policy (Exhibit A)." (webmp3/Sakura-MiniMax-H3-Uncensored-GGUF model card, read 2026-12-06)
+
+Relation, built on · llmfan46/Qwen3-VL-32B-Instruct-ultra-uncensored-heretic:
+
+> "The language weights come from llmfan46's abliterated Qwen3-VL-32B-Instruct (linked above)." (webmp3/Sakura-MiniMax-H3-Uncensored-GGUF model card, read 2026-12-06)
+
+Reading notes:
+
+- The card reports no tested prompt for which the original encoder blocked output; abliterated language generation broke down on harmful prompts. Video comparisons are limited and do not establish a general uncensoring benefit.
+- API base_model names MiniMax-H3; the card identifies llmfan46 as the actual language-weight source.
+
+
+### ClipProj
+
+- Not in the starting tree.
+- Status: verified.
+
+#### NicoLab28/ClipProj-MiniMax-H3
+
+- Page: <https://huggingface.co/NicoLab28/ClipProj-MiniMax-H3> · revision read: [2ebdbcdc27](https://huggingface.co/NicoLab28/ClipProj-MiniMax-H3/blob/2ebdbcdc27a29a9607efdb221a9afcb9a0cdd808/README.md) · read 2026-12-06 · caught up since 2026-11-11
+- Created 2026-08-09, last change 2026-08-16.
+- Licence fields: `license: mit`, `license_name: None`. Licence files in the repository: none listed.
+- `base_model` field: Comfy-Org/MiniMax-H3, Qwen/Qwen3-VL-4B-Instruct.
+- Weight files: 26, 4.59 GB in total. Largest: `mmh3-8b-ClipProj-v3-mlp.safetensors` 0.6 GB; `mmh3-8b-ClipProj-v3.1-mlp.safetensors` 0.6 GB; `mmh3-4b-ClipProj-v3-mlp.safetensors` 0.5 GB; `mmh3-4b-ClipProj-v3.1-mlp.safetensors` 0.5 GB.
+- Access: open. Downloads counted by Hugging Face on the read date: 0.
+- Variants named: mmh3-4b-ClipProj / mmh3-8b-ClipProj: linear maps; mmh3-4b-ClipProj-mlp / mmh3-8b-ClipProj-mlp: residual MLP maps; mmh3-4b-ClipProj-celeb / mmh3-8b-ClipProj-celeb: name-calibrated linear maps; mmh3-4b-ClipProj-celeb-mlp / mmh3-8b-ClipProj-celeb-mlp: name-calibrated residual maps; v3: previous calibration baseline; mmh3-4b-ClipProj-v3.1 / mmh3-8b-ClipProj-v3.1: multilingual linear maps; mmh3-4b-ClipProj-v3.1-mlp / mmh3-8b-ClipProj-v3.1-mlp: multilingual residual maps; mmh3-ClipProj-control-zero / mmh3-ClipProj-control-identity: diagnostic controls; obsolete/: old h3_qwen3vl_* and CONDPROJ maps.
+- Links on the page: <https://github.com/nicolab28/ComfyUI-ClipProj>, <https://github.com/nicolab28/ComfyUI-ClipProj/blob/main/MEASUREMENTS.md>, <https://github.com/nicolab28/ComfyUI-ClipProj/blob/main/CALIBRATION.md>.
+
+- Settings, as the page gives them: ComfyUI-ClipProj required; v3.1 uses node 0.1.13. Put projections in models/clip_projections; pair 4B/8B maps with same-size encoder. Pronunciation benchmark used 0.3 MP and 6 steps, not a general sampling recommendation.
+- Tasks: t2va; fl2va (first and last frame); ref2va (omni-reference).
+- Examples and workflows: <https://huggingface.co/NicoLab28/ClipProj-MiniMax-H3/resolve/main/bench3.1/video/clipproj-v3.1-eleven-languages.mp4>.
+
+Memory and hardware:
+
+> "**15.7 GB → 4.5 GB of VRAM**" (NicoLab28/ClipProj-MiniMax-H3 model card, read 2026-12-06)
+
+Licence, in the body of the page:
+
+> "These matrices are released under **MIT**, like the node." (NicoLab28/ClipProj-MiniMax-H3 model card, read 2026-12-06)
+
+Release status:
+
+> "**Proof of concept — working, but a proof of concept.**" (NicoLab28/ClipProj-MiniMax-H3 model card, read 2026-12-06)
+
+Relation, needs at runtime · ComfyUI-ClipProj:
+
+> "These files are useless on their own. They require the custom node:
+**[github.com/nicolab28/ComfyUI-ClipProj](https://github.com/nicolab28/ComfyUI-ClipProj)**" (NicoLab28/ClipProj-MiniMax-H3 model card, read 2026-12-06)
+
+Reading notes:
+
+- Current v3.1 recommendation supersedes older start-with-celeb-mlp advice still present lower in the card. Cosine similarity is not claimed to establish image equivalence.
+- Older nodes can silently ignore MLP residuals; node 0.1.3 reads them, 0.1.4 preserves FP16 storage precision.
+
 
 ## Relations
 
@@ -5232,82 +11564,177 @@ One line per arrow of the map: parent, child, and the evidence. `card` is a sent
 | MiniMax H3 | AnyGameRenderer | built on | AlayaLab/AnyGameRenderer: metadata, base_model; AlayaLab/AnyGameRenderer: card, built on |
 | MiniMax H3 | Code World Model | built on | NTU-yiwen/awm-minimax-h3-new1344-lora-checkpoints: card, needs at runtime; arXiv 2608.25927 · Code World Model: Coding Agent as World Brain: page, built on |
 | MiniMax H3 | Fun ControlNet-Union | needs at runtime | alibaba-pai/MiniMax-H3-Fun-Controlnet-Union: card, needs at runtime; alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0: card, needs at runtime |
+| MiniMax H3-Image | Fun ControlNet-Union | base_model field | akhaliq/MiniMax-H3-Image-Fun-Controlnet-Union-2.0: metadata, base_model |
 | MiniMax H3 | H3-World | built on | DANNY621/H3-World: metadata, base_model; DANNY621/H3-World: card, built on; arXiv 2609.01560 · H3-World: Turning Language Understanding into World Control: page, built on |
+| Comfy-Org repack | H3 Seamless Chain | needs at runtime | joeygambino/MiniMax-H3-Multishot-Workflow: card, needs at runtime |
+| MiniMax H3 | LynnReal Hand | built on | shaohao011/LynnReal-Hand-Base-1.0: card, built on; shaohao011/LynnReal-Hand-Base-1.0: metadata, base_model |
 | MiniMax H3 | MVWM checkpoints | built on | lee238/MVWM-weights: metadata, base_model; lee238/MVWM-weights: card, built on |
 | MiniMax H3 | RAVEN-H3 | built on | mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA: metadata, base_model; mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA: card, built on |
 | DMAD | SolarRenderer | initialised from | Enderfga/SolarRenderer: card, initialised from |
 | MiniMax H3 | SolarRenderer | built on | Enderfga/SolarRenderer: metadata, base_model; Enderfga/SolarRenderer: card, built on |
 | MiniMax H3 | SolarWM-H3 | built on | pianzhikuang/world_h3_dense_stage0_SolarWM: metadata, base_model; pianzhikuang/world_h3_dense_stage0_SolarWM: card, needs at runtime; pianzhikuang/world_h3_dense_stage1_first_frame_minwm: metadata, base_model; pianzhikuang/world_h3_dense_stage1_first_frame_minwm: card, needs at runtime; pianzhikuang/world_h3_dense_stage_2_minwm: card, built on |
 | MiniMax H3 | StreamRender-H3 | built on | Efficient-Large-Model/StreamRender-H3: card, built on; Efficient-Large-Model/StreamRender-H3: card, needs at runtime |
+| MiniMax H3 | ViewNeXt | needs at runtime | Journey9ni/ViewNeXt: card, needs at runtime; Journey9ni/ViewNeXt: metadata, base_model |
 | FlashGen 4-step | XGEN-JING | built on | XGENlabs/XGEN-JING: card, built on |
 | MiniMax H3 | XGEN-JING | built on | XGENlabs/XGEN-JING: metadata, base_model; XGENlabs/XGEN-JING: card, built on; XGENlabs/XGEN-JING: card, needs at runtime |
 | Comfy-Org repack | akatz-ai Character Swap and Person Remover | built on | akatz-ai/MiniMax-H3-Character-Swap-LoRA: metadata, base_model:adapter; akatz-ai/MiniMax-H3-Character-Swap-LoRA: card, built on; akatz-ai/MiniMax-H3-Person-Remover-LoRA: metadata, base_model:adapter; akatz-ai/MiniMax-H3-Person-Remover-LoRA: card, built on |
+| MiniMax H3-Image | akatz-ai Character Swap and Person Remover | built on | akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA: card, built on; akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA: metadata, base_model |
 | Latent adapters and upscalers | Alissonerdx LoRAs | initialised from | Alissonerdx/Minimax-H3-ComfyUI: card, initialised from |
 | MiniMax H3 | Alissonerdx LoRAs | built on | Alissonerdx/Minimax-H3-ComfyUI: metadata, base_model; Alissonerdx/Minimax-H3-ComfyUI: card, built on |
+| MiniMax H3-Image | Alissonerdx LoRAs | base_model field | Alissonerdx/Minimax-H3-ComfyUI: metadata, base_model |
 | SolarRenderer | Alissonerdx LoRAs | built on | Alissonerdx/Minimax-H3-ComfyUI: card, repack of; Alissonerdx/Minimax-H3-ComfyUI: card, merged with |
 | HyperFlow / H3 Flash | H3 Anti-Burn LoRA | built on | Imagineer13/H3-Anti-Burn-LoRA: card, built on |
 | LarryVRH Turbo | H3 Anti-Burn LoRA | built on | Imagineer13/H3-Anti-Burn-LoRA: card, built on |
 | LightX2V Turbo / Turbo-SLA | H3 Anti-Burn LoRA | built on | Imagineer13/H3-Anti-Burn-LoRA: card, built on |
 | MiniMax H3 | H3 Anti-Burn LoRA | needs at runtime | Imagineer13/H3-Anti-Burn-LoRA: metadata, base_model:adapter; Imagineer13/H3-Anti-Burn-LoRA: card, needs at runtime |
+| MiniMax H3 | Aptech H3 Character Swap | built on | aptech0081/h3_ref_char_replace_v1: card, built on; aptech0081/h3_ref_char_replace_v1: card, needs at runtime; aptech0081/h3_ref_char_replace_v1: metadata, base_model |
 | akatz-ai Character Swap and Person Remover | Background Replace | merged with | NyckM/Background_Replace_Minimax_H3: card, merged with |
 | Alissonerdx LoRAs | Background Replace | merged with | NyckM/Background_Replace_Minimax_H3: card, merged with |
 | fal Realism / Realism-People | Background Replace | merged with | NyckM/Background_Replace_Minimax_H3: card, merged with |
 | Look and period LoRAs | Background Replace | merged with | NyckM/Background_Replace_Minimax_H3: card, merged with |
 | MiniMax H3 | Background Replace | base_model field | NyckM/Background_Replace_Minimax_H3: metadata, base_model:adapter |
+| MiniMax H3 | H3 Re-Time | built on | Alex240z/H3-Re-Time-v1: card, built on; Alex240z/H3-Re-Time-v1: metadata, base_model |
 | MiniMax H3 | H3 Ripple | built on | WepeNerd/H3_Ripple: metadata, base_model:adapter; WepeNerd/H3_Ripple: card, built on |
 | Pika H3 Flex | H3 Ripple | needs at runtime | WepeNerd/H3_Ripple: card, needs at runtime |
+| MiniMax H3 | H3Remover | base_model field | chenkangjie1123/H3Remover: metadata, base_model |
+| Pruned, fused and hybrid checkpoints | MATLOW Variable Clock | built on | MATLOWAI/MiniMax-H3-Variable-Clock: card, built on |
+| MiniMax H3 | MATLOW Variable Clock | base_model field | MATLOWAI/MiniMax-H3-Variable-Clock: metadata, base_model |
+| MiniMax H3 | MTVEdit-H3 | built on | lovartai/MTVEdit-H3: card, built on; lovartai/MTVEdit-H3: metadata, base_model |
 | HyperFlow / H3 Flash | Open-H3-Regenerate-2K | merged with | Efficient-Large-Model/Open-H3-Regenerate-2K: card, needs at runtime; Efficient-Large-Model/Open-H3-Regenerate-2K-IC: card, merged with |
 | LightX2V Turbo / Turbo-SLA | Open-H3-Regenerate-2K | merged with | Efficient-Large-Model/Open-H3-Regenerate-2K: card, merged with; Efficient-Large-Model/Open-H3-Regenerate-2K-LoRA: card, needs at runtime |
 | MiniMax H3 | Open-H3-Regenerate-2K | built on | Efficient-Large-Model/Open-H3-Regenerate-2K: metadata, base_model; Efficient-Large-Model/Open-H3-Regenerate-2K: card, repack of; Efficient-Large-Model/Open-H3-Regenerate-2K-IC: metadata, base_model; Efficient-Large-Model/Open-H3-Regenerate-2K-IC: card, built on; Efficient-Large-Model/Open-H3-Regenerate-2K-IC: card, repack of; Efficient-Large-Model/Open-H3-Regenerate-2K-LoRA: metadata, base_model; Efficient-Large-Model/Open-H3-Regenerate-2K-LoRA: card, built on |
 | StreamRender-H3 | Open-H3-Regenerate-2K | needs at runtime | Efficient-Large-Model/Open-H3-Regenerate-2K: card, needs at runtime |
+| MiniMax H3 | People and Vehicle Removal | built on | jialidddh/MiniMax-H3-People-Vehicle-Removal-LoRA: card, built on; jialidddh/MiniMax-H3-People-Vehicle-Removal-LoRA: metadata, base_model |
+| MiniMax H3 | ReFrameVideo | built on | VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA: card, built on; VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA: metadata, base_model |
+| Pika H3 Flex | ReFrameVideo | needs at runtime | VoidEclipseAI/MiniMax-H3-ReFrame-VideoInpainting-LoRA: card, needs at runtime |
+| MiniMax H3 | UntMods FaceSwap | built on | UntMods/FaceSwap_MiniMaxH3_REF2VA: card, built on |
 | Comfy-Org repack | Viggle models | needs at runtime | Viggle/Meridian: card, needs at runtime |
 | MiniMax H3 | Viggle models | built on | Viggle/Viggle-Animate: metadata, base_model; Viggle/Viggle-Animate: card, built on; Viggle/Viggle-Animate: card, distilled from; Viggle/Viggle-Animate: card, needs at runtime; Viggle/Viggle-Remake: metadata, base_model; Viggle/Viggle-Remake: card, built on; Viggle/Viggle-Remake: card, needs at runtime; Viggle/Meridian: metadata, base_model:adapter; Viggle/Meridian: card, built on |
+| MiniMax H3 | Agnes H3 sparse MoE | built on | Agnes-AI/Agnes-Video-H3-MoE: card, built on; Agnes-AI/Agnes-Video-H3-MoE: metadata, base_model |
+| MiniMax H3 | DenoMix | built on | Deno2026/MiniMax-H3-DenoMix: card, built on; Deno2026/MiniMax-H3-DenoMix: metadata, base_model |
+| Singularity | DenoMix | merged with | Deno2026/MiniMax-H3-DenoMix: card, merged with; Deno2026/MiniMax-H3-DenoMix: metadata, base_model |
 | Comfy-Org repack | Pruned, fused and hybrid checkpoints | initialised from | multimodalart/MiniMax-H3-Pruned: card, initialised from; xmarre/MiniMax-H3-Pruned-Ref-Delta-Fused-r1024-ComfyUI: metadata, base_model; MATLOWAI/minimax-h3-fused-turbo-int8-convrot: metadata, base_model:merge |
 | LightX2V Turbo / Turbo-SLA | Pruned, fused and hybrid checkpoints | merged with | MATLOWAI/minimax-h3-fused-turbo-int8-convrot: card, merged with |
-| MiniMax H3 | Pruned, fused and hybrid checkpoints | repack of | multimodalart/MiniMax-H3-Pruned: metadata, base_model; multimodalart/MiniMax-H3-Pruned: card, repack of; multimodalart/MiniMax-H3-Pruned: card, needs at runtime; xmarre/MiniMax-H3-Pruned-Ref-Delta-Fused-r1024-ComfyUI: metadata, base_model; MATLOWAI/minimax-h3-fused-turbo-int8-convrot: metadata, base_model:merge; jfar-z/MiniMax-H3-FL2VA-Ref2VA-Hybrid-NVFP4: metadata, base_model |
+| MiniMax H3 | Pruned, fused and hybrid checkpoints | built on | multimodalart/MiniMax-H3-Pruned: metadata, base_model; multimodalart/MiniMax-H3-Pruned: card, repack of; multimodalart/MiniMax-H3-Pruned: card, needs at runtime; xmarre/MiniMax-H3-Pruned-Ref-Delta-Fused-r1024-ComfyUI: metadata, base_model; MATLOWAI/minimax-h3-fused-turbo-int8-convrot: metadata, base_model:merge; jfar-z/MiniMax-H3-FL2VA-Ref2VA-Hybrid-NVFP4: metadata, base_model; Winnougan/Cobijada_Minimax-H3_Hybrid_Pruned_ComfyUI: card, built on; Winnougan/Cobijada_Minimax-H3_Hybrid_Pruned_ComfyUI: card, merged with; multimodalart/MiniMax-H3-Pruned: card, built on |
+| Pruned, fused and hybrid checkpoints | ibyteohdear Sulphur hybrid | built on | ibyteohdear/Sulphur-3-hybrid-dmd-turbo-fl2va: card, built on; ibyteohdear/Sulphur-3-hybrid-dmd-turbo-fl2va: metadata, base_model; ibyteohdear/Sulphur3-hybrid-vbvr-dmd-turbo-fl2va: card, built on; ibyteohdear/Sulphur3-hybrid-vbvr-dmd-turbo-fl2va: metadata, base_model |
+| MiniMax H3 | ibyteohdear Sulphur hybrid | needs at runtime | ibyteohdear/Sulphur-3-hybrid-dmd-turbo-fl2va: card, needs at runtime |
+| Alissonerdx LoRAs | javawock7618 ComfyUI workflows | needs at runtime | javawock7618/comfy-MiniMax-H3-workflows: card, needs at runtime |
+| Comfy-Org repack | javawock7618 ComfyUI workflows | needs at runtime | javawock7618/comfy-MiniMax-H3-workflows: card, needs at runtime |
+| MiniMax H3 | joeygambino H3 × Z-Image | base_model field | joeygambino/MiniMax-H3-x-Z-Image-native: metadata, base_model |
 | MiniMax H3 | LynnReal-Omni | built on | stdstu123/LynnReal-Onmi-beta-0.1: card, built on; stdstu123/LynnReal-Onmi-beta-0.1: card, needs at runtime; stdstu123/LynnReal-Onmi-light-vae: card, distilled from; arXiv 2609.15863v1 · full text: page, built on |
+| DMAD | OliviaRossi merges | merged with | OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism: card, merged with; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge: card, merged with |
+| MiniMax H3 | OliviaRossi merges | base_model field | OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion: metadata, base_model; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism: metadata, base_model; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge: metadata, base_model |
+| Singularity | OliviaRossi merges | merged with | OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion: card, merged with; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion: metadata, base_model; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism: card, merged with; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism: metadata, base_model |
+| Sulphur-3 | OliviaRossi merges | merged with | OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion: card, merged with; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion: metadata, base_model; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism: card, merged with; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism: metadata, base_model; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge: card, merged with; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge: metadata, base_model |
+| TenStrip 10Eros-Max | OliviaRossi merges | merged with | OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion: card, merged with; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism-TurboFusion: metadata, base_model; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism: card, merged with; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-SingularityV2-TriPrism: metadata, base_model; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge: card, merged with; OliviaRossi/Minimax-H3-Sulphur3-10Erosmax-Merge: metadata, base_model |
 | LightX2V Turbo / Turbo-SLA | Pika H3 Flex | merged with | Pika-Labs/Pika-H3-Flex-Turbo-LoRA: metadata, base_model; Pika-Labs/Pika-H3-Flex-Turbo-LoRA: card, merged with |
-| MiniMax H3 | Pika H3 Flex | built on | Pika-Labs/Pika-H3-Flex: metadata, base_model:adapter; Pika-Labs/Pika-H3-Flex: card, built on; Pika-Labs/Pika-H3-Flex: card, needs at runtime; Pika-Labs/Pika-H3-Flex-Turbo-LoRA: metadata, base_model; Pika-Labs/Pika-H3-Flex-Turbo-LoRA: card, needs at runtime; drawthingsai/Pika-H3-Flex: metadata, base_model:adapter; drawthingsai/Pika-H3-Flex: card, built on |
+| MiniMax H3 | Pika H3 Flex | built on | Pika-Labs/Pika-H3-Flex: metadata, base_model:adapter; Pika-Labs/Pika-H3-Flex: card, built on; Pika-Labs/Pika-H3-Flex: card, needs at runtime; Pika-Labs/Pika-H3-Flex-Turbo-LoRA: metadata, base_model; Pika-Labs/Pika-H3-Flex-Turbo-LoRA: card, needs at runtime; drawthingsai/Pika-H3-Flex: metadata, base_model:adapter; drawthingsai/Pika-H3-Flex: card, built on; Pika-Labs/Pika-H3-Flex: metadata, base_model |
 | PDMD | Pika H3 Flex | merged with | Pika-Labs/Pika-H3-Flex-Turbo-LoRA: card, merged with |
 | Singularity | Pika H3 Flex | base_model field | Pika-Labs/Pika-H3-Flex-Turbo-LoRA: metadata, base_model |
+| Comfy-Org repack | PlagueKind H3 workflows | base_model field | Plaguekind/Minimax-H3: metadata, base_model |
+| MiniMax H3 | PlagueKind H3 workflows | base_model field | Plaguekind/Minimax-H3: metadata, base_model |
+| Comfy-Org repack | PRISSETIK Sulphur à Singularity merges | built on | PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge: card, built on; PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge: metadata, base_model |
+| Singularity | PRISSETIK Sulphur à Singularity merges | merged with | PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge: card, merged with; PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge: metadata, base_model |
+| Sulphur-3 | PRISSETIK Sulphur à Singularity merges | merged with | PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge: card, merged with; PRISSETIK/Minimax-H3-Sulphur3-Singularity13-Merge: metadata, base_model |
 | MiniMax H3 | Singularity | built on | WarmBloodAban/Minimax-h3_Singularity: metadata, base_model; WarmBloodAban/Minimax-h3_Singularity: card, built on; WAS/Minimax-h3_Singularity_v2_pruned: metadata, base_model |
+| TenStrip 10Eros-Max | Singularity | merged with | OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM: card, merged with; OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM: metadata, base_model |
+| MiniMax H3 | smhfacct FL2VA/Ref2VA hybrids | merged with | smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models: card, merged with; smhfacct/Minimax-H3-fl2va-ref2va-hybrid-models: metadata, base_model |
+| MiniMax H3 | Sulphur-3 | built on | SulphurAI/Sulphur-3: card, built on; SulphurAI/Sulphur-3: metadata, base_model; chdp207/Sulphur-3: card, built on; chdp207/Sulphur-3: metadata, base_model |
+| MiniMax H3 | TenStrip 10Eros-Max | base_model field | TenStrip/10Eros-Max: metadata, base_model |
+| Sulphur-3 | TenStrip 10Eros-Max | merged with | TenStrip/10Eros-Max: card, merged with |
 | MiniMax H3 | fal H3 Max family | built on | fal · Introducing H3 Max: page, built on |
 | MiniMax H3 | HeyGen Video 1 | built on | HeyGen · HeyGen Video 1 catalog: page, built on |
 | MiniMax H3 | P-Video-2-Pro family | built on | Pruna docs · P-Video-2-Pro: page, built on |
+| akatz-ai Character Swap and Person Remover | H3-Image Character Swap | merged with | akhaliq/MiniMax-H3-Image-Character-Swap: card, merged with; akhaliq/MiniMax-H3-Image-Character-Swap: metadata, base_model |
+| MiniMax H3-Image | H3-Image Character Swap | built on | akhaliq/MiniMax-H3-Image-Character-Swap: card, built on; akhaliq/MiniMax-H3-Image-Character-Swap: metadata, base_model |
+| MiniMax H3-Image | AusBoss Image Outpaint | built on | ausboss/MiniMax-H3-Image-Outpaint-LoRA: card, built on; ausboss/MiniMax-H3-Image-Outpaint-LoRA: metadata, base_model |
+| Comfy-Org repack | Character Sheet Generator | built on | PoopMan333/H3_Character_Sheet_Generator: card, built on |
 | MiniMax H3 | chroma-h3 | built on | lodestones/chroma-h3: metadata, base_model; lodestones/chroma-h3: card, built on; crombobularBoop/chroma-H3-comfyui: card, needs at runtime |
 | MiniMax H3 | CircleStone training adapter | built on | circlestone-labs/MiniMax-H3-Image-Training-Adapter: card, needs at runtime; circlestone-labs/MiniMax-H3-Image-Training-Adapter: card, built on |
-| MiniMax H3-Image | Fizgig training adapter | needs at runtime | ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter: metadata, base_model; ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter: card, needs at runtime |
+| MiniMax H3-Image | CircleStone training adapter | built on | circlestone-labs/MiniMax-H3-Image-Undistill-Lora: card, built on |
+| MiniMax H3 | Devin Lai H3-Image ARA1 | base_model field | devin-lai/MiniMax-H3-Image-ARA1-GGUF: metadata, base_model |
+| MiniMax H3-Image | Devin Lai H3-Image ARA1 | repack of | devin-lai/MiniMax-H3-Image-ARA1-GGUF: card, repack of; devin-lai/MiniMax-H3-Image-ARA1-GGUF: metadata, base_model |
+| MiniMax H3-Image | ERO404 image style | base_model field | batsoupyu/h3-image-ero404-lora: metadata, base_model |
+| MiniMax H3-Image | Fizgig training adapter | built on | ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter: metadata, base_model; ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter: card, needs at runtime; ShootTheSound/Fizgig-MiniMax-H3-Image-Training-Adapter: card, built on |
+| MiniMax H3-Image | H3 Image Noise Fix | built on | Alex240z/H3_Noise_Fix_v2: card, built on; Alex240z/H3_Noise_Fix_v2: metadata, base_model |
+| MiniMax H3-Image | H3 Image PE Heretic | built on | tuanlai001/H3-IMAGE-PE-HERETIC-NVFP4-COMFYUI: card, built on |
+| MiniMax H3-Image | H3-Image pruned (reference path) | built on | Jianqiao1/MiniMax-H3-Image-Lossless-Pruned-ComfyUI: card, built on; Jianqiao1/MiniMax-H3-Image-Lossless-Pruned-ComfyUI: metadata, base_model |
+| MiniMax H3-Image | H3 Image Reference Fidelity | built on | banyenbkk/H3_Image_Reference_Fidelity: card, built on; banyenbkk/H3_Image_Reference_Fidelity: metadata, base_model |
 | MiniMax H3 | H3 Turnaround | built on | matlod/minimax-h3-turnaround: metadata, base_model; matlod/minimax-h3-turnaround: card, built on |
-| MiniMax H3 | MiniMax H3-Image | needs at runtime | MiniMaxAI/MiniMax-H3-Image: metadata, base_model; MiniMaxAI/MiniMax-H3-Image: card, needs at runtime |
-| MiniMax H3 | P-H3-Image | built on | PrunaAI/P-H3-Image: metadata, base_model:finetune; PrunaAI/P-H3-Image: card, built on; PrunaAI/P-H3-Image-Comfy: card, needs at runtime |
+| MiniMax H3-Image | Linoyts H3-Image pDMD | distilled from | linoyts/MiniMax-H3-Image-pDMD-2steps: card, distilled from; linoyts/MiniMax-H3-Image-pDMD-2steps: metadata, base_model |
+| MiniMax H3 | MiniMax H3-Image | built on | MiniMaxAI/MiniMax-H3-Image: metadata, base_model; MiniMaxAI/MiniMax-H3-Image: card, needs at runtime; MiniMaxAI/MiniMax-H3-Image: card, built on |
+| MiniMax H3-Image | Nebsh Seedreamstyle | built on | Nebsh/Seedreamstyle-H3-6K: card, built on; Nebsh/Seedreamstyle-H3-6K: metadata, base_model |
+| MiniMax H3 | P-H3-Image | built on | PrunaAI/P-H3-Image: metadata, base_model:finetune; PrunaAI/P-H3-Image: card, built on; PrunaAI/P-H3-Image-Comfy: card, needs at runtime; PrunaAI/P-H3-Image: metadata, base_model; PrunaAI/P-Image-OSS: card, built on; PrunaAI/P-Image-OSS: metadata, base_model; PrunaAI/P-H3-Image-Comfy: card, built on |
+| MiniMax H3-Image | H3-Image pose transfer | base_model field | supermansundies/Minimax-H3-Image-Pose-Transfer-Lora: metadata, base_model |
+| MiniMax H3-Image | SimpleTuner H3-Image LoRAs | built on | SimpleTuner/minimax-h3-image-LoRA-experiments: metadata, base_model; SimpleTuner/minimax-h3-image-domokun-2048: card, built on; SimpleTuner/minimax-h3-image-domokun-2048: metadata, base_model |
+| MiniMax H3-Image | Siraxe Image experiments | base_model field | siraxe/H3_Image_experiments: metadata, base_model |
+| MiniMax H3-Image | T8star Image experiments | built on | t8star/Minimax-H3-Image-Exp-Comfy: card, built on; t8star/Minimax-H3-Image-Exp-Comfy: metadata, base_model |
+| MiniMax H3-Image | Vyrekai image workflows | needs at runtime | vyrekai/minimax-h3-image-comfyui-workflows: card, needs at runtime |
+| MiniMax H3 | BUNNY conditioning bridge | base_model field | JOKER141/BUNNY_H3_Conditioning_Bridge: metadata, base_model |
+| Comfy-Org repack | ClipProj | base_model field | NicoLab28/ClipProj-MiniMax-H3: metadata, base_model |
 | FastH3 family | Distilled H3 decoders | needs at runtime | FastVideo/FastH3-NVFP4-VAE-Decoder: card, needs at runtime |
 | MiniMax H3 | Distilled H3 decoders | built on | FastVideo/FastH3-NVFP4-VAE-Decoder: metadata, base_model; FastVideo/FastH3-NVFP4-VAE-Decoder: card, needs at runtime; lightx2v/LightVAE: card, needs at runtime; lightx2v/LightVAE: card, initialised from; diffusers-modular/MiniMax-H3-LightVAE: metadata, base_model; diffusers-modular/MiniMax-H3-LightVAE: card, initialised from; diffusers-modular/MiniMax-H3-LightVAE: card, needs at runtime; speach1sdef178/MiniMax-H3-X2-Detail-VAE: metadata, base_model; speach1sdef178/MiniMax-H3-X2-Detail-VAE: card, built on; ZawShiShawn/Gestura-MiniMax-H3-VAE-LiteRT: metadata, base_model; ZawShiShawn/Gestura-MiniMax-H3-VAE-LiteRT: card, repack of; Efficient-Large-Model/Sol-H3-VAE: card, distilled from |
-| MiniMax H3 | Text-side tools | needs at runtime | speach1sdef178/MiniMax-H3-Semantic-Bridge: metadata, base_model; speach1sdef178/MiniMax-H3-Semantic-Bridge: card, needs at runtime |
+| MiniMax H3-Image | Distilled H3 decoders | built on | ostris/ostris_h3_image_vae: card, built on; ostris/ostris_h3_image_vae: metadata, base_model |
+| MiniMax H3 | Text-side tools | needs at runtime | speach1sdef178/MiniMax-H3-Semantic-Bridge: metadata, base_model; speach1sdef178/MiniMax-H3-Semantic-Bridge: card, needs at runtime; Merserk/MiniMax-H3-Image-Text-Encoder-INT4-ConvRot: metadata, base_model |
+| MiniMax H3-Image | Text-side tools | repack of | mradermacher/MiniMax-H3-Image-PE-GGUF: card, repack of; mradermacher/MiniMax-H3-Image-PE-GGUF: metadata, base_model; Merserk/MiniMax-H3-Image-Text-Encoder-INT4-ConvRot: metadata, base_model |
+| H3 single-image VAE | iamkaikai single-frame decoder | initialised from | iamkaikai/MiniMax-H3-Single-Frame-VAE-500K: card, initialised from; iamkaikai/MiniMax-H3-Single-Frame-VAE-500K: metadata, base_model |
+| MiniMax H3 | iamkaikai single-frame decoder | base_model field | iamkaikai/MiniMax-H3-Single-Frame-VAE-500K: metadata, base_model |
+| PDMD | Kijai experimental components | repack of | Kijai/MiniMax-H3-experimental: card, repack of |
 | MiniMax H3 | Latent adapters and upscalers | needs at runtime | LBH-123-AI/Minimax_h3_latent_Upscaler: card, needs at runtime; Efficient-Large-Model/H3-to-LTX-Latent-Adapter: card, needs at runtime |
+| MiniMax H3 | Lovart multi-round VAEs | built on | lovartai/H3-VAE-MT: card, built on; lovartai/H3-VAE-MT: metadata, base_model |
+| MiniMax H3 | Sakura text encoder | base_model field | webmp3/Sakura-MiniMax-H3-Uncensored-GGUF: metadata, base_model |
+| MiniMax H3-Image | Steppe H3 to FLUX.2 | base_model field | TensorForger/Steppe-H3-to-Flux.2: metadata, base_model |
 | MiniMax H3 | Intel AutoRound MXFP8 | repack of | intel-ai/MiniMax-H3-MXFP8-CT-AutoRound: metadata, base_model:quantized; intel-ai/MiniMax-H3-MXFP8-CT-AutoRound: card, repack of |
+| MiniMax H3 | AXERA AX8860 port | repack of | AXERA-TECH/MiniMax-H3-AX8860: card, repack of |
 | Comfy-Org repack | GGUF quantizations | needs at runtime | unsloth/MiniMax-H3-GGUF: card, needs at runtime; realrebelai/MiniMax-H3_GGUFs: metadata, base_model; realrebelai/MiniMax-H3_GGUFs: card, needs at runtime |
-| MiniMax H3 | GGUF quantizations | repack of | unsloth/MiniMax-H3-GGUF: metadata, base_model:quantized; unsloth/MiniMax-H3-GGUF: card, repack of; Abiray/MiniMax-H3-Pruned-GGUF: metadata, base_model:quantized; Abiray/MiniMax-H3-Pruned-GGUF: card, repack of; leejet/MiniMax-H3-GGUF: metadata, base_model; leejet/MiniMax-H3-GGUF: card, repack of |
+| MiniMax H3 | GGUF quantizations | repack of | unsloth/MiniMax-H3-GGUF: metadata, base_model:quantized; unsloth/MiniMax-H3-GGUF: card, repack of; Abiray/MiniMax-H3-Pruned-GGUF: metadata, base_model:quantized; Abiray/MiniMax-H3-Pruned-GGUF: card, repack of; leejet/MiniMax-H3-GGUF: metadata, base_model; leejet/MiniMax-H3-GGUF: card, repack of; molbal/MiniMax-H3-GGUF: card, repack of; molbal/MiniMax-H3-GGUF: metadata, base_model; Abiray/MiniMax-H3-GGUF: card, repack of; Abiray/MiniMax-H3-GGUF: metadata, base_model |
+| MiniMax H3 | H3 ncnn Vulkan | repack of | nihui-szyl/h3-ncnn: card, repack of; nihui-szyl/h3-ncnn: metadata, base_model |
+| pi-H3 | H3 ncnn Vulkan | repack of | nihui-szyl/h3-ncnn: card, repack of; nihui-szyl/h3-ncnn: card, needs at runtime |
+| MiniMax H3 | MiniMini-H3 | base_model field | OrientLuna/MiniMini-H3-FL2VA: metadata, base_model |
 | LarryVRH Turbo | MLX ports (Apple silicon) | needs at runtime | ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit: card, needs at runtime |
-| MiniMax H3 | MLX ports (Apple silicon) | repack of | pipenetwork/MiniMax-H3-MLX-8bit: metadata, base_model; pipenetwork/MiniMax-H3-MLX-8bit: card, repack of; ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit: metadata, base_model:quantized; ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit: card, repack of |
-| MiniMax H3 | NVFP4, INT4 and INT8 ConvRot | repack of | Abiray/Minimax-H3-nvfp4-INT4-INT8-Convrot: metadata, base_model:quantized; Abiray/Minimax-H3-nvfp4-INT4-INT8-Convrot: card, repack of |
-| MiniMax H3 | H3 Acc-LoRAs / PDD | distilled from | alibaba-pai/MiniMax-H3-Acc-LoRAs: metadata, base_model; alibaba-pai/MiniMax-H3-Acc-LoRAs: card, distilled from; alibaba-pai/MiniMax-H3-Acc-LoRAs: card, needs at runtime |
+| MiniMax H3 | MLX ports (Apple silicon) | repack of | pipenetwork/MiniMax-H3-MLX-8bit: metadata, base_model; pipenetwork/MiniMax-H3-MLX-8bit: card, repack of; ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit: metadata, base_model:quantized; ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit: card, repack of; AbstractFramework/minimax-h3-8bit: metadata, base_model |
+| Comfy-Org repack | NVFP4, INT4 and INT8 ConvRot | repack of | lilcheaty/MiniMax-H3-NVFP4: card, repack of |
+| MiniMax H3 | NVFP4, INT4 and INT8 ConvRot | repack of | Abiray/Minimax-H3-nvfp4-INT4-INT8-Convrot: metadata, base_model:quantized; Abiray/Minimax-H3-nvfp4-INT4-INT8-Convrot: card, repack of; sfumato-ai/MiniMax-H3-NVFP4: card, repack of; sfumato-ai/MiniMax-H3-NVFP4: metadata, base_model; sfumato-ai/MiniMax-H3-INT4: card, repack of; sfumato-ai/MiniMax-H3-INT4: metadata, base_model; coolthor/MiniMax-H3-pruned-NVFP4: metadata, base_model; lilcheaty/MiniMax-H3-NVFP4: metadata, base_model; nvidia/MiniMax-H3-NVFP4: card, repack of; nvidia/MiniMax-H3-NVFP4: metadata, base_model; Merserk/MiniMax-H3-INT4-ConvRot: card, repack of; yichengup/minimax_h3-tyc-zs05-ltxqnorm-int8-convrot: metadata, base_model |
+| Singularity | NVFP4, INT4 and INT8 ConvRot | repack of | sfumato-ai/MiniMax-H3-INT4: card, repack of |
+| MiniMax H3 | H3 Acc-LoRAs / PDD | distilled from | alibaba-pai/MiniMax-H3-Acc-LoRAs: metadata, base_model; alibaba-pai/MiniMax-H3-Acc-LoRAs: card, distilled from; alibaba-pai/MiniMax-H3-Acc-LoRAs: card, needs at runtime; aptech0081/MiniMax-H3-PDD-ComfyUI: metadata, base_model |
+| MiniMax H3 | AnyFlow 2.0 | needs at runtime | dc-ai/AnyFlow2-LoRA-Collections: card, needs at runtime; dc-ai/AnyFlow2-LoRA-Collections: metadata, base_model |
+| MiniMax H3 | CodecOPSD | built on | HikariDawn/CodecOPSD-H3-Ref2VA: card, built on; HikariDawn/CodecOPSD-H3-Ref2VA: metadata, base_model |
+| MiniMax H3-Image | CodecOPSD | built on | HikariDawn/CodecOPSD-H3-Image: card, built on; HikariDawn/CodecOPSD-H3-Image: metadata, base_model |
+| Comfy-Org repack | CROWN HyperPDMD-HD | base_model field | S3ckn11g0r/CROWN-MiniMax-H3-HyperPDMD-HD-3-4Step-LoRA: metadata, base_model |
+| MiniMax H3 | CROWN HyperPDMD-HD | built on | S3ckn11g0r/CROWN-MiniMax-H3-HyperPDMD-HD-3-4Step-LoRA: card, built on; S3ckn11g0r/CROWN-MiniMax-H3-HyperPDMD-HD-3-4Step-LoRA: metadata, base_model |
 | MiniMax H3 | DMAD | built on | ZhengmingYu/DMAD: metadata, base_model; ZhengmingYu/DMAD: card, distilled from; ZhengmingYu/DMAD: card, built on |
-| MiniMax H3 | FastH3 family | built on | FastVideo/FastVideo-FastH3-4-step-Preview-v1-LoRA: metadata, base_model; FastVideo/FastVideo-FastH3-4-step-Preview-v1-LoRA: card, built on; FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree: metadata, base_model; FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree: card, built on; FastVideo/FastVideo-FastH3-8-Step-V2: metadata, base_model; FastVideo/FastVideo-FastH3-8-Step-V2: card, built on; FastVideo/FastVideo-FastH3-Omni-8-Step-V1: metadata, base_model; FastVideo/FastVideo-FastH3-Omni-8-Step-V1: card, needs at runtime; FastVideo/FastVideo-FastH3-Comfy: metadata, base_model |
+| MiniMax H3 | FastH3 family | built on | FastVideo/FastVideo-FastH3-4-step-Preview-v1-LoRA: metadata, base_model; FastVideo/FastVideo-FastH3-4-step-Preview-v1-LoRA: card, built on; FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree: metadata, base_model; FastVideo/FastVideo-FastH3-4-step-Preview-v1-VSA-DataFree: card, built on; FastVideo/FastVideo-FastH3-8-Step-V2: metadata, base_model; FastVideo/FastVideo-FastH3-8-Step-V2: card, built on; FastVideo/FastVideo-FastH3-Omni-8-Step-V1: metadata, base_model; FastVideo/FastVideo-FastH3-Omni-8-Step-V1: card, needs at runtime; FastVideo/FastVideo-FastH3-Comfy: metadata, base_model; FastVideo/FastVideo-FastH3-Trim-Comfy: metadata, base_model |
 | Pika H3 Flex | FastVideo QAD of Pika H3 Flex | built on | FastVideo/Pika-H3-Flex-NVFP4-QAD: metadata, base_model; FastVideo/Pika-H3-Flex-NVFP4-QAD: card, repack of; FastVideo/Pika-H3-Flex-NVFP4-QAD: card, merged with; FastVideo/Pika-H3-Flex-NVFP4-QAD: card, distilled from; FastVideo/Pika-H3-Flex-NVFP4-FP4Attn-QAD: metadata, base_model; FastVideo/Pika-H3-Flex-NVFP4-FP4Attn-QAD: card, built on |
 | MiniMax H3 | FlashGen 4-step | distilled from | Beidouqixing/minimax-h3-4step-lora-flashgen: metadata, base_model; Beidouqixing/minimax-h3-4step-lora-flashgen: card, needs at runtime; Beidouqixing/minimax-h3-4step-lora-flashgen: card, distilled from |
-| MiniMax H3 | HyperFlow / H3 Flash | distilled from | VideoRebirthAI/hyperflow: metadata, base_model:adapter; VideoRebirthAI/hyperflow: card, distilled from; VideoRebirthAI/hyperflow: card, needs at runtime; VideoRebirthAI/hyperflow-h3-flash: metadata, base_model; VideoRebirthAI/hyperflow-h3-flash: card, distilled from; VideoRebirthAI/hyperflow-h3-flash: card, needs at runtime |
-| Comfy-Org repack | LarryVRH Turbo | needs at runtime | larryvrh/MiniMax-H3-Turbo-Lora: metadata, base_model; larryvrh/MiniMax-H3-Turbo-Lora: card, needs at runtime |
-| MiniMax H3 | LarryVRH Turbo | needs at runtime | InstantX/MiniMax-H3-Turbo-Lora-Diffusers: metadata, base_model:adapter; InstantX/MiniMax-H3-Turbo-Lora-Diffusers: card, needs at runtime |
-| MiniMax H3 | LightX2V Turbo / Turbo-SLA | distilled from | lightx2v/Minimax-h3-Turbo-SLA: metadata, base_model; lightx2v/Minimax-h3-Turbo-SLA: card, distilled from; lightx2v/Minimax-h3-Turbo-SLA: card, needs at runtime |
+| Comfy-Org repack | H3-Tiny | needs at runtime | H3-Tiny/MiniMax-H3-Tiny-ComfyUI: card, needs at runtime |
+| MiniMax H3 | H3-Tiny | built on | H3-Tiny/MiniMax-H3-Tiny-14B-OKD-Ref2VA-v0.1: card, distilled from; H3-Tiny/MiniMax-H3-Tiny-14B-OKD-Ref2VA-v0.1: card, needs at runtime; H3-Tiny/MiniMax-H3-Tiny-14B-OKD-Ref2VA-v0.1: metadata, base_model; H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-FL2VA: card, built on; H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-FL2VA: card, needs at runtime; H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-FL2VA: metadata, base_model; H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-Ref2VA: card, built on; H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-Ref2VA: card, needs at runtime; H3-Tiny/MiniMax-H3-Tiny-17B-Pruned-Ref2VA: metadata, base_model; H3-Tiny/MiniMax-H3-Tiny-ComfyUI: metadata, base_model; H3-Tiny/MiniMax-H3-Tiny-17B-FewStep-Ref2VA-v0.1: metadata, base_model |
+| MiniMax H3 | HyperFlow / H3 Flash | distilled from | VideoRebirthAI/hyperflow: metadata, base_model:adapter; VideoRebirthAI/hyperflow: card, distilled from; VideoRebirthAI/hyperflow: card, needs at runtime; VideoRebirthAI/hyperflow-h3-flash: metadata, base_model; VideoRebirthAI/hyperflow-h3-flash: card, distilled from; VideoRebirthAI/hyperflow-h3-flash: card, needs at runtime; VideoRebirthAI/hyperflow-h3-flash: card, built on |
+| Comfy-Org repack | Joyfox H3 Turbo | needs at runtime | joyfox/MiniMax-H3-Turbo: card, needs at runtime; joyfox/MiniMax-H3-Turbo: metadata, base_model |
+| Comfy-Org repack | LarryVRH Turbo | built on | larryvrh/MiniMax-H3-Turbo-Lora: metadata, base_model; larryvrh/MiniMax-H3-Turbo-Lora: card, needs at runtime; larryvrh/MiniMax-H3-Turbo-Lora: card, built on |
+| MiniMax H3 | LarryVRH Turbo | built on | InstantX/MiniMax-H3-Turbo-Lora-Diffusers: metadata, base_model:adapter; InstantX/MiniMax-H3-Turbo-Lora-Diffusers: card, needs at runtime; ModelsLab/MiniMax-H3-Turbo-RL: card, built on; ModelsLab/MiniMax-H3-Turbo-RL: metadata, base_model; Abiray/MiniMax-H3-Turbo-Lora-Pruned-ComfyUI: metadata, base_model |
+| LarryVRH Turbo | LightX2V Turbo / Turbo-SLA | merged with | lightx2v/Minimax-H3-Turbo-Fusion: card, merged with |
+| MiniMax H3 | LightX2V Turbo / Turbo-SLA | distilled from | lightx2v/Minimax-h3-Turbo-SLA: metadata, base_model; lightx2v/Minimax-h3-Turbo-SLA: card, distilled from; lightx2v/Minimax-h3-Turbo-SLA: card, needs at runtime; lightx2v/Minimax-H3-Turbo-Fusion: metadata, base_model; lightx2v/Minimax-h3-Turbo: metadata, base_model |
+| Pika H3 Flex | LightX2V Turbo / Turbo-SLA | merged with | lightx2v/Minimax-H3-Turbo-Fusion: card, merged with |
 | MiniMax H3 | LongLive-Plug H3 | needs at runtime | Efficient-Large-Model/LongLive-Plug-MiniMax-H3-few-step: metadata, base_model:adapter; Efficient-Large-Model/LongLive-Plug-MiniMax-H3-few-step: card, needs at runtime; Efficient-Large-Model/LongLive-Plug-MiniMax-H3-cfg: metadata, base_model:adapter; Efficient-Large-Model/LongLive-Plug-MiniMax-H3-cfg: card, needs at runtime |
+| MiniMax H3 | MPEG-Diffusion for H3 | built on | johndpope/MiniMax-H3-MPEG-Diffusion: card, built on; johndpope/MiniMax-H3-MPEG-Diffusion: metadata, base_model |
 | MiniMax H3 | PDMD | distilled from | pdmd2026/pdmd_2NFE_lora: metadata, base_model; pdmd2026/pdmd_2NFE_lora: card, distilled from; pdmd2026/pdmd_2NFE_lora: card, needs at runtime; pdmd2026/pdmd_4NFE_lora: metadata, base_model; pdmd2026/pdmd_4NFE_lora: card, distilled from |
+| MiniMax H3-Image | PDMD | built on | akhaliq/minimax-h3-image-pdmd-2step: card, built on; akhaliq/minimax-h3-image-pdmd-2step: metadata, base_model; Kevin67456/minimax-h3-image-pdmd-2step: metadata, base_model |
 | MiniMax H3 | Perflow H3 AR / 3-Step | merged with | Perflow-Shuai/H3-AR-Few-Step-LoRA: metadata, base_model:adapter; Perflow-Shuai/H3-AR-Few-Step-LoRA: card, needs at runtime; Perflow-Shuai/MiniMax-H3-3Step-LoRA: metadata, base_model; Perflow-Shuai/MiniMax-H3-3Step-LoRA: card, merged with; Perflow-Shuai/MiniMax-H3-3Step-LoRA: card, needs at runtime |
+| Pruned, fused and hybrid checkpoints | pi-H3 | needs at runtime | Lakonik/pi-H3: card, needs at runtime |
+| MiniMax H3 | pi-H3 | distilled from | Lakonik/pi-H3: card, distilled from; Lakonik/pi-H3: metadata, base_model |
 | MiniMax H3 | PTD (EPFL VITA Lab) | built on | epfl-vita/PTD-weights: metadata, base_model:adapter; epfl-vita/PTD-weights: card, built on |
 | H3 Acc-LoRAs / PDD | PTD and PTD + RefAsymOPD (Taobao Content AI) | initialised from | taobao-content-ai/MiniMax-H3-PTD-LoRAs: metadata, base_model:adapter; taobao-content-ai/MiniMax-H3-PTD-LoRAs: card, initialised from |
 | MiniMax H3 | PTD and PTD + RefAsymOPD (Taobao Content AI) | distilled from | taobao-content-ai/MiniMax-H3-PTD-LoRAs: metadata, base_model:adapter; taobao-content-ai/MiniMax-H3-PTD-LoRAs: card, distilled from; taobao-content-ai/MiniMax-H3-PTD-LoRAs: card, needs at runtime; taobao-content-ai/MiniMax-H3-PTD-RefAsymOPD-LoRAs: metadata, base_model:adapter; taobao-content-ai/MiniMax-H3-PTD-RefAsymOPD-LoRAs: card, distilled from; taobao-content-ai/MiniMax-H3-PTD-RefAsymOPD-LoRAs: card, needs at runtime |
+| DMAD | Raretutor Dual Turbo | merged with | Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI: card, merged with; Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI: metadata, base_model |
+| LarryVRH Turbo | Raretutor Dual Turbo | merged with | Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI: card, merged with; Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI: metadata, base_model |
+| MiniMax H3 | Raretutor Dual Turbo | base_model field | Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI: metadata, base_model |
+| TaoMate-H3 / TaoMate-HD | Raretutor Dual Turbo | merged with | Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI: card, merged with; Raretutor/MiniMax-H3-Dual-Turbo-Lora-ComfyUI: metadata, base_model |
+| LightX2V Turbo / Turbo-SLA | ReDiverse | base_model field | ReDiverse/ReDiverse-MiniMax-H3: metadata, base_model |
+| Pika H3 Flex | ReDiverse | base_model field | ReDiverse/ReDiverse-Pika-H3-Flex: metadata, base_model |
+| MiniMax H3 | Silveroxides H3 experiments | base_model field | silveroxides/MiniMax-H3_tests: metadata, base_model |
 | Comfy-Org repack | SMD | needs at runtime | zjwfufu/SMD-MiniMax-H3-Ref2VA-8step-ComfyUI: card, needs at runtime |
 | MiniMax H3 | SMD | needs at runtime | zjwfufu/SMD-MiniMax-H3-T2VA-8step: metadata, base_model:adapter; zjwfufu/SMD-MiniMax-H3-T2VA-8step: card, needs at runtime; zjwfufu/SMD-MiniMax-H3-Ref2VA-8step-ComfyUI: metadata, base_model:adapter |
-| MiniMax H3 | TaoMate-H3 / TaoMate-HD | needs at runtime | TaoLiveAIGC/TaoMate-H3: metadata, base_model:adapter; TaoLiveAIGC/TaoMate-H3: card, needs at runtime; TaoLiveAIGC/TaoMate-H3-FL2VA: metadata, base_model:adapter; TaoLiveAIGC/TaoMate-H3-FL2VA: card, needs at runtime; TaoLiveAIGC/TaoMate-HD-preview: metadata, base_model:adapter; TaoLiveAIGC/TaoMate-HD-preview: card, needs at runtime; TaoLiveAIGC/TaoMate-R1: metadata, base_model; TaoLiveAIGC/TaoMate-R1: card, needs at runtime |
+| MiniMax H3 | TaoMate-H3 / TaoMate-HD | built on | TaoLiveAIGC/TaoMate-H3: metadata, base_model:adapter; TaoLiveAIGC/TaoMate-H3: card, needs at runtime; TaoLiveAIGC/TaoMate-H3-FL2VA: metadata, base_model:adapter; TaoLiveAIGC/TaoMate-H3-FL2VA: card, needs at runtime; TaoLiveAIGC/TaoMate-HD-preview: metadata, base_model:adapter; TaoLiveAIGC/TaoMate-HD-preview: card, needs at runtime; TaoLiveAIGC/TaoMate-R1: metadata, base_model; TaoLiveAIGC/TaoMate-R1: card, needs at runtime; Robert1212star/TaoMate-H3-3Step-ComfyUI: metadata, base_model; TaoLiveAIGC/TaoMate-H3-FL2VA: card, built on; TaoLiveAIGC/TaoMate-H3-FL2VA: metadata, base_model |
 | Comfy-Org repack | Converted and resized turbo LoRAs | base_model field | drbaph/MiniMax-H3-Turbo-Lora-ComfyUI: metadata, base_model:adapter |
 | HyperFlow / H3 Flash | Converted and resized turbo LoRAs | repack of | drbaph/MiniMax-H3-Turbo-Lora-ComfyUI: card, repack of |
 | LarryVRH Turbo | Converted and resized turbo LoRAs | repack of | drbaph/MiniMax-H3-Turbo-Lora-ComfyUI: card, repack of |
@@ -5317,14 +11744,33 @@ One line per arrow of the map: parent, child, and the evidence. `card` is a sent
 | MiniMax H3 | VDN-H3 | initialised from | OpenVDN/vdn-minimax-h3: metadata, base_model; OpenVDN/vdn-minimax-h3: card, initialised from; OpenVDN/vdn-minimax-h3: card, needs at runtime; t8star/Vdn-Minimax-H3-Comfy: metadata, base_model; t8star/Vdn-Minimax-H3-Comfy: card, needs at runtime |
 | LarryVRH Turbo | Veda predictors | needs at runtime | Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview: metadata, base_model; Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview: card, needs at runtime; Veda-Sparse/Minimax-H3-R2VA-Veda-Preview: metadata, base_model; Veda-Sparse/Minimax-H3-R2VA-Veda-Preview: card, needs at runtime |
 | MiniMax H3 | Veda predictors | distilled from | Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview: metadata, base_model; Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview: card, distilled from; Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview: card, needs at runtime; Veda-Sparse/Minimax-H3-R2VA-Veda-Preview: metadata, base_model; Veda-Sparse/Minimax-H3-R2VA-Veda-Preview: card, needs at runtime |
-| MiniMax H3 | Action LoRAs and sliders | needs at runtime | JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA: metadata, base_model; MATLOWAI/H3-Dials: metadata, base_model; MATLOWAI/H3-Dials: card, needs at runtime |
+| MiniMax H3 | Wuli H3 Turbo | needs at runtime | Wuli-art/MiniMax-H3-Turbo: card, needs at runtime; Wuli-art/MiniMax-H3-Turbo: metadata, base_model |
+| Comfy-Org repack | Action LoRAs and sliders | built on | JOKER141/MiniMax-H3-Combat-Base-V2: card, built on; JOKER141/MiniMax-H3-Combat-Base-V2: metadata, base_model |
+| MiniMax H3 | Action LoRAs and sliders | built on | JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA: metadata, base_model; MATLOWAI/H3-Dials: metadata, base_model; MATLOWAI/H3-Dials: card, needs at runtime; JOKER141/MiniMax-H3-General-Motion-Continuity-Repair: metadata, base_model; JOKER141/H3-Dance-LoRA_Beat-Sync-Concept-Slider: card, built on |
 | Pika H3 Flex | Action LoRAs and sliders | needs at runtime | MATLOWAI/H3-Dials: card, needs at runtime |
+| MiniMax H3 | Alvdansen keyframe animation | base_model field | alvdansen/h3-keyframe-animation: metadata, base_model |
+| MiniMax H3 | Ashmotv Style Transfer | built on | Ashmotv/H3-Style-Transfer-LoRA: card, built on; Ashmotv/H3-Style-Transfer-LoRA: metadata, base_model |
+| Comfy-Org repack | Cinematic Multishot Coverage | needs at runtime | ethanfel/H3_Cinematic_Multishot_Coverage: card, needs at runtime |
 | MiniMax H3 | fal Realism / Realism-People | built on | fal/MiniMax-H3-Realism-People-LoRA: metadata, base_model:adapter; fal/MiniMax-H3-Realism-People-LoRA: card, built on |
 | MiniMax H3 | H3-VBVR | built on | LiconStudio/Minimax-H3-VBVR: metadata, base_model; LiconStudio/Minimax-H3-VBVR: card, built on |
-| Comfy-Org repack | Spatial and camera LoRAs (Jojocodex) | base_model field | Jojocodex/minimax-h3-spatial-physics-lora: metadata, base_model; Jojocodex/minimax-h3-Camera-Motion-lora: metadata, base_model |
-| MiniMax H3 | Spatial and camera LoRAs (Jojocodex) | needs at runtime | Jojocodex/minimax-h3-spatial-physics-lora: card, needs at runtime |
+| MiniMax H3 | Hearmeman anatomy and motion LoRAs | built on | Hearmeman/minimax-h3-loras: card, built on; Hearmeman/minimax-h3-loras: metadata, base_model |
+| Comfy-Org repack | Spatial and camera LoRAs (Jojocodex) | built on | Jojocodex/minimax-h3-spatial-physics-lora: metadata, base_model; Jojocodex/minimax-h3-Camera-Motion-lora: metadata, base_model; Jojocodex/minimax-h3-wushu-action-lora: card, built on; Jojocodex/minimax-h3-wushu-action-lora: metadata, base_model |
+| MiniMax H3 | Spatial and camera LoRAs (Jojocodex) | needs at runtime | Jojocodex/minimax-h3-spatial-physics-lora: card, needs at runtime; Jojocodex/wushu-action-v7-minimax-h3-fl2va-ref2va-lora: metadata, base_model |
+| MiniMax H3 | H3 AnimateDiff motion | built on | kentskooking/MiniMax-H3-AnimateDiff-LoRAs: card, built on; kentskooking/MiniMax-H3-AnimateDiff-LoRAs: metadata, base_model |
 | MiniMax H3 | LineartAnime | built on | DiffSynth-Studio/MiniMax-H3-LoRA-LineartAnime: card, built on; DiffSynth-Studio/MiniMax-H3-LoRA-LineartAnime: card, needs at runtime |
 | MiniMax H3 | Look and period LoRAs | built on | prithivMLmods/MiniMax-H3-Facial-Realism-CloseUp: metadata, base_model; prithivMLmods/MiniMax-H3-Facial-Realism-CloseUp: card, built on; KennethFal/vh5tape-vhs-lora-minimax-h3: metadata, base_model:adapter; KennethFal/vh5tape-vhs-lora-minimax-h3: card, built on; KennethFal/vh5tape-vhs-lora-minimax-h3: card, needs at runtime; neph1/1980s_horror_movies_lora_minimax_h3_v2: metadata, base_model |
 | Comfy-Org repack | Looping Sketch Anime | base_model field | Inner-Reflections/MiniMax-H3-Looping-Sketch-Anime: metadata, base_model |
 | MiniMax H3 | Looping Sketch Anime | base_model field | Inner-Reflections/MiniMax-H3-Looping-Sketch-Anime: metadata, base_model |
+| MiniMax H3 | MATLOWAI ORB360 and CardSpin | built on | MATLOWAI/MiniMax-H3-ORB360-CardSpin: card, built on; MATLOWAI/MiniMax-H3-ORB360-CardSpin: metadata, base_model |
 | MiniMax H3 | Orbit and cross-view camera LoRAs | built on | pablodawson/MiniMax-H3-360-Orbit-LoRA: metadata, base_model:adapter; pablodawson/MiniMax-H3-360-Orbit-LoRA: card, built on; Cseti/MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1: metadata, base_model; Cseti/MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1: card, built on |
+| LightX2V Turbo / Turbo-SLA | Rzgar motion enhancer | built on | rzgar/minimax-h3_fl2v_8Step_motion_enhancer: card, built on |
+| MiniMax H3 | Rzgar motion enhancer | base_model field | rzgar/minimax-h3_fl2v_8Step_motion_enhancer: metadata, base_model |
+| LightX2V Turbo / Turbo-SLA | SexGod1979 fine-tunes and LoRAs | needs at runtime | SexGod1979/PinkCherry-NSFW_MiniMax-H3: card, needs at runtime |
+| MiniMax H3 | SexGod1979 fine-tunes and LoRAs | built on | SexGod1979/AfterMidnight-MiniMax-H3-NSFW: card, built on; SexGod1979/NaughtyTimes-MiniMax-H3: card, built on |
+| MiniMax H3 | SOLRICKS 3D animation style | base_model field | SOLRICKS/3D-Animation-Style-MiniMax-H3: metadata, base_model |
+| MiniMax H3 | STUDIO 1939 | built on | lovis93/studio-1939-old-animation-lora-minimax-h3: card, built on; lovis93/studio-1939-old-animation-lora-minimax-h3: metadata, base_model |
+| Sulphur-3 | T8star Sulphur MLP LoRAs | needs at runtime | t8star/Minimax-H3-Sulphur3-MLP-Loars-Comfy: card, needs at runtime; t8star/Minimax-H3-Sulphur3-MLP-Loars-Comfy: metadata, base_model |
+| MiniMax H3 | Better human motion | base_model field | vpakarinen/better-human-motion-h3-lora: metadata, base_model |
+| Comfy-Org repack | Waryusya style | base_model field | waryusya/waryusya_MiniMaxH3: metadata, base_model |
+| MiniMax H3 | Waryusya style | built on | waryusya/waryusya_MiniMaxH3: card, built on; waryusya/waryusya_MiniMaxH3: metadata, base_model |
+| MiniMax H3-Image | Waryusya style | base_model field | waryusya/waryusya_MiniMaxH3: metadata, base_model |

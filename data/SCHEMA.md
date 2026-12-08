@@ -6,7 +6,8 @@ One JSON object. Every text field is in English unless its name ends in `_fr`.
 
 | Field | Content |
 |---|---|
-| `read_date` | Day on which every page was read (ISO date). |
+| `read_date` | Day of the latest reading (ISO date). Each page keeps its own `read` date. |
+| `previous_read_date` | Day of the reading before it; absent on the first reading. |
 | `starting_point` | The post the map starts from: `author`, `url`, `posted`, `text` of the post, `counts_printed_on_image`. |
 | `branches` | Ordered list of branches: `id`, `en`, `fr`. |
 | `families` | One object per family (below). |
@@ -17,13 +18,14 @@ One JSON object. Every text field is in English unless its name ends in `_fr`.
 | Field | Content |
 |---|---|
 | `id` | Stable identifier. |
-| `name` | Name shown in the tables and on the map. |
+| `name`, `name_fr` | Name shown in the tables and on the map; `name_fr` is the French name when it differs (families created on 6 December), `name` is used otherwise. |
 | `branch` | `id` of a branch. |
 | `in_starting_tree` | `true` when the family carries a label of the starting tree. |
 | `starting_tree_label` | That label, as printed on the image; `null` otherwise. |
 | `status` | `verified`, `partly verified` or `not verified`. |
 | `note_en`, `note_fr` | Optional note: what stayed closed, what differs from the starting tree. |
 | `pages` | Pages read for this family: Hugging Face model pages first, then other pages. |
+| `since_previous` | `new` when the family was created at the latest reading; absent otherwise. |
 
 ## Page, `kind: "hugging-face-model"`
 
@@ -57,6 +59,15 @@ Fields read from the model card (`card_read: true`):
 | `relations` | Links the card states: `parent` (as named by the card), `type`, `quote`. |
 | `links` | Papers and code repositories linked from the card. |
 | `notes` | Reading notes. |
+| `speed_en`, `speed_fr`, `settings_en` | Speed figures and recommended settings as the card states them (6 December reading). |
+| `tasks`, `examples`, `uncensored` | Tasks the card names, example outputs it links, and `true` when the card presents the release as uncensored or adult (6 December reading). |
+
+Fields added by a later reading:
+
+| Field | Content |
+|---|---|
+| `since_previous` | `new` (repository created after the previous reading), `added` (existed then but was missed), `changed` (read then, revision moved, read again). Absent on a page left as it was. |
+| `unreachable_on` | Date on which a page of the previous reading no longer answered; its other fields stay those of the previous reading. |
 
 ## Page, `kind: "web-page"`
 
@@ -77,6 +88,7 @@ Fields read from the model card (`card_read: true`):
 | Field | Content |
 |---|---|
 | `parent`, `child` | Family identifiers. |
+| `since_previous` | `new` when the arrow appeared at the latest reading; absent otherwise. |
 | `evidence` | List of `page`, `source`, `type`, and `quote` or `value`. `source` is `card` (sentence of a Hugging Face card), `page` (sentence of a web page) or `metadata` (`base_model` field). |
 | `kind` | `derived` (a page states a derivation), `runtime` (a page only asks for the parent at run time), `metadata` (the `base_model` field only). |
 | `label` | Arrow label: `built on`, `distilled from`, `initialised from`, `merged with`, `repack of`, `needs at runtime`, `base_model field`. With several statements, the most frequent one; `built on` when none holds a majority. |
